@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { ExternalLink, Globe2, Mail, MapPin, MessageCircle, Phone, Clock } from 'lucide-react';
-import { churchConfig } from '../data/churchConfig';
+import { churchConfig } from '@/src/data/churchConfig';
 import {
   buildGoogleMapsUrl,
   buildWhatsAppUrl,

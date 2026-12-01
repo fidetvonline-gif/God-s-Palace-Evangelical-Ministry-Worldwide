@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Clock, ExternalLink, MapPin, Play } from 'lucide-react';
-import { CHURCH_MEDIA, churchConfig } from '../data/churchConfig';
+import { CHURCH_MEDIA, churchConfig } from '@/src/data/churchConfig';
 import { useFacebookVideos } from '../hooks/useFacebookVideos';
 import { filterActivities } from '../utils/churchLogic';
 import { isSafeFacebookUrl } from '../utils/facebookVideoLogic';

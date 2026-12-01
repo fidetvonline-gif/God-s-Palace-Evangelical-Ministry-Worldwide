@@ -10,7 +10,7 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react';
-import type { MinistryIconKey } from '../data/churchConfig';
+import type { MinistryIconKey } from '@/src/data/churchConfig';
 
 interface MinistryIconProps {
   icon: MinistryIconKey;

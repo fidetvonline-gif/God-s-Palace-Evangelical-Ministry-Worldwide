@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { churchConfig } from '../data/churchConfig';
+import { churchConfig } from '@/src/data/churchConfig';
 import { buildWhatsAppUrl } from '../utils/churchLogic';
 import {
   buildTransferNarration,

@@ -3,7 +3,7 @@ import {
   buildBaselineVideoFeed,
   FACEBOOK_PAGE_URL,
   FACEBOOK_VIDEOS_URL,
-} from '../data/facebookBaselineVideos';
+} from '@/src/data/facebookBaselineVideos';
 import type { FacebookVideoItem, VideoSortMode } from '../utils/facebookVideoLogic';
 import { safeReadJsonResponse } from '../utils/httpJson';
 

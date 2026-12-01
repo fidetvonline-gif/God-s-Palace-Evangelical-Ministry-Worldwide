@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { CHURCH_MEDIA, churchConfig } from '../data/churchConfig';
+import { CHURCH_MEDIA, churchConfig } from '@/src/data/churchConfig';
 import { PageHeader } from '../components/PageHeader';
 import { ResilientImage } from '../components/ResilientImage';
 import { InternationalPresenceSection } from '../components/InternationalPresenceSection';

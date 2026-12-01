@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2, AlertCircle, Loader2, Lock, Mail } from 'lucide-react';
-import { churchConfig } from '../data/churchConfig';
+import { churchConfig } from '@/src/data/churchConfig';
 import {
   validateSubmission,
   type PrayerPrivacyPreference,

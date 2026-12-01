@@ -10,7 +10,7 @@ import {
   Phone,
   X,
 } from 'lucide-react';
-import { churchConfig } from '../data/churchConfig';
+import { churchConfig } from '@/src/data/churchConfig';
 import { buildGoogleMapsUrl, buildWhatsAppUrl } from '../utils/churchLogic';
 import { ChurchLogo } from './ChurchLogo';
 

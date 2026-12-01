@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Clock, MapPin } from 'lucide-react';
-import { churchConfig } from '../data/churchConfig';
+import { churchConfig } from '@/src/data/churchConfig';
 import { filterActivities, type ActivityStatus } from '../utils/churchLogic';
 import { PageHeader } from '../components/PageHeader';
 import { ResilientImage } from '../components/ResilientImage';

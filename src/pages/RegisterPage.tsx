@@ -9,7 +9,7 @@ import {
   Settings2,
   UserPlus,
 } from 'lucide-react';
-import { churchConfig } from '../data/churchConfig';
+import { churchConfig } from '@/src/data/churchConfig';
 import {
   buildGoogleFormTemplateChecklist,
   getDefaultMemberFormConfig,

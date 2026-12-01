@@ -1,5 +1,5 @@
 import { Clock, ExternalLink, MapPin, Phone } from 'lucide-react';
-import { churchConfig } from '../data/churchConfig';
+import { churchConfig } from '@/src/data/churchConfig';
 import { buildGoogleMapsUrl } from '../utils/churchLogic';
 import { PageHeader } from '../components/PageHeader';
 import { SubmissionForm } from '../components/SubmissionForm';

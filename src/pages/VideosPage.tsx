@@ -10,7 +10,7 @@ import {
   RefreshCw,
   Video,
 } from 'lucide-react';
-import { CHURCH_MEDIA, churchConfig } from '../data/churchConfig';
+import { CHURCH_MEDIA, churchConfig } from '@/src/data/churchConfig';
 import { useFacebookVideos } from '../hooks/useFacebookVideos';
 import { isSafeFacebookUrl, type VideoSortMode } from '../utils/facebookVideoLogic';
 import { PageHeader } from '../components/PageHeader';

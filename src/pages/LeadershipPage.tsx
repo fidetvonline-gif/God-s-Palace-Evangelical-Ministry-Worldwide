@@ -1,6 +1,6 @@
 import { ArrowRight, Award, BookOpen, GraduationCap, Heart, Mail, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { churchConfig } from '../data/churchConfig';
+import { churchConfig } from '@/src/data/churchConfig';
 import { ResilientImage } from '../components/ResilientImage';
 
 function getInitials(name: string): string {

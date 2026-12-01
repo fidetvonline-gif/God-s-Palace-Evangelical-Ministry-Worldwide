@@ -1,5 +1,5 @@
 import { Shield } from 'lucide-react';
-import { churchConfig } from '../data/churchConfig';
+import { churchConfig } from '@/src/data/churchConfig';
 import { PageHeader } from '../components/PageHeader';
 import { SubmissionForm } from '../components/SubmissionForm';
 

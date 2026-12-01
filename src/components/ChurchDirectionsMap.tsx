@@ -18,7 +18,7 @@ import {
   RotateCcw,
   Search,
 } from 'lucide-react';
-import { churchConfig } from '../data/churchConfig';
+import { churchConfig } from '@/src/data/churchConfig';
 import {
   TRAVEL_MODE_OPTIONS,
   buildGoogleMapsDirectionsUrl,

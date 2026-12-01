@@ -30,6 +30,7 @@ import {
   type ComputedRouteSummary,
   type LatLngLiteral,
 } from '../utils/directionsLogic';
+import { safeReadJsonResponse } from '../utils/httpJson';
 
 const ATTRIBUTION_IDS = ['gmp_mcp_codeassist_v1_aistudio'];
 
@@ -60,10 +61,10 @@ export function ChurchDirectionsMap({ compact = false }: ChurchDirectionsMapProp
 
     let active = true;
     fetch('/api/maps-config')
-      .then((res) => res.json())
-      .then((data) => {
+      .then((res) => safeReadJsonResponse<{ ok?: boolean; apiKey?: string }>(res))
+      .then(({ ok, data }) => {
         if (!active) return;
-        if (data?.ok && typeof data.apiKey === 'string') {
+        if (ok && data?.ok && typeof data.apiKey === 'string') {
           setApiKey(data.apiKey.trim());
         }
       })
@@ -218,7 +219,17 @@ function ChurchDirectionsMapInner({ compact }: { compact: boolean }) {
       // Server-side Geocoding API fallback
       try {
         const res = await fetch('/api/church-location');
-        const data = await res.json();
+        const parsed = await safeReadJsonResponse<{
+          ok?: boolean;
+          quotaExceeded?: boolean;
+          location?: {
+            lat?: number;
+            lng?: number;
+            formattedAddress?: string;
+            placeId?: string;
+          };
+        }>(res);
+        const data = parsed.data;
         if (!active) return;
 
         if (res.status === 429 || data?.quotaExceeded) {
@@ -226,6 +237,7 @@ function ChurchDirectionsMapInner({ compact }: { compact: boolean }) {
         }
 
         if (
+          parsed.ok &&
           data?.ok &&
           data.location &&
           typeof data.location.lat === 'number' &&

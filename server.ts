@@ -270,7 +270,7 @@ async function startServer() {
       rawSort === 'popular' || rawSort === 'duration' ? rawSort : 'latest';
     try {
       const feed = await getRankedFacebookVideos(sortMode);
-      res.json({ ok: true, sortMode, ...feed });
+      res.json({ ok: true, sortMode, supportsStream: true, ...feed });
     } catch (err) {
       console.error('Failed to serve Facebook videos:', err);
       res.status(500).json({ ok: false, error: 'Unable to load church videos right now.' });

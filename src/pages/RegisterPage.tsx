@@ -18,6 +18,7 @@ import {
   type MemberFormConfig,
 } from '../utils/memberFormLogic';
 import { buildWhatsAppUrl } from '../utils/churchLogic';
+import { safeReadJsonResponse } from '../utils/httpJson';
 import { PageHeader } from '../components/PageHeader';
 
 const SECTIONS: Array<'Contact Information' | 'Personal & Household' | 'Church & Ministry Details'> = [
@@ -41,10 +42,10 @@ export function RegisterPage() {
   useEffect(() => {
     let active = true;
     fetch('/api/member-form')
-      .then((res) => res.json())
-      .then((data) => {
+      .then((res) => safeReadJsonResponse<{ ok?: boolean; config?: MemberFormConfig }>(res))
+      .then(({ ok, data }) => {
         if (!active) return;
-        if (data?.ok && data.config && parseGoogleFormUrl(data.config.embedUrl).valid) {
+        if (ok && data?.ok && data.config && parseGoogleFormUrl(data.config.embedUrl).valid) {
           setConfig(data.config);
           setFormUrlInput(data.config.viewUrl || defaultConfig.viewUrl);
           setFormTitleInput(
@@ -79,9 +80,14 @@ export function RegisterPage() {
           formTitle: formTitleInput.trim(),
         }),
       });
-      const data = await response.json();
-      if (!response.ok || !data.ok) {
-        throw new Error(data.error || 'Could not save Google Form link.');
+      const parsed = await safeReadJsonResponse<{
+        ok?: boolean;
+        error?: string;
+        config?: MemberFormConfig;
+      }>(response);
+      const data = parsed.data;
+      if (!parsed.ok || !data?.ok || !data.config) {
+        throw new Error(data?.error || 'Could not save Google Form link right now.');
       }
       setConfig(data.config);
       setFormUrlInput(data.config.viewUrl);
@@ -100,8 +106,8 @@ export function RegisterPage() {
     setSaveNotice(null);
     try {
       const response = await fetch('/api/member-form', { method: 'DELETE' });
-      const data = await response.json().catch(() => null);
-      const restored = data?.config ?? getDefaultMemberFormConfig();
+      const parsed = await safeReadJsonResponse<{ config?: MemberFormConfig }>(response);
+      const restored = parsed.data?.config ?? getDefaultMemberFormConfig();
       setConfig(restored);
       setFormUrlInput(restored.viewUrl);
       setFormTitleInput(restored.formTitle);

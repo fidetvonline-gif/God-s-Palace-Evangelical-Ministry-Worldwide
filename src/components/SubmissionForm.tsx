@@ -7,6 +7,7 @@ import {
   type SubmissionPayload,
   type SubmissionType,
 } from '../utils/churchLogic';
+import { safeReadJsonResponse } from '../utils/httpJson';
 
 interface SubmissionFormProps {
   mode: SubmissionType;
@@ -125,7 +126,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
         body: JSON.stringify({ ...(check.sanitized as SubmissionPayload), website }),
       });
 
-      const data = (await response.json()) as {
+      const parsed = await safeReadJsonResponse<{
         ok?: boolean;
         id?: string;
         message?: string;
@@ -133,14 +134,16 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
         notificationEmail?: string;
         error?: string;
         errors?: Record<string, string>;
-      };
+      }>(response);
+      const data = parsed.data;
 
-      if (!response.ok || !data.ok) {
-        if (data.errors) {
+      if (!parsed.ok || !data?.ok) {
+        if (data?.errors) {
           setErrors(data.errors);
         }
         setSubmitError(
-          data.error || 'We could not send your submission right now. Please try again.',
+          data?.error ||
+            `We could not send your submission online right now. Please email ${churchConfig.contact.email} or call ${churchConfig.contact.phone}.`,
         );
         return;
       }

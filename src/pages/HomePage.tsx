@@ -6,6 +6,7 @@ import { useFacebookVideos } from '../hooks/useFacebookVideos';
 import { filterActivities } from '../utils/churchLogic';
 import { isSafeFacebookUrl } from '../utils/facebookVideoLogic';
 import type { GivingConfig } from '../utils/givingLogic';
+import { safeReadJsonResponse } from '../utils/httpJson';
 import { ResilientImage } from '../components/ResilientImage';
 import { MinistryIcon } from '../components/MinistryIcon';
 import { ChurchDirectionsMap } from '../components/ChurchDirectionsMap';
@@ -21,9 +22,9 @@ export function HomePage() {
   useEffect(() => {
     let active = true;
     fetch('/api/giving-config')
-      .then((res) => res.json())
-      .then((data) => {
-        if (active && data?.ok && data.config) {
+      .then((res) => safeReadJsonResponse<{ ok?: boolean; config?: GivingConfig }>(res))
+      .then(({ ok, data }) => {
+        if (active && ok && data?.ok && data.config) {
           setGivingConfig(data.config);
         }
       })

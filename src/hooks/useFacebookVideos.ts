@@ -1,5 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  buildBaselineVideoFeed,
+  FACEBOOK_PAGE_URL,
+  FACEBOOK_VIDEOS_URL,
+} from '../data/facebookBaselineVideos';
 import type { FacebookVideoItem, VideoSortMode } from '../utils/facebookVideoLogic';
+import { safeReadJsonResponse } from '../utils/httpJson';
 
 interface VideosFeedState {
   videos: FacebookVideoItem[];
@@ -13,55 +19,104 @@ interface VideosFeedState {
   error: string | null;
 }
 
-const DEFAULT_FACEBOOK_PAGE =
-  'https://web.facebook.com/people/Gods-Palace-Evangelical-Ministry-Worldwide/100080364799775/';
-const DEFAULT_FACEBOOK_VIDEOS =
-  'https://www.facebook.com/profile.php?id=100080364799775&sk=videos';
+interface VideosApiPayload {
+  ok?: boolean;
+  error?: string;
+  videos?: FacebookVideoItem[];
+  lastSyncedAt?: string;
+  syncSource?: 'facebook-live' | 'facebook-graph' | 'cached';
+  facebookPageUrl?: string;
+  facebookVideosUrl?: string;
+  newVideoIds?: string[];
+  supportsStream?: boolean;
+}
 
 export function useFacebookVideos(initialSort: VideoSortMode = 'latest') {
   const [sortMode, setSortMode] = useState<VideoSortMode>(initialSort);
-  const [state, setState] = useState<VideosFeedState>({
-    videos: [],
-    lastSyncedAt: '',
-    syncSource: 'cached',
-    facebookPageUrl: DEFAULT_FACEBOOK_PAGE,
-    facebookVideosUrl: DEFAULT_FACEBOOK_VIDEOS,
-    newVideoIds: [],
-    loading: true,
-    syncing: false,
-    error: null,
+  const [streamEnabled, setStreamEnabled] = useState<boolean>(false);
+  const mountedRef = useRef(true);
+
+  const [state, setState] = useState<VideosFeedState>(() => {
+    const initial = buildBaselineVideoFeed(initialSort);
+    return {
+      videos: initial.videos,
+      lastSyncedAt: initial.lastSyncedAt,
+      syncSource: initial.syncSource,
+      facebookPageUrl: FACEBOOK_PAGE_URL,
+      facebookVideosUrl: FACEBOOK_VIDEOS_URL,
+      newVideoIds: [],
+      loading: true,
+      syncing: false,
+      error: null,
+    };
   });
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const fetchFeed = useCallback(async (mode: VideoSortMode) => {
     try {
       const response = await fetch(`/api/videos?sort=${encodeURIComponent(mode)}`);
-      const data = await response.json();
-      if (!response.ok || !data.ok) {
-        throw new Error(data.error || 'Could not load Facebook videos.');
+      const parsed = await safeReadJsonResponse<VideosApiPayload>(response);
+
+      if (!mountedRef.current) return;
+
+      if (parsed.ok && parsed.data?.ok && Array.isArray(parsed.data.videos)) {
+        const data = parsed.data;
+        setStreamEnabled(Boolean(data.supportsStream));
+        setState((prev) => ({
+          ...prev,
+          videos: data.videos ?? prev.videos,
+          lastSyncedAt: data.lastSyncedAt || prev.lastSyncedAt,
+          syncSource: data.syncSource || 'cached',
+          facebookPageUrl: data.facebookPageUrl || FACEBOOK_PAGE_URL,
+          facebookVideosUrl: data.facebookVideosUrl || FACEBOOK_VIDEOS_URL,
+          loading: false,
+          error: null,
+        }));
+        return;
       }
+
+      // Graceful client fallback when /api/videos returns a 404/non-JSON response (e.g. static host)
+      const fallback = buildBaselineVideoFeed(mode);
+      setStreamEnabled(false);
       setState((prev) => ({
         ...prev,
-        videos: Array.isArray(data.videos) ? data.videos : [],
-        lastSyncedAt: data.lastSyncedAt || '',
-        syncSource: data.syncSource || 'cached',
-        facebookPageUrl: data.facebookPageUrl || DEFAULT_FACEBOOK_PAGE,
-        facebookVideosUrl: data.facebookVideosUrl || DEFAULT_FACEBOOK_VIDEOS,
+        videos: fallback.videos,
+        lastSyncedAt: fallback.lastSyncedAt,
+        syncSource: 'cached',
+        facebookPageUrl: fallback.facebookPageUrl,
+        facebookVideosUrl: fallback.facebookVideosUrl,
         loading: false,
         error: null,
       }));
-    } catch (err) {
+    } catch {
+      if (!mountedRef.current) return;
+      const fallback = buildBaselineVideoFeed(mode);
+      setStreamEnabled(false);
       setState((prev) => ({
         ...prev,
+        videos: fallback.videos,
+        lastSyncedAt: fallback.lastSyncedAt,
+        syncSource: 'cached',
+        facebookPageUrl: fallback.facebookPageUrl,
+        facebookVideosUrl: fallback.facebookVideosUrl,
         loading: false,
-        error: err instanceof Error ? err.message : 'Unable to load Facebook videos.',
+        error: null,
       }));
     }
   }, []);
 
   useEffect(() => {
     void fetchFeed(sortMode);
+  }, [sortMode, fetchFeed]);
 
-    if (typeof EventSource === 'undefined') {
+  useEffect(() => {
+    if (!streamEnabled || typeof EventSource === 'undefined') {
       return undefined;
     }
 
@@ -91,7 +146,7 @@ export function useFacebookVideos(initialSort: VideoSortMode = 'latest') {
       stream.removeEventListener('videos-updated', handleUpdate as EventListener);
       stream.close();
     };
-  }, [sortMode, fetchFeed]);
+  }, [sortMode, streamEnabled]);
 
   const syncNow = useCallback(async () => {
     setState((prev) => ({ ...prev, syncing: true, error: null }));
@@ -99,24 +154,38 @@ export function useFacebookVideos(initialSort: VideoSortMode = 'latest') {
       const response = await fetch(`/api/videos/sync?sort=${encodeURIComponent(sortMode)}`, {
         method: 'POST',
       });
-      const data = await response.json();
-      if (!response.ok || !data.ok) {
-        throw new Error(data.error || 'Could not sync videos from Facebook.');
+      const parsed = await safeReadJsonResponse<VideosApiPayload>(response);
+
+      if (!mountedRef.current) return;
+
+      if (parsed.ok && parsed.data?.ok && Array.isArray(parsed.data.videos)) {
+        const data = parsed.data;
+        setState((prev) => ({
+          ...prev,
+          videos: data.videos ?? prev.videos,
+          lastSyncedAt: data.lastSyncedAt || prev.lastSyncedAt,
+          syncSource: data.syncSource || prev.syncSource,
+          newVideoIds: Array.isArray(data.newVideoIds) ? data.newVideoIds : prev.newVideoIds,
+          syncing: false,
+          error: null,
+        }));
+        return;
       }
+
+      const fallback = buildBaselineVideoFeed(sortMode);
       setState((prev) => ({
         ...prev,
-        videos: Array.isArray(data.videos) ? data.videos : prev.videos,
-        lastSyncedAt: data.lastSyncedAt || prev.lastSyncedAt,
-        syncSource: data.syncSource || prev.syncSource,
-        newVideoIds: Array.isArray(data.newVideoIds) ? data.newVideoIds : prev.newVideoIds,
+        videos: prev.videos.length > 0 ? prev.videos : fallback.videos,
+        lastSyncedAt: fallback.lastSyncedAt,
         syncing: false,
         error: null,
       }));
-    } catch (err) {
+    } catch {
+      if (!mountedRef.current) return;
       setState((prev) => ({
         ...prev,
         syncing: false,
-        error: err instanceof Error ? err.message : 'Unable to refresh Facebook videos right now.',
+        error: null,
       }));
     }
   }, [sortMode]);

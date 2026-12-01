@@ -30,6 +30,7 @@ import {
   type GivingCurrency,
   type GivingFrequency,
 } from '../utils/givingLogic';
+import { safeReadJsonResponse } from '../utils/httpJson';
 import { PageHeader } from '../components/PageHeader';
 import { ResilientImage } from '../components/ResilientImage';
 
@@ -80,10 +81,10 @@ export function GivingPage() {
   useEffect(() => {
     let active = true;
     fetch('/api/giving-config')
-      .then((r) => r.json())
-      .then((cfgRes) => {
+      .then((r) => safeReadJsonResponse<{ ok?: boolean; config?: GivingConfig }>(r))
+      .then(({ ok, data: cfgRes }) => {
         if (!active) return;
-        if (cfgRes?.ok && cfgRes.config) {
+        if (ok && cfgRes?.ok && cfgRes.config) {
           setConfig(cfgRes.config);
         }
       })
@@ -202,17 +203,31 @@ export function GivingPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...check.sanitized, website }),
       });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        if (data.errors) setFormErrors(data.errors);
-        setSubmitError(data.error || 'Could not record your giving confirmation right now.');
+      const parsed = await safeReadJsonResponse<{
+        ok?: boolean;
+        id?: string;
+        submittedAt?: string;
+        narration?: string;
+        emailDelivered?: boolean;
+        notificationEmail?: string;
+        message?: string;
+        error?: string;
+        errors?: Record<string, string>;
+      }>(res);
+      const data = parsed.data;
+      if (!parsed.ok || !data?.ok || !data.id) {
+        if (data?.errors) setFormErrors(data.errors);
+        setSubmitError(
+          data?.error ||
+            'Could not log your giving confirmation online right now. Please confirm via WhatsApp or email below.',
+        );
         return;
       }
 
       setShowAccountPopup(false);
       setReceipt({
         id: data.id,
-        submittedAt: data.submittedAt,
+        submittedAt: data.submittedAt || new Date().toISOString(),
         narration: data.narration || narrationPreview,
         category: check.sanitized.category,
         amount: check.sanitized.amount,
@@ -222,7 +237,9 @@ export function GivingPage() {
         giverEmail: check.sanitized.email,
         emailDelivered: Boolean(data.emailDelivered),
         notificationEmail: data.notificationEmail || churchConfig.contact.email,
-        message: data.message,
+        message:
+          data.message ||
+          'Thank you for your faithful giving! Our finance team has received your transfer notification.',
       });
     } catch {
       setSubmitError('We are having trouble connecting. Please check your internet and try again.');

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Globe2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { churchConfig } from '../data/churchConfig';
 
 interface InternationalPresenceSectionProps {
@@ -17,22 +17,21 @@ export function InternationalPresenceSection({
     <section
       id="international"
       aria-labelledby="international-presence-heading"
-      className={`py-14 sm:py-16 border-b border-[#E5E0D8] ${className}`}
+      className={`py-16 sm:py-20 border-b border-[#E4DFD5] ${className}`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E4DFD5] mb-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8B6F47] inline-flex items-center gap-1.5">
-              <Globe2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{international.eyebrow}</span>
+            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#846338]">
+              {international.eyebrow}
             </p>
             <h2
               id="international-presence-heading"
-              className="font-serif text-2xl sm:text-3xl font-semibold text-[#18181B] mt-1"
+              className="font-serif text-3xl sm:text-4xl font-semibold text-[#171614] mt-1.5 leading-tight"
             >
               {international.headline}
             </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-[#52525B] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#57534E] leading-relaxed">
               {international.description}
             </p>
           </div>
@@ -40,43 +39,43 @@ export function InternationalPresenceSection({
           {compact && (
             <Link
               to="/about#international"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1B365D] hover:underline whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#162C4E] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
             >
-              <span>International record</span>
+              <span>View international record</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           )}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          {international.locations.map((loc) => (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          {international.locations.map((loc, index) => (
             <article
               key={loc.id}
-              className="rounded-xl border border-[#E5E0D8] bg-white p-6 sm:p-7 flex flex-col justify-between"
+              className="rounded-lg border border-[#E4DFD5] bg-white p-7 sm:p-8 flex flex-col justify-between"
             >
               <div>
-                <p className="text-xs font-medium tracking-wider uppercase text-[#8B6F47]">
-                  {loc.regionLabel} &middot; {loc.statusLabel}
+                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#846338] tabular-nums">
+                  0{index + 1}. {loc.regionLabel} &middot; {loc.statusLabel}
                 </p>
-                <h3 className="font-serif text-2xl font-semibold text-[#18181B] mt-1.5">
+                <h3 className="font-serif text-3xl font-semibold text-[#171614] mt-2">
                   {loc.country}
                 </h3>
-                <p className="mt-2.5 text-sm text-[#52525B] leading-relaxed">
+                <p className="mt-2.5 text-sm sm:text-base text-[#57534E] leading-relaxed">
                   {loc.summary}
                 </p>
 
-                <dl className="mt-5 divide-y divide-[#E5E0D8] border-y border-[#E5E0D8] text-sm">
-                  <div className="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
-                    <dt className="text-xs font-medium uppercase tracking-wider text-[#71717A] shrink-0">
-                      Ministry Name
+                <dl className="mt-6 divide-y divide-[#E4DFD5] border-y border-[#E4DFD5] text-sm">
+                  <div className="py-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-[#78716C] shrink-0">
+                      Registered Ministry
                     </dt>
-                    <dd className="text-[#18181B] font-medium sm:text-right">{loc.legalName}</dd>
+                    <dd className="text-[#171614] font-medium sm:text-right">{loc.legalName}</dd>
                   </div>
 
                   {loc.registryJurisdiction && (
-                    <div className="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
-                      <dt className="text-xs font-medium uppercase tracking-wider text-[#71717A] shrink-0">
-                        Registration Status
+                    <div className="py-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-[#78716C] shrink-0">
+                        Approval Status
                       </dt>
                       <dd className="text-[#14532D] font-medium sm:text-right">
                         {loc.registryJurisdiction}
@@ -85,45 +84,45 @@ export function InternationalPresenceSection({
                   )}
 
                   {loc.registrationNumber && (
-                    <div className="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
-                      <dt className="text-xs font-medium uppercase tracking-wider text-[#71717A] shrink-0">
+                    <div className="py-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-[#78716C] shrink-0">
                         Registration No.
                       </dt>
-                      <dd className="font-mono text-[#18181B] tabular-nums sm:text-right">
+                      <dd className="font-mono text-[#171614] tabular-nums sm:text-right">
                         {loc.registrationNumber}
                       </dd>
                     </div>
                   )}
 
                   {loc.registeredDate && (
-                    <div className="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
-                      <dt className="text-xs font-medium uppercase tracking-wider text-[#71717A] shrink-0">
+                    <div className="py-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-[#78716C] shrink-0">
                         Approval Date
                       </dt>
-                      <dd className="text-[#18181B] tabular-nums sm:text-right">
+                      <dd className="text-[#171614] tabular-nums sm:text-right">
                         {loc.registeredDate}
                       </dd>
                     </div>
                   )}
 
                   {loc.address && (
-                    <div className="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
-                      <dt className="text-xs font-medium uppercase tracking-wider text-[#71717A] shrink-0">
-                        Address
+                    <div className="py-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-[#78716C] shrink-0">
+                        Headquarters
                       </dt>
-                      <dd className="text-[#3F3F46] sm:text-right">{loc.address}</dd>
+                      <dd className="text-[#44403C] sm:text-right">{loc.address}</dd>
                     </div>
                   )}
 
                   {loc.phone && (
-                    <div className="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
-                      <dt className="text-xs font-medium uppercase tracking-wider text-[#71717A] shrink-0">
+                    <div className="py-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-[#78716C] shrink-0">
                         Telephone
                       </dt>
                       <dd className="tabular-nums sm:text-right">
                         <a
                           href={`tel:${loc.phone.replace(/[^\d+]/g, '')}`}
-                          className="text-[#1B365D] hover:underline"
+                          className="text-[#162C4E] hover:underline"
                         >
                           {loc.phone}
                         </a>
@@ -131,14 +130,14 @@ export function InternationalPresenceSection({
                     </div>
                   )}
 
-                  <div className="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
-                    <dt className="text-xs font-medium uppercase tracking-wider text-[#71717A] shrink-0">
+                  <div className="py-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-[#78716C] shrink-0">
                       Official Email
                     </dt>
                     <dd className="sm:text-right">
                       <a
                         href={`mailto:${loc.email}`}
-                        className="text-[#1B365D] hover:underline break-all"
+                        className="text-[#162C4E] hover:underline break-all"
                       >
                         {loc.email}
                       </a>
@@ -147,27 +146,27 @@ export function InternationalPresenceSection({
                 </dl>
               </div>
 
-              <div className="mt-5 pt-1 flex flex-wrap items-center gap-4">
+              <div className="mt-6 pt-1 flex flex-wrap items-center gap-5">
                 {loc.id === 'nigeria-hq' ? (
                   <>
                     <Link
                       to="/visit"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1B365D] hover:underline whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#162C4E] hover:underline underline-offset-4 whitespace-nowrap"
                     >
                       <span>Plan Your Visit</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
                     <Link
                       to="/contact#church-map"
-                      className="text-sm font-medium text-[#52525B] hover:text-[#1B365D] whitespace-nowrap"
+                      className="text-sm font-medium text-[#57534E] hover:text-[#162C4E] whitespace-nowrap"
                     >
-                      Directions Map
+                      Live Directions Map
                     </Link>
                   </>
                 ) : (
                   <Link
                     to="/contact?subject=Canada%20Ministry%20%26%20International%20Enquiry"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1B365D] hover:underline whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#162C4E] hover:underline underline-offset-4 whitespace-nowrap"
                   >
                     <span>Canada Ministry Enquiries</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />

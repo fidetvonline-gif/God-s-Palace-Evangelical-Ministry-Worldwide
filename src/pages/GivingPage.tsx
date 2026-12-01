@@ -274,7 +274,7 @@ export function GivingPage() {
     : undefined;
 
   const inputBase =
-    'w-full px-3.5 py-2.5 text-sm text-[#18181B] bg-white border rounded-lg transition-colors placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#1B365D]/20 focus:border-[#1B365D]';
+    'w-full px-3.5 py-2.5 text-sm text-[#171614] bg-white border rounded-lg transition-colors placeholder:text-[#78716C] focus:outline-none focus:ring-2 focus:ring-[#162C4E]/20 focus:border-[#162C4E]';
 
   return (
     <div>
@@ -282,6 +282,7 @@ export function GivingPage() {
         eyebrow={churchConfig.giving.eyebrow}
         title={churchConfig.giving.headline}
         description={churchConfig.giving.description}
+        breadcrumb="Stewardship & Giving"
       />
 
       {/* POPUP MODAL: Official Church Bank Account Details & WhatsApp Contact */}
@@ -292,15 +293,15 @@ export function GivingPage() {
           aria-labelledby="popup-account-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs"
         >
-          <div className="bg-white border border-[#E5E0D8] rounded-xl max-w-lg w-full overflow-hidden shadow-2xl">
-            <div className="px-6 py-4 border-b border-[#E5E0D8] bg-[#FAF9F6] flex items-center justify-between gap-3">
+          <div className="bg-white border border-[#E4DFD5] rounded-lg max-w-lg w-full overflow-hidden shadow-2xl">
+            <div className="px-6 py-4 border-b border-[#E4DFD5] bg-[#F8F6F1] flex items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#8B6F47]">
+                <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#846338]">
                   Transfer Destination · {selectedCategory.label}
                 </p>
                 <h2
                   id="popup-account-title"
-                  className="font-serif text-xl sm:text-2xl font-semibold text-[#18181B]"
+                  className="font-serif text-xl sm:text-2xl font-semibold text-[#171614]"
                 >
                   Official Church Account Details
                 </h2>
@@ -309,45 +310,45 @@ export function GivingPage() {
                 type="button"
                 onClick={() => setShowAccountPopup(false)}
                 aria-label="Close account details popup"
-                className="w-9 h-9 rounded-lg border border-[#E5E0D8] bg-white text-[#52525B] hover:text-[#18181B] hover:bg-[#F2EFE9] inline-flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-lg border border-[#E4DFD5] bg-white text-[#57534E] hover:text-[#171614] hover:bg-[#EFECE5] inline-flex items-center justify-center transition-colors"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
             <div className="p-6 space-y-5">
-              <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#E5E0D8]">
-                <span className="text-sm text-[#52525B]">Amount to Transfer</span>
-                <span className="font-mono text-xl font-semibold text-[#1B365D] tabular-nums">
+              <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#E4DFD5]">
+                <span className="text-sm text-[#57534E]">Amount to Transfer</span>
+                <span className="font-mono text-xl font-semibold text-[#162C4E] tabular-nums">
                   {formatGivingAmount(parsedAmount, currency)}
                 </span>
               </div>
 
               <dl className="space-y-2.5 text-sm">
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-[#52525B]">Bank Name</dt>
-                  <dd className="font-semibold text-[#18181B]">{primaryAcc.bankName}</dd>
+                  <dt className="text-[#57534E]">Bank Name</dt>
+                  <dd className="font-semibold text-[#171614]">{primaryAcc.bankName}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-[#52525B]">Account Name</dt>
-                  <dd className="font-semibold text-[#18181B] text-right">
+                  <dt className="text-[#57534E]">Account Name</dt>
+                  <dd className="font-semibold text-[#171614] text-right">
                     {primaryAcc.accountName}
                   </dd>
                 </div>
               </dl>
 
-              <div className="p-4 rounded-xl bg-[#FAF9F6] border border-[#E5E0D8]">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#8B6F47]">
+              <div className="p-4 rounded-lg bg-[#F8F6F1] border border-[#E4DFD5]">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#846338]">
                   Account Number
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
-                  <span className="font-mono text-xl sm:text-3xl font-semibold tracking-wider text-[#1B365D] tabular-nums">
+                  <span className="font-mono text-xl sm:text-3xl font-semibold tracking-wider text-[#162C4E] tabular-nums">
                     {primaryAcc.accountNumber}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleCopy('popup-acc-num', primaryAcc.accountNumber)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#1B365D] rounded-lg hover:bg-[#132744] transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] transition-colors whitespace-nowrap shrink-0"
                   >
                     {copiedKey === 'popup-acc-num' ? (
                       <>
@@ -364,17 +365,17 @@ export function GivingPage() {
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-lg bg-[#F2EFE9]/60 border border-[#E5E0D8] flex flex-wrap items-center justify-between gap-2">
+              <div className="p-3.5 rounded-lg bg-[#EFECE5]/60 border border-[#E4DFD5] flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-xs text-[#52525B]">Suggested Narration</p>
-                  <p className="font-mono text-xs sm:text-sm font-semibold text-[#18181B]">
+                  <p className="text-xs text-[#57534E]">Suggested Narration</p>
+                  <p className="font-mono text-xs sm:text-sm font-semibold text-[#171614]">
                     {narrationPreview}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleCopy('popup-narration', narrationPreview)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#1B365D] bg-white border border-[#D6D0C4] rounded-lg hover:bg-[#F2EFE9]"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5]"
                 >
                   {copiedKey === 'popup-narration' ? 'Copied' : 'Copy'}
                 </button>
@@ -384,9 +385,9 @@ export function GivingPage() {
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#14532D]">
                   After Sending Money · Confirm via WhatsApp
                 </p>
-                <p className="text-xs text-[#3F3F46] leading-relaxed">
+                <p className="text-xs text-[#57534E] leading-relaxed">
                   Once your transfer is sent, message our church office on WhatsApp at{' '}
-                  <strong className="font-semibold text-[#18181B] tabular-nums">
+                  <strong className="font-semibold text-[#171614] tabular-nums">
                     {churchConfig.contact.phone}
                   </strong>{' '}
                   or click confirm below so we can acknowledge your gift.
@@ -410,7 +411,7 @@ export function GivingPage() {
                     setTransferConfirmed(true);
                     void submitGivingConfirmation(true);
                   }}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#1B365D] rounded-lg hover:bg-[#132744] disabled:opacity-60 transition-colors whitespace-nowrap"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] disabled:opacity-60 transition-colors whitespace-nowrap"
                 >
                   {isSubmitting ? (
                     <>
@@ -427,7 +428,7 @@ export function GivingPage() {
                 <button
                   type="button"
                   onClick={() => setShowAccountPopup(false)}
-                  className="px-4 py-3 text-sm font-medium text-[#52525B] bg-white border border-[#D6D0C4] rounded-lg hover:bg-[#F2EFE9] transition-colors whitespace-nowrap"
+                  className="px-4 py-3 text-sm font-medium text-[#57534E] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5] transition-colors whitespace-nowrap"
                 >
                   Add Transfer Ref
                 </button>
@@ -442,7 +443,7 @@ export function GivingPage() {
           {/* LEFT COLUMN: Display Picture, Official Church Account & Finance Office */}
           <div className="lg:col-span-5 space-y-6">
             {/* Featured Display Picture */}
-            <figure className="bg-white border border-[#E5E0D8] rounded-xl overflow-hidden">
+            <figure className="bg-white border border-[#E4DFD5] rounded-lg overflow-hidden">
               <div className="aspect-[4/3] overflow-hidden">
                 <ResilientImage
                   src={churchConfig.giving.displayImage}
@@ -452,22 +453,22 @@ export function GivingPage() {
                   fallbackTitle={churchConfig.identity.name}
                 />
               </div>
-              <figcaption className="px-5 py-3 text-xs text-[#52525B] border-t border-[#E5E0D8]">
-                {churchConfig.giving.displayCaption}
+              <figcaption className="px-5 py-3 text-xs font-serif italic text-[#57534E] border-t border-[#E4DFD5]">
+                Fig. · {churchConfig.giving.displayCaption}
               </figcaption>
             </figure>
 
             {/* Official Church Bank Account Card */}
-            <div className="bg-white border border-[#E5E0D8] rounded-xl overflow-hidden">
-              <div className="px-6 py-5 border-b border-[#E5E0D8] bg-[#FAF9F6] flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#1B365D] text-white flex items-center justify-center shrink-0">
+            <div className="bg-white border border-[#E4DFD5] rounded-lg overflow-hidden">
+              <div className="px-6 py-5 border-b border-[#E4DFD5] bg-[#F8F6F1] flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-[#162C4E] text-white flex items-center justify-center shrink-0">
                   <Landmark className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#8B6F47]">
+                  <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#846338]">
                     Direct Bank Transfer
                   </p>
-                  <h2 className="font-serif text-xl font-semibold text-[#18181B]">
+                  <h2 className="font-serif text-xl font-semibold text-[#171614]">
                     Official Church Account
                   </h2>
                 </div>
@@ -475,50 +476,50 @@ export function GivingPage() {
 
               <div className="p-6 space-y-5">
                 {loadingConfig ? (
-                  <div className="py-4 text-sm text-[#52525B] flex items-center gap-2">
-                    <Loader2 className="w-4 h-4 animate-spin text-[#1B365D]" aria-hidden="true" />
+                  <div className="py-4 text-sm text-[#57534E] flex items-center gap-2">
+                    <Loader2 className="w-4 h-4 animate-spin text-[#162C4E]" aria-hidden="true" />
                     <span>Loading church account details...</span>
                   </div>
                 ) : (
                   <>
-                    <dl className="divide-y divide-[#E5E0D8] border-y border-[#E5E0D8] text-sm">
+                    <dl className="divide-y divide-[#E4DFD5] border-y border-[#E4DFD5] text-sm">
                       <div className="py-3 flex items-center justify-between gap-4">
-                        <dt className="text-[#52525B]">Bank Name</dt>
-                        <dd className="font-semibold text-[#18181B] text-right">
+                        <dt className="text-[#57534E]">Bank Name</dt>
+                        <dd className="font-semibold text-[#171614] text-right">
                           {primaryAcc.bankName}
                         </dd>
                       </div>
                       <div className="py-3 flex items-center justify-between gap-4">
-                        <dt className="text-[#52525B]">Account Name</dt>
-                        <dd className="font-semibold text-[#18181B] text-right">
+                        <dt className="text-[#57534E]">Account Name</dt>
+                        <dd className="font-semibold text-[#171614] text-right">
                           {primaryAcc.accountName}
                         </dd>
                       </div>
                       {primaryAcc.routingOrSwift && (
                         <div className="py-3 flex items-center justify-between gap-4">
-                          <dt className="text-[#52525B]">SWIFT / Sort Code</dt>
-                          <dd className="font-mono text-xs font-medium text-[#18181B] tabular-nums">
+                          <dt className="text-[#57534E]">SWIFT / Sort Code</dt>
+                          <dd className="font-mono text-xs font-medium text-[#171614] tabular-nums">
                             {primaryAcc.routingOrSwift}
                           </dd>
                         </div>
                       )}
                     </dl>
 
-                    <div className="p-4 rounded-lg bg-[#FAF9F6] border border-[#E5E0D8]">
-                      <p className="text-xs font-medium uppercase tracking-wider text-[#8B6F47]">
+                    <div className="p-4 rounded-lg bg-[#F8F6F1] border border-[#E4DFD5]">
+                      <p className="text-xs font-medium uppercase tracking-wider text-[#846338]">
                         Account Number
                       </p>
                       <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
                         <span
                           data-testid="primary-account-number"
-                          className="font-mono text-xl sm:text-3xl font-semibold tracking-wider text-[#1B365D] tabular-nums"
+                          className="font-mono text-xl sm:text-3xl font-semibold tracking-wider text-[#162C4E] tabular-nums"
                         >
                           {primaryAcc.accountNumber}
                         </span>
                         <button
                           type="button"
                           onClick={() => handleCopy('primary-num', primaryAcc.accountNumber)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#1B365D] rounded-lg hover:bg-[#132744] transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] transition-colors whitespace-nowrap shrink-0"
                         >
                           {copiedKey === 'primary-num' ? (
                             <>
@@ -538,7 +539,7 @@ export function GivingPage() {
                     <button
                       type="button"
                       onClick={() => handleCopy('full-details', fullCopyText)}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-medium text-[#1B365D] bg-white border border-[#D6D0C4] rounded-lg hover:bg-[#F2EFE9] transition-colors whitespace-nowrap"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5] transition-colors whitespace-nowrap"
                     >
                       {copiedKey === 'full-details' ? (
                         <>
@@ -554,17 +555,17 @@ export function GivingPage() {
                     </button>
 
                     {config.secondaryAccount && (
-                      <div className="pt-4 border-t border-[#E5E0D8] space-y-2.5">
-                        <p className="text-xs font-medium uppercase tracking-wider text-[#8B6F47]">
+                      <div className="pt-4 border-t border-[#E4DFD5] space-y-2.5">
+                        <p className="text-xs font-medium uppercase tracking-wider text-[#846338]">
                           {config.secondaryAccount.label}
                         </p>
-                        <div className="p-3.5 rounded-lg bg-[#FAF9F6] border border-[#E5E0D8] flex items-center justify-between gap-3">
+                        <div className="p-3.5 rounded-lg bg-[#F8F6F1] border border-[#E4DFD5] flex items-center justify-between gap-3">
                           <div className="min-w-0">
-                            <p className="text-xs text-[#52525B]">
+                            <p className="text-xs text-[#57534E]">
                               {config.secondaryAccount.bankName} &middot;{' '}
                               {config.secondaryAccount.accountName}
                             </p>
-                            <p className="font-mono text-base font-semibold text-[#18181B] tabular-nums mt-0.5">
+                            <p className="font-mono text-base font-semibold text-[#171614] tabular-nums mt-0.5">
                               {config.secondaryAccount.accountNumber}
                             </p>
                           </div>
@@ -573,7 +574,7 @@ export function GivingPage() {
                             onClick={() =>
                               handleCopy('sec-num', config.secondaryAccount?.accountNumber || '')
                             }
-                            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#1B365D] bg-white border border-[#D6D0C4] rounded-lg hover:bg-[#F2EFE9] whitespace-nowrap shrink-0"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5] whitespace-nowrap shrink-0"
                           >
                             {copiedKey === 'sec-num' ? (
                               <>
@@ -591,7 +592,7 @@ export function GivingPage() {
                       </div>
                     )}
 
-                    <p className="text-xs text-[#52525B] leading-relaxed">
+                    <p className="text-xs text-[#57534E] leading-relaxed">
                       {config.transferInstructions}
                     </p>
                   </>
@@ -600,19 +601,19 @@ export function GivingPage() {
             </div>
 
             {/* Scripture, Email & WhatsApp Confirmation Card */}
-            <div className="p-6 rounded-xl border border-[#E5E0D8] bg-[#F2EFE9]/60 space-y-4">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8B6F47]">
+            <div className="p-6 rounded-lg border border-[#E4DFD5] bg-[#EFECE5]/60 space-y-4">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#846338]">
                 Word on Stewardship
               </p>
-              <blockquote className="py-3 border-y border-[#E5E0D8]">
-                <p className="font-serif italic text-base text-[#18181B] leading-relaxed">
+              <blockquote className="py-3 border-y border-[#E4DFD5]">
+                <p className="font-serif italic text-base text-[#171614] leading-relaxed">
                   &ldquo;{churchConfig.giving.scriptureQuote}&rdquo;
                 </p>
-                <footer className="mt-1.5 text-xs font-medium text-[#8B6F47]">
+                <footer className="mt-1.5 text-xs font-medium text-[#846338]">
                   {churchConfig.giving.scriptureReference}
                 </footer>
               </blockquote>
-              <div className="text-xs sm:text-sm text-[#52525B] space-y-2.5">
+              <div className="text-xs sm:text-sm text-[#57534E] space-y-2.5">
                 <p>After transferring, contact our church office to confirm:</p>
                 <div className="flex flex-col gap-2">
                   <a
@@ -626,7 +627,7 @@ export function GivingPage() {
                   </a>
                   <a
                     href={`mailto:${churchConfig.contact.email}`}
-                    className="inline-flex items-center gap-1.5 font-medium text-[#1B365D] hover:underline"
+                    className="inline-flex items-center gap-1.5 font-medium text-[#162C4E] hover:underline"
                   >
                     <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Email: {churchConfig.contact.email}</span>
@@ -643,7 +644,7 @@ export function GivingPage() {
                 ref={receiptRef}
                 role="status"
                 aria-live="polite"
-                className="scroll-mt-24 bg-white border border-[#E5E0D8] rounded-xl p-6 sm:p-8 space-y-6"
+                className="scroll-mt-24 bg-white border border-[#E4DFD5] rounded-lg p-6 sm:p-8 space-y-6"
               >
                 <div className="flex items-start gap-3.5">
                   <CheckCircle2
@@ -651,13 +652,13 @@ export function GivingPage() {
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8B6F47]">
+                    <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#846338]">
                       Giving Confirmation Receipt
                     </p>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#18181B] mt-1">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#171614] mt-1">
                       God Bless You for Your Faithfulness
                     </h2>
-                    <p className="mt-2 text-sm sm:text-base text-[#52525B] leading-relaxed">
+                    <p className="mt-2 text-sm sm:text-base text-[#57534E] leading-relaxed">
                       {receipt.message}
                       {receipt.emailDelivered && receipt.notificationEmail
                         ? ` Forwarded directly to ${receipt.notificationEmail}.`
@@ -666,53 +667,53 @@ export function GivingPage() {
                   </div>
                 </div>
 
-                <dl className="divide-y divide-[#E5E0D8] border-y border-[#E5E0D8] text-sm">
+                <dl className="divide-y divide-[#E4DFD5] border-y border-[#E4DFD5] text-sm">
                   <div className="py-3 flex items-center justify-between gap-4">
-                    <dt className="text-[#52525B]">Reference Number</dt>
-                    <dd className="font-mono font-semibold text-[#1B365D] tabular-nums">
+                    <dt className="text-[#57534E]">Reference Number</dt>
+                    <dd className="font-mono font-semibold text-[#162C4E] tabular-nums">
                       {receipt.id}
                     </dd>
                   </div>
                   <div className="py-3 flex items-center justify-between gap-4">
-                    <dt className="text-[#52525B]">Giving Purpose</dt>
-                    <dd className="font-medium text-[#18181B]">
+                    <dt className="text-[#57534E]">Giving Purpose</dt>
+                    <dd className="font-medium text-[#171614]">
                       {getGivingCategory(receipt.category).label} (
                       {receipt.frequency === 'monthly' ? 'Monthly Covenant' : 'One-Time'})
                     </dd>
                   </div>
                   <div className="py-3 flex items-center justify-between gap-4">
-                    <dt className="text-[#52525B]">Amount</dt>
-                    <dd className="font-mono text-lg font-semibold text-[#18181B] tabular-nums">
+                    <dt className="text-[#57534E]">Amount</dt>
+                    <dd className="font-mono text-lg font-semibold text-[#171614] tabular-nums">
                       {formatGivingAmount(receipt.amount, receipt.currency)}
                     </dd>
                   </div>
                   <div className="py-3 flex items-center justify-between gap-4">
-                    <dt className="text-[#52525B]">Donor</dt>
-                    <dd className="text-[#18181B]">{receipt.giverName || 'Anonymous'}</dd>
+                    <dt className="text-[#57534E]">Donor</dt>
+                    <dd className="text-[#171614]">{receipt.giverName || 'Anonymous'}</dd>
                   </div>
                   <div className="py-3 flex items-center justify-between gap-4">
-                    <dt className="text-[#52525B]">Bank Account Used</dt>
-                    <dd className="font-mono text-xs text-[#18181B] tabular-nums">
+                    <dt className="text-[#57534E]">Bank Account Used</dt>
+                    <dd className="font-mono text-xs text-[#171614] tabular-nums">
                       {primaryAcc.bankName} · {primaryAcc.accountNumber}
                     </dd>
                   </div>
                   <div className="py-3 flex items-center justify-between gap-4">
-                    <dt className="text-[#52525B]">Transfer Narration</dt>
-                    <dd className="font-mono text-xs text-[#18181B]">{receipt.narration}</dd>
+                    <dt className="text-[#57534E]">Transfer Narration</dt>
+                    <dd className="font-mono text-xs text-[#171614]">{receipt.narration}</dd>
                   </div>
                 </dl>
 
                 {/* Prominent WhatsApp Confirmation Callout After Sending */}
-                <div className="p-5 rounded-xl bg-[#F0FDF4] border border-[#BBF7D0] space-y-3">
+                <div className="p-5 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] space-y-3">
                   <div className="flex items-start gap-3">
                     <Phone className="w-5 h-5 text-[#14532D] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
                       <h3 className="font-serif text-lg font-semibold text-[#14532D]">
                         Send Transfer Alert via WhatsApp
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#3F3F46] mt-1 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#57534E] mt-1 leading-relaxed">
                         Message or call our church WhatsApp line at{' '}
-                        <strong className="font-semibold text-[#18181B] tabular-nums">
+                        <strong className="font-semibold text-[#171614] tabular-nums">
                           {churchConfig.contact.phone}
                         </strong>{' '}
                         to notify our finance team of your transfer.
@@ -733,7 +734,7 @@ export function GivingPage() {
                     {!receipt.emailDelivered && receiptMailHref && (
                       <a
                         href={receiptMailHref}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#1B365D] bg-white border border-[#D6D0C4] rounded-lg hover:bg-[#FAF9F6] transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#F8F6F1] transition-colors whitespace-nowrap"
                       >
                         <Mail className="w-4 h-4" aria-hidden="true" />
                         <span>Email Copy to {churchConfig.contact.email}</span>
@@ -746,7 +747,7 @@ export function GivingPage() {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#18181B] bg-white border border-[#D6D0C4] rounded-lg hover:bg-[#F2EFE9] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#171614] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5] transition-colors whitespace-nowrap"
                   >
                     <Printer className="w-4 h-4" aria-hidden="true" />
                     <span>Print Receipt</span>
@@ -754,24 +755,24 @@ export function GivingPage() {
                   <button
                     type="button"
                     onClick={resetGivingFlow}
-                    className="inline-flex items-center px-4 py-2.5 text-sm font-medium text-[#1B365D] hover:underline whitespace-nowrap"
+                    className="inline-flex items-center px-4 py-2.5 text-sm font-medium text-[#162C4E] hover:underline whitespace-nowrap"
                   >
                     Give Another Tithe or Offering
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="bg-white border border-[#E5E0D8] rounded-xl overflow-hidden">
+              <div className="bg-white border border-[#E4DFD5] rounded-lg overflow-hidden">
                 {/* Step Progress Bar */}
-                <div className="px-6 py-4 border-b border-[#E5E0D8] bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-1 p-1 bg-[#F2EFE9] rounded-lg">
+                <div className="px-6 py-4 border-b border-[#E4DFD5] bg-[#F8F6F1] flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-1 p-1 bg-[#EFECE5] rounded-lg">
                     <button
                       type="button"
                       onClick={() => setStep(1)}
                       className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                         step === 1
-                          ? 'bg-white text-[#1B365D] shadow-sm'
-                          : 'text-[#52525B] hover:text-[#18181B]'
+                          ? 'bg-white text-[#162C4E] shadow-sm'
+                          : 'text-[#57534E] hover:text-[#171614]'
                       }`}
                     >
                       1. Details &amp; Amount
@@ -781,14 +782,14 @@ export function GivingPage() {
                       onClick={handleProceedToDonate}
                       className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                         step === 2
-                          ? 'bg-white text-[#1B365D] shadow-sm'
-                          : 'text-[#52525B] hover:text-[#18181B]'
+                          ? 'bg-white text-[#162C4E] shadow-sm'
+                          : 'text-[#57534E] hover:text-[#171614]'
                       }`}
                     >
                       2. Transfer &amp; Confirm
                     </button>
                   </div>
-                  <span className="text-xs text-[#71717A] tabular-nums">Step {step} of 2</span>
+                  <span className="text-xs text-[#78716C] tabular-nums">Step {step} of 2</span>
                 </div>
 
                 <form onSubmit={handleSubmitGiving} noValidate className="p-6 sm:p-8 space-y-6">
@@ -820,13 +821,13 @@ export function GivingPage() {
                   {step === 1 && (
                     <div className="space-y-6">
                       <div>
-                        <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8B6F47]">
+                        <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#846338]">
                           Step 1 · Tithe, Offering &amp; Donor Details
                         </p>
-                        <h2 className="font-serif text-2xl font-semibold text-[#18181B] mt-1">
+                        <h2 className="font-serif text-2xl font-semibold text-[#171614] mt-1">
                           Enter Your Giving Details
                         </h2>
-                        <p className="mt-1.5 text-sm text-[#52525B]">
+                        <p className="mt-1.5 text-sm text-[#57534E]">
                           Choose what you are giving toward and enter your name and email to reveal
                           the church transfer account popup.
                         </p>
@@ -834,7 +835,7 @@ export function GivingPage() {
 
                       {/* Giving Type Grid */}
                       <div>
-                        <span className="block text-sm font-medium text-[#18181B] mb-2">
+                        <span className="block text-sm font-medium text-[#171614] mb-2">
                           What Are You Giving Toward?
                         </span>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -845,24 +846,24 @@ export function GivingPage() {
                                 key={item.id}
                                 type="button"
                                 onClick={() => setCategory(item.id)}
-                                className={`text-left p-3.5 rounded-xl border transition-colors ${
+                                className={`text-left p-3.5 rounded-lg border transition-colors ${
                                   selected
-                                    ? 'border-[#1B365D] bg-[#F8FAFC] ring-1 ring-[#1B365D]'
-                                    : 'border-[#E5E0D8] bg-white hover:bg-[#FAF9F6]'
+                                    ? 'border-[#162C4E] bg-[#F8FAFC] ring-1 ring-[#162C4E]'
+                                    : 'border-[#E4DFD5] bg-white hover:bg-[#F8F6F1]'
                                 }`}
                               >
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="font-serif text-base font-semibold text-[#18181B]">
+                                  <span className="font-serif text-base font-semibold text-[#171614]">
                                     {item.label}
                                   </span>
                                   {selected && (
                                     <Check
-                                      className="w-4 h-4 text-[#1B365D] shrink-0"
+                                      className="w-4 h-4 text-[#162C4E] shrink-0"
                                       aria-hidden="true"
                                     />
                                   )}
                                 </div>
-                                <p className="mt-1 text-xs text-[#52525B] leading-relaxed">
+                                <p className="mt-1 text-xs text-[#57534E] leading-relaxed">
                                   {item.description}
                                 </p>
                               </button>
@@ -876,7 +877,7 @@ export function GivingPage() {
                         <div>
                           <label
                             htmlFor="giving-currency"
-                            className="block text-sm font-medium text-[#18181B] mb-1.5"
+                            className="block text-sm font-medium text-[#171614] mb-1.5"
                           >
                             Currency
                           </label>
@@ -888,7 +889,7 @@ export function GivingPage() {
                               setCurrency(next);
                               setAmountInput(String(CURRENCY_META[next].presets[2]));
                             }}
-                            className={`${inputBase} border-[#D6D0C4]`}
+                            className={`${inputBase} border-[#D6CFC3]`}
                           >
                             {Object.values(CURRENCY_META).map((c) => (
                               <option key={c.code} value={c.code}>
@@ -899,17 +900,17 @@ export function GivingPage() {
                         </div>
 
                         <div>
-                          <span className="block text-sm font-medium text-[#18181B] mb-1.5">
+                          <span className="block text-sm font-medium text-[#171614] mb-1.5">
                             Frequency
                           </span>
-                          <div className="grid grid-cols-2 gap-1 p-1 bg-[#F2EFE9] rounded-lg">
+                          <div className="grid grid-cols-2 gap-1 p-1 bg-[#EFECE5] rounded-lg">
                             <button
                               type="button"
                               onClick={() => setFrequency('one_time')}
                               className={`py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                                 frequency === 'one_time'
-                                  ? 'bg-white text-[#1B365D] shadow-sm'
-                                  : 'text-[#52525B] hover:text-[#18181B]'
+                                  ? 'bg-white text-[#162C4E] shadow-sm'
+                                  : 'text-[#57534E] hover:text-[#171614]'
                               }`}
                             >
                               One-Time
@@ -919,8 +920,8 @@ export function GivingPage() {
                               onClick={() => setFrequency('monthly')}
                               className={`py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                                 frequency === 'monthly'
-                                  ? 'bg-white text-[#1B365D] shadow-sm'
-                                  : 'text-[#52525B] hover:text-[#18181B]'
+                                  ? 'bg-white text-[#162C4E] shadow-sm'
+                                  : 'text-[#57534E] hover:text-[#171614]'
                               }`}
                             >
                               Monthly
@@ -933,7 +934,7 @@ export function GivingPage() {
                       <div>
                         <label
                           htmlFor="giving-amount"
-                          className="block text-sm font-medium text-[#18181B] mb-2"
+                          className="block text-sm font-medium text-[#171614] mb-2"
                         >
                           Amount ({CURRENCY_META[currency].symbol}) *
                         </label>
@@ -952,8 +953,8 @@ export function GivingPage() {
                                 }}
                                 className={`py-2 px-2 text-xs font-medium rounded-lg border tabular-nums transition-colors whitespace-nowrap ${
                                   active
-                                    ? 'bg-[#1B365D] text-white border-[#1B365D]'
-                                    : 'bg-[#FAF9F6] text-[#18181B] border-[#E5E0D8] hover:bg-[#F2EFE9]'
+                                    ? 'bg-[#162C4E] text-white border-[#162C4E]'
+                                    : 'bg-[#F8F6F1] text-[#171614] border-[#E4DFD5] hover:bg-[#EFECE5]'
                                 }`}
                               >
                                 {formatGivingAmount(preset, currency)}
@@ -977,7 +978,7 @@ export function GivingPage() {
                           aria-invalid={Boolean(formErrors.amount)}
                           placeholder="Enter amount"
                           className={`${inputBase} font-mono text-base tabular-nums ${
-                            formErrors.amount ? 'border-[#991B1B]' : 'border-[#D6D0C4]'
+                            formErrors.amount ? 'border-[#991B1B]' : 'border-[#D6CFC3]'
                           }`}
                         />
                         {formErrors.amount && (
@@ -986,12 +987,12 @@ export function GivingPage() {
                       </div>
 
                       {/* Real Name & Email */}
-                      <div className="pt-2 border-t border-[#E5E0D8] space-y-4">
+                      <div className="pt-2 border-t border-[#E4DFD5] space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h3 className="text-sm font-semibold text-[#18181B]">
+                          <h3 className="text-sm font-semibold text-[#171614]">
                             Your Name &amp; Contact Information
                           </h3>
-                          <label className="inline-flex items-center gap-2 cursor-pointer text-xs text-[#52525B]">
+                          <label className="inline-flex items-center gap-2 cursor-pointer text-xs text-[#57534E]">
                             <input
                               type="checkbox"
                               checked={isAnonymous}
@@ -1003,7 +1004,7 @@ export function GivingPage() {
                                   email: '',
                                 }));
                               }}
-                              className="h-4 w-4 rounded border-[#D6D0C4] text-[#1B365D]"
+                              className="h-4 w-4 rounded border-[#D6CFC3] text-[#162C4E]"
                             />
                             <span>Give anonymously</span>
                           </label>
@@ -1014,7 +1015,7 @@ export function GivingPage() {
                             <div>
                               <label
                                 htmlFor="giving-name"
-                                className="block text-sm font-medium text-[#18181B] mb-1.5"
+                                className="block text-sm font-medium text-[#171614] mb-1.5"
                               >
                                 Full Name <span className="text-[#991B1B]">*</span>
                               </label>
@@ -1033,7 +1034,7 @@ export function GivingPage() {
                                 aria-invalid={Boolean(formErrors.giverName)}
                                 placeholder="Enter your real full name"
                                 className={`${inputBase} ${
-                                  formErrors.giverName ? 'border-[#991B1B]' : 'border-[#D6D0C4]'
+                                  formErrors.giverName ? 'border-[#991B1B]' : 'border-[#D6CFC3]'
                                 }`}
                               />
                               {formErrors.giverName && (
@@ -1046,7 +1047,7 @@ export function GivingPage() {
                             <div>
                               <label
                                 htmlFor="giving-email"
-                                className="block text-sm font-medium text-[#18181B] mb-1.5"
+                                className="block text-sm font-medium text-[#171614] mb-1.5"
                               >
                                 Email Address <span className="text-[#991B1B]">*</span>
                               </label>
@@ -1065,7 +1066,7 @@ export function GivingPage() {
                                 aria-invalid={Boolean(formErrors.email)}
                                 placeholder="you@example.com"
                                 className={`${inputBase} ${
-                                  formErrors.email ? 'border-[#991B1B]' : 'border-[#D6D0C4]'
+                                  formErrors.email ? 'border-[#991B1B]' : 'border-[#D6CFC3]'
                                 }`}
                               />
                               {formErrors.email && (
@@ -1079,10 +1080,10 @@ export function GivingPage() {
                           <div>
                             <label
                               htmlFor="giving-phone"
-                              className="block text-sm font-medium text-[#18181B] mb-1.5"
+                              className="block text-sm font-medium text-[#171614] mb-1.5"
                             >
                               Phone / WhatsApp{' '}
-                              <span className="text-[#71717A] font-normal">(Optional)</span>
+                              <span className="text-[#78716C] font-normal">(Optional)</span>
                             </label>
                             <input
                               id="giving-phone"
@@ -1097,7 +1098,7 @@ export function GivingPage() {
                               }}
                               placeholder="+234 813 695 8098"
                               className={`${inputBase} ${
-                                formErrors.phone ? 'border-[#991B1B]' : 'border-[#D6D0C4]'
+                                formErrors.phone ? 'border-[#991B1B]' : 'border-[#D6CFC3]'
                               }`}
                             />
                             {formErrors.phone && (
@@ -1108,10 +1109,10 @@ export function GivingPage() {
                           <div>
                             <label
                               htmlFor="giving-prayer-note"
-                              className="block text-sm font-medium text-[#18181B] mb-1.5"
+                              className="block text-sm font-medium text-[#171614] mb-1.5"
                             >
                               Prayer / Dedication Note{' '}
-                              <span className="text-[#71717A] font-normal">(Optional)</span>
+                              <span className="text-[#78716C] font-normal">(Optional)</span>
                             </label>
                             <input
                               id="giving-prayer-note"
@@ -1119,7 +1120,7 @@ export function GivingPage() {
                               value={prayerNote}
                               onChange={(e) => setPrayerNote(e.target.value)}
                               placeholder="Short prayer or thanksgiving note"
-                              className={`${inputBase} border-[#D6D0C4]`}
+                              className={`${inputBase} border-[#D6CFC3]`}
                             />
                           </div>
                         </div>
@@ -1129,7 +1130,7 @@ export function GivingPage() {
                         <button
                           type="button"
                           onClick={handleProceedToDonate}
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#1B365D] rounded-lg hover:bg-[#132744] transition-colors whitespace-nowrap"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] transition-colors whitespace-nowrap"
                         >
                           <span>Donate &amp; View Account Details</span>
                           <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -1143,38 +1144,38 @@ export function GivingPage() {
                     <div className="space-y-6">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8B6F47]">
+                          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#846338]">
                             Step 2 · Complete Bank Transfer
                           </p>
-                          <h2 className="font-serif text-2xl font-semibold text-[#18181B] mt-1">
+                          <h2 className="font-serif text-2xl font-semibold text-[#171614] mt-1">
                             Transfer &amp; Confirm Your {selectedCategory.label}
                           </h2>
                         </div>
                         <button
                           type="button"
                           onClick={() => setShowAccountPopup(true)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#1B365D] bg-[#FAF9F6] border border-[#D6D0C4] rounded-lg hover:bg-[#F2EFE9] whitespace-nowrap"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#162C4E] bg-[#F8F6F1] border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5] whitespace-nowrap"
                         >
                           <Landmark className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Pop Up Account Details</span>
                         </button>
                       </div>
 
-                      <div className="p-5 rounded-xl bg-[#FAF9F6] border border-[#E5E0D8] space-y-4">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#E5E0D8]">
+                      <div className="p-5 rounded-lg bg-[#F8F6F1] border border-[#E4DFD5] space-y-4">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#E4DFD5]">
                           <div>
-                            <p className="text-xs text-[#52525B]">
+                            <p className="text-xs text-[#57534E]">
                               {selectedCategory.label} &middot;{' '}
                               {frequency === 'monthly' ? 'Monthly Covenant' : 'One-Time'}
                             </p>
-                            <p className="font-mono text-2xl font-semibold text-[#1B365D] tabular-nums mt-0.5">
+                            <p className="font-mono text-2xl font-semibold text-[#162C4E] tabular-nums mt-0.5">
                               {formatGivingAmount(parsedAmount, currency)}
                             </p>
                           </div>
                           <button
                             type="button"
                             onClick={() => setStep(1)}
-                            className="text-xs font-medium text-[#1B365D] hover:underline"
+                            className="text-xs font-medium text-[#162C4E] hover:underline"
                           >
                             Edit Details
                           </button>
@@ -1182,30 +1183,30 @@ export function GivingPage() {
 
                         <div className="space-y-2.5 text-sm">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[#52525B] flex items-center gap-1.5">
-                              <Building2 className="w-4 h-4 text-[#1B365D]" aria-hidden="true" />
+                            <span className="text-[#57534E] flex items-center gap-1.5">
+                              <Building2 className="w-4 h-4 text-[#162C4E]" aria-hidden="true" />
                               <span>Bank Name:</span>
                             </span>
-                            <span className="font-semibold text-[#18181B]">
+                            <span className="font-semibold text-[#171614]">
                               {primaryAcc.bankName}
                             </span>
                           </div>
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[#52525B]">Account Name:</span>
-                            <span className="font-medium text-[#18181B] text-right">
+                            <span className="text-[#57534E]">Account Name:</span>
+                            <span className="font-medium text-[#171614] text-right">
                               {primaryAcc.accountName}
                             </span>
                           </div>
                           <div className="flex items-center justify-between gap-2 pt-1">
-                            <span className="text-[#52525B]">Account Number:</span>
+                            <span className="text-[#57534E]">Account Number:</span>
                             <span className="inline-flex items-center gap-2">
-                              <span className="font-mono text-base font-semibold text-[#1B365D] tabular-nums">
+                              <span className="font-mono text-base font-semibold text-[#162C4E] tabular-nums">
                                 {primaryAcc.accountNumber}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => handleCopy('step2-acc', primaryAcc.accountNumber)}
-                                className="px-2.5 py-1 text-xs font-medium text-[#1B365D] bg-white border border-[#D6D0C4] rounded-md hover:bg-[#F2EFE9]"
+                                className="px-2.5 py-1 text-xs font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#EFECE5]"
                               >
                                 {copiedKey === 'step2-acc' ? 'Copied' : 'Copy'}
                               </button>
@@ -1213,17 +1214,17 @@ export function GivingPage() {
                           </div>
                         </div>
 
-                        <div className="pt-3 border-t border-[#E5E0D8] flex flex-wrap items-center justify-between gap-2">
+                        <div className="pt-3 border-t border-[#E4DFD5] flex flex-wrap items-center justify-between gap-2">
                           <div>
-                            <p className="text-xs text-[#52525B]">Recommended Bank Narration</p>
-                            <p className="font-mono text-xs sm:text-sm font-semibold text-[#18181B] mt-0.5">
+                            <p className="text-xs text-[#57534E]">Recommended Bank Narration</p>
+                            <p className="font-mono text-xs sm:text-sm font-semibold text-[#171614] mt-0.5">
                               {narrationPreview}
                             </p>
                           </div>
                           <button
                             type="button"
                             onClick={() => handleCopy('narration', narrationPreview)}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#1B365D] bg-white border border-[#D6D0C4] rounded-lg hover:bg-[#F2EFE9] whitespace-nowrap"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5] whitespace-nowrap"
                           >
                             {copiedKey === 'narration' ? (
                               <>
@@ -1241,13 +1242,13 @@ export function GivingPage() {
                       </div>
 
                       <div className="p-4 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] flex flex-wrap items-center justify-between gap-3">
-                        <div className="text-xs text-[#3F3F46]">
+                        <div className="text-xs text-[#57534E]">
                           <p className="font-semibold text-[#14532D]">
                             WhatsApp Confirmation Line
                           </p>
                           <p className="mt-0.5 tabular-nums">
                             After transferring, contact{' '}
-                            <strong className="text-[#18181B]">{churchConfig.contact.phone}</strong>{' '}
+                            <strong className="text-[#171614]">{churchConfig.contact.phone}</strong>{' '}
                             on WhatsApp.
                           </p>
                         </div>
@@ -1265,10 +1266,10 @@ export function GivingPage() {
                       <div>
                         <label
                           htmlFor="giving-transfer-ref"
-                          className="block text-sm font-medium text-[#18181B] mb-1.5"
+                          className="block text-sm font-medium text-[#171614] mb-1.5"
                         >
                           Sender Bank or Transfer Reference{' '}
-                          <span className="text-[#71717A] font-normal">(Optional)</span>
+                          <span className="text-[#78716C] font-normal">(Optional)</span>
                         </label>
                         <input
                           id="giving-transfer-ref"
@@ -1276,7 +1277,7 @@ export function GivingPage() {
                           value={transferReference}
                           onChange={(e) => setTransferReference(e.target.value)}
                           placeholder="e.g., Zenith / GTBank Session ID"
-                          className={`${inputBase} border-[#D6D0C4]`}
+                          className={`${inputBase} border-[#D6CFC3]`}
                         />
                       </div>
 
@@ -1293,11 +1294,11 @@ export function GivingPage() {
                               }
                             }}
                             aria-invalid={Boolean(formErrors.transferConfirmed)}
-                            className="mt-1 h-4 w-4 rounded border-[#D6D0C4] text-[#1B365D] focus:ring-[#1B365D]"
+                            className="mt-1 h-4 w-4 rounded border-[#D6CFC3] text-[#162C4E] focus:ring-[#162C4E]"
                           />
-                          <span className="text-sm text-[#3F3F46] leading-snug">
+                          <span className="text-sm text-[#57534E] leading-snug">
                             I have completed this bank transfer for{' '}
-                            <strong className="font-semibold text-[#18181B] tabular-nums">
+                            <strong className="font-semibold text-[#171614] tabular-nums">
                               {formatGivingAmount(parsedAmount, currency)}
                             </strong>{' '}
                             to {primaryAcc.bankName} ({primaryAcc.accountNumber}).{' '}
@@ -1311,9 +1312,9 @@ export function GivingPage() {
                         )}
                       </div>
 
-                      <div className="p-3.5 rounded-lg bg-[#F2EFE9]/60 flex items-start gap-2.5 text-xs text-[#52525B]">
+                      <div className="p-3.5 rounded-lg bg-[#EFECE5]/60 flex items-start gap-2.5 text-xs text-[#57534E]">
                         <ShieldCheck
-                          className="w-4 h-4 text-[#1B365D] shrink-0 mt-0.5"
+                          className="w-4 h-4 text-[#162C4E] shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span>
@@ -1326,14 +1327,14 @@ export function GivingPage() {
                         <button
                           type="button"
                           onClick={() => setStep(1)}
-                          className="px-4 py-2.5 text-sm font-medium text-[#52525B] border border-[#D6D0C4] rounded-lg hover:bg-[#F2EFE9] transition-colors whitespace-nowrap"
+                          className="px-4 py-2.5 text-sm font-medium text-[#57534E] border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5] transition-colors whitespace-nowrap"
                         >
                           Back
                         </button>
                         <button
                           type="submit"
                           disabled={isSubmitting}
-                          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#1B365D] rounded-lg hover:bg-[#132744] disabled:opacity-60 transition-colors whitespace-nowrap"
+                          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] disabled:opacity-60 transition-colors whitespace-nowrap"
                         >
                           {isSubmitting && (
                             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />

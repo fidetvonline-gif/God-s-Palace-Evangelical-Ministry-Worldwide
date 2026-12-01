@@ -12,28 +12,32 @@ export function VisitPage() {
     <div>
       <PageHeader
         eyebrow="Plan Your Visit"
+        breadcrumb="Plan Your Visit"
         title={churchConfig.visitGuide.welcomeHeading}
         description={churchConfig.visitGuide.welcomeBody}
       />
 
-      <section className="py-14 sm:py-16">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <section className="py-16 sm:py-20 bg-[#F8F6F1]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: What to Expect & Location Info */}
           <div className="lg:col-span-5 space-y-8">
             <div>
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8B6F47]">
+              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#846338]">
                 First-Time Guide
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#18181B] mt-1">
+              <h2 className="font-serif text-3xl font-semibold text-[#171614] mt-1">
                 What to Expect
               </h2>
-              <div className="mt-5 divide-y divide-[#E5E0D8] border-y border-[#E5E0D8]">
-                {churchConfig.visitGuide.whatToExpect.map((item) => (
+              <div className="mt-5 divide-y divide-[#E4DFD5] border-y border-[#E4DFD5]">
+                {churchConfig.visitGuide.whatToExpect.map((item, idx) => (
                   <div key={item.title} className="py-4">
-                    <h3 className="font-serif text-lg font-semibold text-[#18181B]">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#846338] tabular-nums">
+                      0{idx + 1}.
+                    </p>
+                    <h3 className="font-serif text-xl font-semibold text-[#171614] mt-1">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-sm text-[#52525B] leading-relaxed">
+                    <p className="mt-1.5 text-sm text-[#57534E] leading-relaxed">
                       {item.detail}
                     </p>
                   </div>
@@ -41,39 +45,39 @@ export function VisitPage() {
               </div>
             </div>
 
-            <div className="bg-white border border-[#E5E0D8] rounded-xl p-6 space-y-4">
-              <h3 className="font-serif text-xl font-semibold text-[#18181B]">
+            <div className="bg-white border border-[#E4DFD5] rounded-lg p-7 space-y-4">
+              <h3 className="font-serif text-2xl font-semibold text-[#171614]">
                 Worship Times &amp; Address
               </h3>
-              <div className="space-y-3 text-sm text-[#52525B]">
+              <div className="space-y-3 text-sm text-[#57534E]">
                 <div className="flex items-start gap-2.5 tabular-nums">
                   <Clock
-                    className="w-4 h-4 text-[#1B365D] shrink-0 mt-0.5"
+                    className="w-4 h-4 text-[#162C4E] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <div className="space-y-1">
                     {churchConfig.services.slice(0, 2).map((service) => (
                       <p key={service.id}>
-                        <strong className="font-medium text-[#18181B]">
+                        <strong className="font-medium text-[#171614]">
                           {service.name}:
                         </strong>{' '}
-                        {service.day} · {service.time}
+                        {service.day} &middot; {service.time}
                       </p>
                     ))}
                   </div>
                 </div>
                 <p className="flex items-start gap-2.5">
                   <MapPin
-                    className="w-4 h-4 text-[#1B365D] shrink-0 mt-0.5"
+                    className="w-4 h-4 text-[#162C4E] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <span>{churchConfig.contact.fullAddress}</span>
                 </p>
                 <p className="flex items-center gap-2.5 tabular-nums">
-                  <Phone className="w-4 h-4 text-[#1B365D] shrink-0" aria-hidden="true" />
+                  <Phone className="w-4 h-4 text-[#162C4E] shrink-0" aria-hidden="true" />
                   <a
                     href={`tel:${churchConfig.contact.phone.replace(/[^\d+]/g, '')}`}
-                    className="hover:text-[#1B365D]"
+                    className="hover:text-[#162C4E]"
                   >
                     {churchConfig.contact.phone}
                   </a>
@@ -83,7 +87,7 @@ export function VisitPage() {
                 href={mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1B365D] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#162C4E] hover:underline underline-offset-4"
               >
                 <span>Open Directions in Google Maps</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -94,13 +98,13 @@ export function VisitPage() {
           {/* Right Column: First-Time Visitor Form */}
           <div className="lg:col-span-7">
             <div className="mb-5">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8B6F47]">
+              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#846338]">
                 Connect With Us
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#18181B] mt-1">
+              <h2 className="font-serif text-3xl font-semibold text-[#171614] mt-1">
                 Let Us Know You&rsquo;re Coming
               </h2>
-              <p className="mt-2 text-sm text-[#52525B]">
+              <p className="mt-2 text-sm text-[#57534E]">
                 Share a few details so our hospitality team can prepare a warm welcome.
               </p>
             </div>
@@ -110,17 +114,17 @@ export function VisitPage() {
       </section>
 
       {/* Interactive Directions Map */}
-      <section id="church-map" className="py-14 sm:py-16 bg-white border-t border-[#E5E0D8]">
+      <section id="church-map" className="py-16 sm:py-20 bg-white border-t border-[#E4DFD5]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8B6F47]">
+              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#846338]">
                 Live Directions
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#18181B] mt-1">
+              <h2 className="font-serif text-3xl font-semibold text-[#171614] mt-1">
                 Click the Map to Get Directions From Where You Are
               </h2>
-              <p className="mt-1.5 text-sm text-[#52525B] max-w-2xl">
+              <p className="mt-2 text-sm sm:text-base text-[#57534E] max-w-2xl">
                 Tap the map or select &ldquo;Pick My Location &amp; Get Directions&rdquo; to share
                 your current position and view step-by-step directions to the sanctuary.
               </p>
@@ -129,7 +133,7 @@ export function VisitPage() {
               href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1B365D] hover:underline whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#162C4E] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
             >
               <span>Open in Google Maps</span>
               <ExternalLink className="w-4 h-4" aria-hidden="true" />

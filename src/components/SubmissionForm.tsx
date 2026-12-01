@@ -181,7 +181,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
         ref={receiptRef}
         role="status"
         aria-live="polite"
-        className="scroll-mt-24 bg-white border border-[#E5E0D8] rounded-xl p-6 sm:p-8"
+        className="scroll-mt-24 bg-white border border-[#E4DFD5] rounded-lg p-6 sm:p-8"
       >
         <div className="flex items-start gap-3">
           <CheckCircle2
@@ -189,15 +189,15 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
             aria-hidden="true"
           />
           <div>
-            <h3 className="font-serif text-2xl font-semibold text-[#18181B]">
+            <h3 className="font-serif text-2xl font-semibold text-[#171614]">
               {mode === 'prayer'
                 ? 'Prayer Request Received'
                 : mode === 'visitor'
                   ? 'We Look Forward to Welcoming You'
                   : 'Message Sent'}
             </h3>
-            <p className="mt-2 text-[#52525B] leading-relaxed">{receipt.message}</p>
-            <p className="mt-3 text-xs font-medium tracking-wide uppercase text-[#8B6F47] tabular-nums">
+            <p className="mt-2 text-[#57534E] leading-relaxed">{receipt.message}</p>
+            <p className="mt-3 text-xs font-medium tracking-wide uppercase text-[#846338] tabular-nums">
               Reference · {receipt.id}
               {receipt.emailDelivered && receipt.notificationEmail
                 ? ` · Sent directly to ${receipt.notificationEmail}`
@@ -207,7 +207,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
               {!receipt.emailDelivered && receipt.mailtoHref && (
                 <a
                   href={receipt.mailtoHref}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#1B365D] rounded-lg hover:bg-[#132744] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] transition-colors whitespace-nowrap"
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
                   <span>Send Directly to {receipt.notificationEmail}</span>
@@ -216,7 +216,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
               <button
                 type="button"
                 onClick={resetForm}
-                className="inline-flex items-center px-4 py-2 text-sm font-medium text-[#1B365D] border border-[#E5E0D8] rounded-lg hover:bg-[#F2EFE9] transition-colors whitespace-nowrap"
+                className="inline-flex items-center px-4 py-2 text-sm font-medium text-[#162C4E] border border-[#E4DFD5] rounded-lg hover:bg-[#EFECE5] transition-colors whitespace-nowrap"
               >
                 {mode === 'prayer'
                   ? 'Submit Another Prayer Request'
@@ -232,16 +232,16 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
   }
 
   const inputBase =
-    'w-full px-3.5 py-2.5 text-sm text-[#18181B] bg-white border rounded-lg transition-colors placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#1B365D]/20 focus:border-[#1B365D]';
+    'w-full px-3.5 py-2.5 text-sm text-[#171614] bg-white border rounded-lg transition-colors placeholder:text-[#78716C] focus:outline-none focus:ring-2 focus:ring-[#162C4E]/20 focus:border-[#162C4E]';
 
   const fieldBorder = (name: string) =>
-    errors[name] ? 'border-[#991B1B]' : 'border-[#D6D0C4]';
+    errors[name] ? 'border-[#991B1B]' : 'border-[#D6CFC3]';
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white border border-[#E5E0D8] rounded-xl p-6 sm:p-8 space-y-5"
+      className="bg-white border border-[#E4DFD5] rounded-lg p-6 sm:p-8 space-y-5"
     >
       {/* Hidden anti-spam honeypot field */}
       <div className="sr-only" aria-hidden="true">
@@ -273,7 +273,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
             <div>
               <label
                 htmlFor="visitor-fullName"
-                className="block text-sm font-medium text-[#18181B] mb-1.5"
+                className="block text-sm font-medium text-[#171614] mb-1.5"
               >
                 Full Name <span className="text-[#991B1B]">*</span>
               </label>
@@ -303,7 +303,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
             <div>
               <label
                 htmlFor="visitor-phone"
-                className="block text-sm font-medium text-[#18181B] mb-1.5"
+                className="block text-sm font-medium text-[#171614] mb-1.5"
               >
                 Phone Number <span className="text-[#991B1B]">*</span>
               </label>
@@ -335,9 +335,9 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
             <div>
               <label
                 htmlFor="visitor-email"
-                className="block text-sm font-medium text-[#18181B] mb-1.5"
+                className="block text-sm font-medium text-[#171614] mb-1.5"
               >
-                Email Address <span className="text-[#71717A] font-normal">(Optional)</span>
+                Email Address <span className="text-[#78716C] font-normal">(Optional)</span>
               </label>
               <input
                 id="visitor-email"
@@ -364,10 +364,10 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
             <div>
               <label
                 htmlFor="visitor-visitDate"
-                className="block text-sm font-medium text-[#18181B] mb-1.5"
+                className="block text-sm font-medium text-[#171614] mb-1.5"
               >
                 Planned Date of Visit{' '}
-                <span className="text-[#71717A] font-normal">(Optional)</span>
+                <span className="text-[#78716C] font-normal">(Optional)</span>
               </label>
               <input
                 id="visitor-visitDate"
@@ -375,7 +375,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
                 type="date"
                 value={visitDate}
                 onChange={(e) => setVisitDate(e.target.value)}
-                className={`${inputBase} border-[#D6D0C4]`}
+                className={`${inputBase} border-[#D6CFC3]`}
               />
             </div>
           </div>
@@ -383,10 +383,10 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
           <div>
             <label
               htmlFor="visitor-message"
-              className="block text-sm font-medium text-[#18181B] mb-1.5"
+              className="block text-sm font-medium text-[#171614] mb-1.5"
             >
               Message or Questions{' '}
-              <span className="text-[#71717A] font-normal">(Optional)</span>
+              <span className="text-[#78716C] font-normal">(Optional)</span>
             </label>
             <textarea
               id="visitor-message"
@@ -395,7 +395,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Let us know if you are bringing children, need accessibility assistance, or have any questions."
-              className={`${inputBase} border-[#D6D0C4]`}
+              className={`${inputBase} border-[#D6CFC3]`}
             />
           </div>
 
@@ -410,9 +410,9 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
                   if (errors.consent) setErrors((prev) => ({ ...prev, consent: '' }));
                 }}
                 aria-invalid={Boolean(errors.consent)}
-                className="mt-1 h-4 w-4 rounded border-[#D6D0C4] text-[#1B365D] focus:ring-[#1B365D]"
+                className="mt-1 h-4 w-4 rounded border-[#D6CFC3] text-[#162C4E] focus:ring-[#162C4E]"
               />
-              <span className="text-sm text-[#52525B] leading-snug">
+              <span className="text-sm text-[#57534E] leading-snug">
                 I consent to {`God's Palace Evangelical Ministry Worldwide`} contacting me to
                 help welcome me for my visit. <span className="text-[#991B1B]">*</span>
               </span>
@@ -426,8 +426,8 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
 
       {mode === 'prayer' && (
         <>
-          <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-[#F2EFE9] text-sm text-[#3F3F46]">
-            <Lock className="w-4 h-4 text-[#1B365D] shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-[#EFECE5] text-sm text-[#57534E]">
+            <Lock className="w-4 h-4 text-[#162C4E] shrink-0 mt-0.5" aria-hidden="true" />
             <span>
               Your request is treated with reverence and care. It is never published
               online and is shared only according to the privacy setting you choose below.
@@ -438,9 +438,9 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
             <div>
               <label
                 htmlFor="prayer-fullName"
-                className="block text-sm font-medium text-[#18181B] mb-1.5"
+                className="block text-sm font-medium text-[#171614] mb-1.5"
               >
-                Your Name <span className="text-[#71717A] font-normal">(Optional)</span>
+                Your Name <span className="text-[#78716C] font-normal">(Optional)</span>
               </label>
               <input
                 id="prayer-fullName"
@@ -450,17 +450,17 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="You may leave this blank"
-                className={`${inputBase} border-[#D6D0C4]`}
+                className={`${inputBase} border-[#D6CFC3]`}
               />
             </div>
 
             <div>
               <label
                 htmlFor="prayer-contactInfo"
-                className="block text-sm font-medium text-[#18181B] mb-1.5"
+                className="block text-sm font-medium text-[#171614] mb-1.5"
               >
                 Phone or Email{' '}
-                <span className="text-[#71717A] font-normal">(Optional)</span>
+                <span className="text-[#78716C] font-normal">(Optional)</span>
               </label>
               <input
                 id="prayer-contactInfo"
@@ -469,7 +469,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
                 value={contactInfo}
                 onChange={(e) => setContactInfo(e.target.value)}
                 placeholder="Only if you'd like pastoral follow-up"
-                className={`${inputBase} border-[#D6D0C4]`}
+                className={`${inputBase} border-[#D6CFC3]`}
               />
             </div>
           </div>
@@ -477,7 +477,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
           <div>
             <label
               htmlFor="prayer-request"
-              className="block text-sm font-medium text-[#18181B] mb-1.5"
+              className="block text-sm font-medium text-[#171614] mb-1.5"
             >
               Prayer Request <span className="text-[#991B1B]">*</span>
             </label>
@@ -505,15 +505,15 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
           </div>
 
           <fieldset>
-            <legend className="block text-sm font-medium text-[#18181B] mb-2">
+            <legend className="block text-sm font-medium text-[#171614] mb-2">
               Privacy Preference
             </legend>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label
                 className={`flex items-start gap-2.5 p-3 rounded-lg border cursor-pointer transition-colors ${
                   privacyPreference === 'prayer_team'
-                    ? 'border-[#1B365D] bg-[#F8FAFC]'
-                    : 'border-[#E5E0D8] hover:bg-[#FAF9F6]'
+                    ? 'border-[#162C4E] bg-[#F8FAFC]'
+                    : 'border-[#E4DFD5] hover:bg-[#F8F6F1]'
                 }`}
               >
                 <input
@@ -522,13 +522,13 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
                   value="prayer_team"
                   checked={privacyPreference === 'prayer_team'}
                   onChange={() => setPrivacyPreference('prayer_team')}
-                  className="mt-1 text-[#1B365D]"
+                  className="mt-1 text-[#162C4E]"
                 />
                 <span className="text-sm">
-                  <span className="block font-medium text-[#18181B]">
+                  <span className="block font-medium text-[#171614]">
                     Share with Prayer Team
                   </span>
-                  <span className="block text-xs text-[#52525B] mt-0.5">
+                  <span className="block text-xs text-[#57534E] mt-0.5">
                     Prayed over by our pastors and vetted prayer ministry team.
                   </span>
                 </span>
@@ -537,8 +537,8 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
               <label
                 className={`flex items-start gap-2.5 p-3 rounded-lg border cursor-pointer transition-colors ${
                   privacyPreference === 'senior_pastor_only'
-                    ? 'border-[#1B365D] bg-[#F8FAFC]'
-                    : 'border-[#E5E0D8] hover:bg-[#FAF9F6]'
+                    ? 'border-[#162C4E] bg-[#F8FAFC]'
+                    : 'border-[#E4DFD5] hover:bg-[#F8F6F1]'
                 }`}
               >
                 <input
@@ -547,13 +547,13 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
                   value="senior_pastor_only"
                   checked={privacyPreference === 'senior_pastor_only'}
                   onChange={() => setPrivacyPreference('senior_pastor_only')}
-                  className="mt-1 text-[#1B365D]"
+                  className="mt-1 text-[#162C4E]"
                 />
                 <span className="text-sm">
-                  <span className="block font-medium text-[#18181B]">
+                  <span className="block font-medium text-[#171614]">
                     Senior Pastor Only
                   </span>
-                  <span className="block text-xs text-[#52525B] mt-0.5">
+                  <span className="block text-xs text-[#57534E] mt-0.5">
                     Kept strictly confidential for pastoral prayer only.
                   </span>
                 </span>
@@ -572,9 +572,9 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
                   if (errors.consent) setErrors((prev) => ({ ...prev, consent: '' }));
                 }}
                 aria-invalid={Boolean(errors.consent)}
-                className="mt-1 h-4 w-4 rounded border-[#D6D0C4] text-[#1B365D] focus:ring-[#1B365D]"
+                className="mt-1 h-4 w-4 rounded border-[#D6CFC3] text-[#162C4E] focus:ring-[#162C4E]"
               />
-              <span className="text-sm text-[#52525B] leading-snug">
+              <span className="text-sm text-[#57534E] leading-snug">
                 I consent to {`God's Palace Evangelical Ministry Worldwide`} receiving and
                 praying over this request according to my selected privacy preference.{' '}
                 <span className="text-[#991B1B]">*</span>
@@ -593,7 +593,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
             <div>
               <label
                 htmlFor="contact-fullName"
-                className="block text-sm font-medium text-[#18181B] mb-1.5"
+                className="block text-sm font-medium text-[#171614] mb-1.5"
               >
                 Full Name <span className="text-[#991B1B]">*</span>
               </label>
@@ -623,7 +623,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
             <div>
               <label
                 htmlFor="contact-email"
-                className="block text-sm font-medium text-[#18181B] mb-1.5"
+                className="block text-sm font-medium text-[#171614] mb-1.5"
               >
                 Email Address <span className="text-[#991B1B]">*</span>
               </label>
@@ -655,10 +655,10 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
             <div>
               <label
                 htmlFor="contact-phone"
-                className="block text-sm font-medium text-[#18181B] mb-1.5"
+                className="block text-sm font-medium text-[#171614] mb-1.5"
               >
                 Phone Number{' '}
-                <span className="text-[#71717A] font-normal">(Optional)</span>
+                <span className="text-[#78716C] font-normal">(Optional)</span>
               </label>
               <input
                 id="contact-phone"
@@ -685,7 +685,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
             <div>
               <label
                 htmlFor="contact-subject"
-                className="block text-sm font-medium text-[#18181B] mb-1.5"
+                className="block text-sm font-medium text-[#171614] mb-1.5"
               >
                 Subject <span className="text-[#991B1B]">*</span>
               </label>
@@ -715,7 +715,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
           <div>
             <label
               htmlFor="contact-message"
-              className="block text-sm font-medium text-[#18181B] mb-1.5"
+              className="block text-sm font-medium text-[#171614] mb-1.5"
             >
               Message <span className="text-[#991B1B]">*</span>
             </label>
@@ -747,7 +747,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#1B365D] rounded-lg hover:bg-[#132744] disabled:opacity-60 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
         >
           {isSubmitting && (
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />

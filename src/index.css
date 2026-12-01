@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --color-canvas: #FAF9F6;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-canvas: #F8F6F1;
   --color-surface: #FFFFFF;
-  --color-limestone: #F2EFE9;
-  --color-ink: #18181B;
-  --color-ink-muted: #52525B;
-  --color-hairline: #E5E0D8;
-  --color-sanctuary: #1B365D;
-  --color-sanctuary-hover: #132744;
-  --color-brass: #8B6F47;
+  --color-limestone: #EFECE5;
+  --color-ink: #171614;
+  --color-ink-muted: #57534E;
+  --color-hairline: #E4DFD5;
+  --color-sanctuary: #162C4E;
+  --color-sanctuary-hover: #0F203A;
+  --color-brass: #846338;
 }
 
 @layer base {
@@ -25,6 +26,7 @@
   h1, h2, h3, .font-display {
     font-family: var(--font-serif);
     text-wrap: balance;
+    letter-spacing: -0.015em;
   }
 
   :focus-visible {

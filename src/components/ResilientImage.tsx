@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Church } from 'lucide-react';
 
 interface ResilientImageProps {
   src?: string;
+  fallbackSrc?: string;
   alt: string;
   className?: string;
   containerClassName?: string;
@@ -12,15 +13,22 @@ interface ResilientImageProps {
 
 export function ResilientImage({
   src,
+  fallbackSrc,
   alt,
   className = 'w-full h-full object-cover',
   containerClassName = '',
   fallbackTitle,
   loading = 'eager',
 }: ResilientImageProps) {
+  const [activeSrc, setActiveSrc] = useState<string | undefined>(src || fallbackSrc);
   const [hasError, setHasError] = useState(false);
 
-  if (!src || hasError) {
+  useEffect(() => {
+    setActiveSrc(src || fallbackSrc);
+    setHasError(false);
+  }, [src, fallbackSrc]);
+
+  if (!activeSrc || hasError) {
     return (
       <div
         role="img"
@@ -39,11 +47,17 @@ export function ResilientImage({
 
   return (
     <img
-      src={src}
+      src={activeSrc}
       alt={alt}
       loading={loading}
       referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
+      onError={() => {
+        if (fallbackSrc && activeSrc !== fallbackSrc) {
+          setActiveSrc(fallbackSrc);
+          return;
+        }
+        setHasError(true);
+      }}
       className={className}
     />
   );

@@ -1,10 +1,10 @@
 import nodemailer from 'nodemailer';
-import type { SubmissionPayload } from '../utils/churchLogic.ts';
+import type { SubmissionPayload } from '../utils/churchLogic';
 import {
   formatGivingAmount,
   getGivingCategory,
   type GivingSubmissionInput,
-} from '../utils/givingLogic.ts';
+} from '../utils/givingLogic';
 
 export interface EmailDispatchResult {
   delivered: boolean;

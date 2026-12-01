@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Clock, ExternalLink, MapPin, Play } from 'lucide-react';
 import { CHURCH_MEDIA, churchConfig } from '@/src/data/churchConfig';
+import { getBundledVideoThumbnail } from '@/src/data/facebookBaselineVideos';
 import { useFacebookVideos } from '../hooks/useFacebookVideos';
 import { filterActivities } from '../utils/churchLogic';
 import { isSafeFacebookUrl } from '../utils/facebookVideoLogic';
@@ -391,7 +392,7 @@ export function HomePage() {
                       src={leadVideo.embedUrl}
                       title={leadVideo.title}
                       className="w-full h-full border-0"
-                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen"
                       allowFullScreen
                     />
                   ) : (
@@ -402,7 +403,8 @@ export function HomePage() {
                       aria-label={`Play latest Facebook video: ${leadVideo.title}`}
                     >
                       <ResilientImage
-                        src={leadVideo.thumbnailUrl || CHURCH_MEDIA.pastorMinistry}
+                        src={leadVideo.thumbnailUrl || getBundledVideoThumbnail(leadVideo.id)}
+                        fallbackSrc={getBundledVideoThumbnail(leadVideo.id)}
                         alt={leadVideo.title}
                         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                         containerClassName="w-full h-full"
@@ -472,7 +474,8 @@ export function HomePage() {
                   >
                     <div className="relative w-32 aspect-video rounded-md overflow-hidden bg-[#171614] shrink-0">
                       <ResilientImage
-                        src={video.thumbnailUrl || CHURCH_MEDIA.pastorMinistry}
+                        src={video.thumbnailUrl || getBundledVideoThumbnail(video.id)}
+                        fallbackSrc={getBundledVideoThumbnail(video.id)}
                         alt={video.title}
                         className="w-full h-full object-cover"
                         containerClassName="w-full h-full"

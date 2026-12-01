@@ -31,13 +31,19 @@ interface VideosApiPayload {
   supportsStream?: boolean;
 }
 
+const SERVERLESS_POLL_INTERVAL_MS = 60_000;
+
 export function useFacebookVideos(initialSort: VideoSortMode = 'latest') {
   const [sortMode, setSortMode] = useState<VideoSortMode>(initialSort);
   const [streamEnabled, setStreamEnabled] = useState<boolean>(false);
   const mountedRef = useRef(true);
+  const knownIdsRef = useRef<Set<string>>(new Set());
 
   const [state, setState] = useState<VideosFeedState>(() => {
     const initial = buildBaselineVideoFeed(initialSort);
+    for (const v of initial.videos) {
+      knownIdsRef.current.add(v.id);
+    }
     return {
       videos: initial.videos,
       lastSyncedAt: initial.lastSyncedAt,
@@ -58,7 +64,7 @@ export function useFacebookVideos(initialSort: VideoSortMode = 'latest') {
     };
   }, []);
 
-  const fetchFeed = useCallback(async (mode: VideoSortMode) => {
+  const fetchFeed = useCallback(async (mode: VideoSortMode, detectNew = false) => {
     try {
       const response = await fetch(`/api/videos?sort=${encodeURIComponent(mode)}`);
       const parsed = await safeReadJsonResponse<VideosApiPayload>(response);
@@ -67,21 +73,36 @@ export function useFacebookVideos(initialSort: VideoSortMode = 'latest') {
 
       if (parsed.ok && parsed.data?.ok && Array.isArray(parsed.data.videos)) {
         const data = parsed.data;
+        const incoming = data.videos ?? [];
+        const discovered =
+          detectNew && knownIdsRef.current.size > 0
+            ? incoming.filter((v) => !knownIdsRef.current.has(v.id)).map((v) => v.id)
+            : [];
+        for (const v of incoming) {
+          knownIdsRef.current.add(v.id);
+        }
+
         setStreamEnabled(Boolean(data.supportsStream));
         setState((prev) => ({
           ...prev,
-          videos: data.videos ?? prev.videos,
+          videos: incoming.length > 0 ? incoming : prev.videos,
           lastSyncedAt: data.lastSyncedAt || prev.lastSyncedAt,
           syncSource: data.syncSource || 'cached',
           facebookPageUrl: data.facebookPageUrl || FACEBOOK_PAGE_URL,
           facebookVideosUrl: data.facebookVideosUrl || FACEBOOK_VIDEOS_URL,
+          newVideoIds:
+            Array.isArray(data.newVideoIds) && data.newVideoIds.length > 0
+              ? data.newVideoIds
+              : discovered.length > 0
+                ? discovered
+                : prev.newVideoIds,
           loading: false,
           error: null,
         }));
         return;
       }
 
-      // Graceful client fallback when /api/videos returns a 404/non-JSON response (e.g. static host)
+      // Graceful client fallback when /api/videos returns a 404/non-JSON response
       const fallback = buildBaselineVideoFeed(mode);
       setStreamEnabled(false);
       setState((prev) => ({
@@ -112,9 +133,10 @@ export function useFacebookVideos(initialSort: VideoSortMode = 'latest') {
   }, []);
 
   useEffect(() => {
-    void fetchFeed(sortMode);
+    void fetchFeed(sortMode, false);
   }, [sortMode, fetchFeed]);
 
+  // Real-time SSE listener when running on persistent Express server (local/VM)
   useEffect(() => {
     if (!streamEnabled || typeof EventSource === 'undefined') {
       return undefined;
@@ -125,6 +147,9 @@ export function useFacebookVideos(initialSort: VideoSortMode = 'latest') {
       try {
         const data = JSON.parse(event.data);
         if (!data || !Array.isArray(data.videos)) return;
+        for (const v of data.videos as FacebookVideoItem[]) {
+          knownIdsRef.current.add(v.id);
+        }
         setState((prev) => ({
           ...prev,
           videos: data.videos,
@@ -148,6 +173,29 @@ export function useFacebookVideos(initialSort: VideoSortMode = 'latest') {
     };
   }, [sortMode, streamEnabled]);
 
+  // Automatic periodic polling in serverless production (when SSE stream is unavailable)
+  useEffect(() => {
+    if (streamEnabled || typeof window === 'undefined') {
+      return undefined;
+    }
+
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void fetchFeed(sortMode, true);
+      }
+    }, SERVERLESS_POLL_INTERVAL_MS);
+
+    const handleFocus = () => {
+      void fetchFeed(sortMode, true);
+    };
+
+    window.addEventListener('focus', handleFocus);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', handleFocus);
+    };
+  }, [sortMode, streamEnabled, fetchFeed]);
+
   const syncNow = useCallback(async () => {
     setState((prev) => ({ ...prev, syncing: true, error: null }));
     try {
@@ -160,12 +208,24 @@ export function useFacebookVideos(initialSort: VideoSortMode = 'latest') {
 
       if (parsed.ok && parsed.data?.ok && Array.isArray(parsed.data.videos)) {
         const data = parsed.data;
+        const incoming = data.videos ?? [];
+        const discovered =
+          knownIdsRef.current.size > 0
+            ? incoming.filter((v) => !knownIdsRef.current.has(v.id)).map((v) => v.id)
+            : [];
+        for (const v of incoming) {
+          knownIdsRef.current.add(v.id);
+        }
+
         setState((prev) => ({
           ...prev,
-          videos: data.videos ?? prev.videos,
+          videos: incoming.length > 0 ? incoming : prev.videos,
           lastSyncedAt: data.lastSyncedAt || prev.lastSyncedAt,
           syncSource: data.syncSource || prev.syncSource,
-          newVideoIds: Array.isArray(data.newVideoIds) ? data.newVideoIds : prev.newVideoIds,
+          newVideoIds:
+            Array.isArray(data.newVideoIds) && data.newVideoIds.length > 0
+              ? data.newVideoIds
+              : discovered,
           syncing: false,
           error: null,
         }));

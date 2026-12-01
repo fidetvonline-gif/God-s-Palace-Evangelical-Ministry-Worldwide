@@ -1,9 +1,9 @@
-import { readJsonBody, sendJson, type ServerlessRequest, type ServerlessResponse } from './_vercelTypes.ts';
+import { readJsonBody, sendJson, type ServerlessRequest, type ServerlessResponse } from './_vercelTypes';
 import {
   getDefaultMemberFormConfig,
   parseGoogleFormUrl,
   type MemberFormConfig,
-} from '../src/utils/memberFormLogic.ts';
+} from '../src/utils/memberFormLogic';
 
 export default async function handler(req: ServerlessRequest, res: ServerlessResponse) {
   if (req.method === 'DELETE') {

@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
-import { readJsonBody, sendJson, type ServerlessRequest, type ServerlessResponse } from './_vercelTypes.ts';
-import { buildTransferNarration, validateGivingSubmission } from '../src/utils/givingLogic.ts';
-import { buildGivingEmailContent, dispatchChurchEmail } from '../src/services/emailNotifier.ts';
+import { readJsonBody, sendJson, type ServerlessRequest, type ServerlessResponse } from './_vercelTypes';
+import { buildTransferNarration, validateGivingSubmission } from '../src/utils/givingLogic';
+import { buildGivingEmailContent, dispatchChurchEmail } from '../src/services/emailNotifier';
 
 export default async function handler(req: ServerlessRequest, res: ServerlessResponse) {
   if (req.method !== 'POST') {

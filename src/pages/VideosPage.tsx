@@ -11,6 +11,7 @@ import {
   Video,
 } from 'lucide-react';
 import { CHURCH_MEDIA, churchConfig } from '@/src/data/churchConfig';
+import { getBundledVideoThumbnail } from '@/src/data/facebookBaselineVideos';
 import { useFacebookVideos } from '../hooks/useFacebookVideos';
 import { isSafeFacebookUrl, type VideoSortMode } from '../utils/facebookVideoLogic';
 import { PageHeader } from '../components/PageHeader';
@@ -177,12 +178,13 @@ export function VideosPage() {
                     src={activeVideo.embedUrl}
                     title={activeVideo.title}
                     className="w-full h-full border-0"
-                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen"
                     allowFullScreen
                   />
                 ) : (
                   <ResilientImage
-                    src={activeVideo.thumbnailUrl || CHURCH_MEDIA.pastorMinistry}
+                    src={activeVideo.thumbnailUrl || getBundledVideoThumbnail(activeVideo.id)}
+                    fallbackSrc={getBundledVideoThumbnail(activeVideo.id)}
                     alt={activeVideo.title}
                     className="w-full h-full object-cover"
                     containerClassName="w-full h-full"
@@ -304,7 +306,8 @@ export function VideosPage() {
                           aria-label={`Play ranked video #${rank}: ${video.title}`}
                         >
                           <ResilientImage
-                            src={video.thumbnailUrl || CHURCH_MEDIA.pastorMinistry}
+                            src={video.thumbnailUrl || getBundledVideoThumbnail(video.id)}
+                            fallbackSrc={getBundledVideoThumbnail(video.id)}
                             alt={video.title}
                             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                             containerClassName="w-full h-full"
@@ -425,7 +428,7 @@ export function VideosPage() {
                   src={pagePluginUrl}
                   title="God's Palace Evangelical Ministry Worldwide Facebook Timeline"
                   className="w-full h-[560px] border-0"
-                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen"
                 />
               </div>
             )}

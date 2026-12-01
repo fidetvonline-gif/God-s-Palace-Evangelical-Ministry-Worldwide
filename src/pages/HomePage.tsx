@@ -8,6 +8,8 @@ import { isSafeFacebookUrl } from '../utils/facebookVideoLogic';
 import type { GivingConfig } from '../utils/givingLogic';
 import { ResilientImage } from '../components/ResilientImage';
 import { MinistryIcon } from '../components/MinistryIcon';
+import { ChurchDirectionsMap } from '../components/ChurchDirectionsMap';
+import { InternationalPresenceSection } from '../components/InternationalPresenceSection';
 
 export function HomePage() {
   const { videos: rankedVideos } = useFacebookVideos('latest');
@@ -531,6 +533,38 @@ export function HomePage() {
           </div>
         </section>
       )}
+
+      {/* 6b. International Presence & Canada Registration */}
+      <InternationalPresenceSection compact className="bg-[#F2EFE9]/55" />
+
+      {/* 6c. Interactive Sanctuary Map & Live Directions */}
+      <section id="church-map" className="py-16 sm:py-20 bg-[#FAF9F6] border-b border-[#E5E0D8]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8B6F47]">
+                Sanctuary Location &amp; Directions
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#18181B] mt-1">
+                Find Us &amp; Get Live Directions
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-[#52525B] max-w-2xl">
+                {churchConfig.contact.fullAddress}. Click the map or tap below to pick your
+                location and get turn-by-turn directions straight to church.
+              </p>
+            </div>
+            <Link
+              to="/contact#church-map"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1B365D] hover:underline whitespace-nowrap shrink-0"
+            >
+              <span>Full directions page</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <ChurchDirectionsMap compact />
+        </div>
+      </section>
 
       {/* 7. Visitor Connection, Tithes & Giving, and Prayer Request Section */}
       <section className="py-16 sm:py-20 bg-[#F2EFE9]/70">

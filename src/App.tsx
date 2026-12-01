@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
@@ -14,8 +15,36 @@ import { ContactPage } from './pages/ContactPage';
 import { GivingPage } from './pages/GivingPage';
 
 export default function App() {
+  const [quotaExceeded, setQuotaExceeded] = useState(false);
+
+  useEffect(() => {
+    const handler = () => setQuotaExceeded(true);
+    window.addEventListener('gmp-quota-exceeded', handler);
+    return () => window.removeEventListener('gmp-quota-exceeded', handler);
+  }, []);
+
   return (
     <BrowserRouter>
+      {quotaExceeded && (
+        <div
+          role="alert"
+          className="sticky top-0 z-50 bg-amber-50 border-b border-amber-200 px-4 py-3 text-sm text-amber-900 flex flex-wrap items-center justify-between gap-2"
+        >
+          <span>
+            <strong>Google Maps daily demo quota exceeded.</strong> Map tiles, autocomplete, or
+            routes may stop working. Create your own free-tier Google Maps API key to continue
+            using map features.
+          </span>
+          <a
+            href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline hover:text-amber-700"
+          >
+            Resolve in AI Studio &rarr;
+          </a>
+        </div>
+      )}
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<HomePage />} />

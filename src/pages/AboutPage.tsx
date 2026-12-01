@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { CHURCH_MEDIA, churchConfig } from '../data/churchConfig';
 import { PageHeader } from '../components/PageHeader';
 import { ResilientImage } from '../components/ResilientImage';
+import { InternationalPresenceSection } from '../components/InternationalPresenceSection';
 
 export function AboutPage() {
   return (
@@ -74,6 +75,9 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* International Presence & Canada Registration */}
+      <InternationalPresenceSection className="bg-[#FAF9F6]" />
 
       {/* Statement of Faith / Beliefs */}
       <section className="py-14 sm:py-16 border-b border-[#E5E0D8]">

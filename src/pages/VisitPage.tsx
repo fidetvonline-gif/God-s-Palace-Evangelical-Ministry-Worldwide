@@ -3,6 +3,7 @@ import { churchConfig } from '../data/churchConfig';
 import { buildGoogleMapsUrl } from '../utils/churchLogic';
 import { PageHeader } from '../components/PageHeader';
 import { SubmissionForm } from '../components/SubmissionForm';
+import { ChurchDirectionsMap } from '../components/ChurchDirectionsMap';
 
 export function VisitPage() {
   const mapsUrl = buildGoogleMapsUrl(churchConfig.contact.fullAddress);
@@ -105,6 +106,37 @@ export function VisitPage() {
             </div>
             <SubmissionForm mode="visitor" />
           </div>
+        </div>
+      </section>
+
+      {/* Interactive Directions Map */}
+      <section id="church-map" className="py-14 sm:py-16 bg-white border-t border-[#E5E0D8]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8B6F47]">
+                Live Directions
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#18181B] mt-1">
+                Click the Map to Get Directions From Where You Are
+              </h2>
+              <p className="mt-1.5 text-sm text-[#52525B] max-w-2xl">
+                Tap the map or select &ldquo;Pick My Location &amp; Get Directions&rdquo; to share
+                your current position and view step-by-step directions to the sanctuary.
+              </p>
+            </div>
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1B365D] hover:underline whitespace-nowrap shrink-0"
+            >
+              <span>Open in Google Maps</span>
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          <ChurchDirectionsMap />
         </div>
       </section>
     </div>

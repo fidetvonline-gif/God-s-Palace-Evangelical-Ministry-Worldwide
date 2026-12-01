@@ -169,6 +169,101 @@ async function startServer() {
     res.json({ status: 'ok', service: 'church-website' });
   });
 
+  app.get('/api/maps-config', (_req, res) => {
+    const apiKey = (
+      process.env.VITE_GOOGLE_MAPS_API_KEY ||
+      process.env.GOOGLE_MAPS_API_KEY ||
+      ''
+    ).trim();
+    res.json({ ok: true, apiKey });
+  });
+
+  let cachedChurchLocation: {
+    lat: number;
+    lng: number;
+    formattedAddress: string;
+    placeId?: string;
+    cachedAtMs: number;
+  } | null = null;
+
+  app.get('/api/church-location', async (_req, res) => {
+    const apiKey = (
+      process.env.GOOGLE_MAPS_API_KEY ||
+      process.env.VITE_GOOGLE_MAPS_API_KEY ||
+      ''
+    ).trim();
+
+    if (!apiKey) {
+      res.status(404).json({ ok: false, error: 'Google Maps API key is not configured.' });
+      return;
+    }
+
+    if (cachedChurchLocation && Date.now() - cachedChurchLocation.cachedAtMs < 3600_000) {
+      res.json({ ok: true, location: cachedChurchLocation });
+      return;
+    }
+
+    const queries = [
+      "God's Palace Evangelical Ministry Worldwide, Federal Polytechnic Ukana Annex Campus Road, Ikot Anwa, Akwa Ibom, Nigeria",
+      'Federal Polytechnic Ukana, Ukana Ikot Ntuen, Essien Udim, Akwa Ibom, Nigeria',
+    ];
+
+    try {
+      for (const query of queries) {
+        const geocodeUrl = new URL('https://maps.googleapis.com/maps/api/geocode/json');
+        geocodeUrl.searchParams.set('address', query);
+        geocodeUrl.searchParams.set('region', 'ng');
+        geocodeUrl.searchParams.set('key', apiKey);
+
+        const resp = await fetch(geocodeUrl.toString(), {
+          signal: AbortSignal.timeout(7_000),
+        });
+        const data = (await resp.json()) as {
+          status?: string;
+          error_message?: string;
+          results?: Array<{
+            place_id?: string;
+            formatted_address?: string;
+            geometry?: { location?: { lat?: number; lng?: number } };
+          }>;
+        };
+
+        if (data.status === 'OVER_QUERY_LIMIT' || resp.status === 429) {
+          res.status(429).json({
+            ok: false,
+            quotaExceeded: true,
+            error: data.error_message || 'OVER_QUERY_LIMIT',
+          });
+          return;
+        }
+
+        const first = data.results?.[0];
+        const loc = first?.geometry?.location;
+        if (
+          data.status === 'OK' &&
+          loc &&
+          typeof loc.lat === 'number' &&
+          typeof loc.lng === 'number'
+        ) {
+          cachedChurchLocation = {
+            lat: loc.lat,
+            lng: loc.lng,
+            formattedAddress: first?.formatted_address || query,
+            placeId: first?.place_id,
+            cachedAtMs: Date.now(),
+          };
+          res.json({ ok: true, location: cachedChurchLocation });
+          return;
+        }
+      }
+
+      res.status(404).json({ ok: false, error: 'Unable to resolve church coordinates.' });
+    } catch (err) {
+      console.error('Geocoding proxy error:', err);
+      res.status(502).json({ ok: false, error: 'Failed to reach Google Geocoding service.' });
+    }
+  });
+
   app.get('/api/videos', async (req, res) => {
     const rawSort = typeof req.query.sort === 'string' ? req.query.sort : 'latest';
     const sortMode: VideoSortMode =

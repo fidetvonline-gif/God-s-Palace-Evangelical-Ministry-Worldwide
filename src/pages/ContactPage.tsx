@@ -1,20 +1,19 @@
-import { useSearchParams } from 'react-router-dom';
-import { ExternalLink, Mail, MapPin, MessageCircle, Phone, Clock } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ExternalLink, Globe2, Mail, MapPin, MessageCircle, Phone, Clock } from 'lucide-react';
 import { churchConfig } from '../data/churchConfig';
 import {
-  buildGoogleMapsEmbedUrl,
   buildGoogleMapsUrl,
   buildWhatsAppUrl,
 } from '../utils/churchLogic';
 import { PageHeader } from '../components/PageHeader';
 import { SubmissionForm } from '../components/SubmissionForm';
+import { ChurchDirectionsMap } from '../components/ChurchDirectionsMap';
 
 export function ContactPage() {
   const [searchParams] = useSearchParams();
   const initialSubject = searchParams.get('subject') || '';
 
   const mapsUrl = buildGoogleMapsUrl(churchConfig.contact.fullAddress);
-  const mapsEmbedUrl = buildGoogleMapsEmbedUrl(churchConfig.contact.fullAddress);
   const whatsAppUrl = buildWhatsAppUrl(
     churchConfig.contact.whatsappNumber,
     churchConfig.contact.whatsappPrefill,
@@ -101,6 +100,35 @@ export function ContactPage() {
                     <p>{churchConfig.contact.officeHours}</p>
                   </div>
                 </div>
+
+                <div className="flex items-start gap-3 pt-2 border-t border-[#E5E0D8]">
+                  <Globe2
+                    className="w-4 h-4 text-[#14532D] shrink-0 mt-1"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-medium text-[#18181B]">
+                      International Registration &middot; Canada
+                    </p>
+                    <p className="mt-0.5 text-[#52525B]">
+                      Officially approved and registered in Canada. Reach our international office
+                      at{' '}
+                      <a
+                        href={`mailto:${churchConfig.contact.email}`}
+                        className="text-[#1B365D] hover:underline"
+                      >
+                        {churchConfig.contact.email}
+                      </a>
+                      .
+                    </p>
+                    <Link
+                      to="/about#international"
+                      className="mt-1 inline-block text-xs font-medium text-[#1B365D] hover:underline"
+                    >
+                      View international record
+                    </Link>
+                  </div>
+                </div>
               </div>
 
               <div className="pt-4 border-t border-[#E5E0D8] flex flex-wrap gap-3">
@@ -149,38 +177,34 @@ export function ContactPage() {
         </div>
       </section>
 
-      {/* Location Map Section */}
-      <section className="py-14 sm:py-16 bg-white">
+      {/* Interactive Google Map & Live Directions Section */}
+      <section id="church-map" className="py-14 sm:py-16 bg-white">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
               <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8B6F47]">
-                Location
+                Interactive Location &amp; Route Finder
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#18181B] mt-1">
-                Find Us on the Map
+                Find Us &amp; Get Live Directions
               </h2>
+              <p className="mt-1.5 text-sm text-[#52525B] max-w-2xl">
+                Click the map or tap &ldquo;Pick My Location &amp; Get Directions&rdquo; to detect
+                where you are and see the route straight to {churchConfig.identity.name}.
+              </p>
             </div>
             <a
               href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1B365D] hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1B365D] hover:underline whitespace-nowrap shrink-0"
             >
               <span>Open in Google Maps</span>
               <ExternalLink className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-[#E5E0D8] bg-[#F2EFE9] h-[340px]">
-            <iframe
-              title={`Map showing ${churchConfig.identity.name} at ${churchConfig.contact.fullAddress}`}
-              src={mapsEmbedUrl}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="w-full h-full border-0"
-            />
-          </div>
+          <ChurchDirectionsMap />
         </div>
       </section>
     </div>

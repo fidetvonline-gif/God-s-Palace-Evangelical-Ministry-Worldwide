@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Menu, X, MapPin, Phone, Mail, MessageCircle } from 'lucide-react';
+import { Menu, X, MapPin, Phone, Mail, MessageCircle, Globe2 } from 'lucide-react';
 import { churchConfig } from '../data/churchConfig';
 import { buildGoogleMapsUrl, buildWhatsAppUrl } from '../utils/churchLogic';
 import { ChurchLogo } from './ChurchLogo';
@@ -21,12 +21,19 @@ const NAV_ITEMS = [
 
 export function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
     setMobileMenuOpen(false);
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
 
   const whatsAppHref = buildWhatsAppUrl(
     churchConfig.contact.whatsappNumber,
@@ -204,6 +211,22 @@ export function Layout() {
                   >
                     {churchConfig.contact.email}
                   </a>
+                </p>
+                <p className="flex items-start gap-2.5">
+                  <Globe2
+                    className="w-4 h-4 text-[#14532D] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <strong className="font-medium text-[#18181B]">International:</strong>{' '}
+                    Approved &amp; Registered in Canada &middot;{' '}
+                    <Link
+                      to="/about#international"
+                      className="text-[#1B365D] hover:underline underline-offset-4"
+                    >
+                      Details
+                    </Link>
+                  </span>
                 </p>
               </div>
             </div>

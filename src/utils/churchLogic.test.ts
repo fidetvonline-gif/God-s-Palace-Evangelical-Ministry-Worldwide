@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildGoogleMapsUrl,
+  buildSubmissionEmailHref,
+  buildSubmissionWhatsAppUrl,
   buildWhatsAppUrl,
   createSubmissionFingerprint,
   filterActivities,
@@ -183,4 +185,55 @@ test('URL builders produce properly formatted WhatsApp and Google Maps links', (
     buildGoogleMapsUrl('240 Harborview Avenue, Brookfield, WA 98004'),
     'https://www.google.com/maps/search/?api=1&query=240%20Harborview%20Avenue%2C%20Brookfield%2C%20WA%2098004',
   );
+});
+
+test('validateSubmission validates member registration with branch preference', () => {
+  const validMember = validateSubmission({
+    type: 'member',
+    fullName: 'Blessing Udoh',
+    phone: '+1 (437) 992-7441',
+    email: 'blessing@example.com',
+    preferredBranch: 'canada',
+    departmentInterest: 'Choir & Worship Band',
+    consent: true,
+  });
+
+  assert.equal(validMember.valid, true);
+  if (validMember.sanitized?.type === 'member') {
+    assert.equal(validMember.sanitized.preferredBranch, 'canada');
+    assert.equal(validMember.sanitized.departmentInterest, 'Choir & Worship Band');
+  }
+
+  const invalidMember = validateSubmission({
+    type: 'member',
+    fullName: 'A',
+    phone: '12',
+    email: 'invalid',
+    consent: false,
+  });
+  assert.equal(invalidMember.valid, false);
+  assert.ok(invalidMember.errors.fullName);
+  assert.ok(invalidMember.errors.phone);
+  assert.ok(invalidMember.errors.email);
+  assert.ok(invalidMember.errors.consent);
+});
+
+test('buildSubmissionWhatsAppUrl and buildSubmissionEmailHref prefill details for WhatsApp and gpemww@gmail.com', () => {
+  const prayerPayload = {
+    type: 'prayer' as const,
+    fullName: 'Samuel',
+    contactInfo: '+234 813 695 8098',
+    prayerRequest: 'Pray for divine direction and protection.',
+    privacyPreference: 'prayer_team' as const,
+    consent: true,
+  };
+
+  const wa = buildSubmissionWhatsAppUrl('+2348136958098', prayerPayload, 'GH-PRY123');
+  assert.ok(wa.startsWith('https://wa.me/2348136958098?text='));
+  assert.match(decodeURIComponent(wa), /GH-PRY123/);
+  assert.match(decodeURIComponent(wa), /Pray for divine direction/);
+
+  const mail = buildSubmissionEmailHref('gpemww@gmail.com', prayerPayload, 'GH-PRY123');
+  assert.ok(mail.startsWith('mailto:gpemww%40gmail.com?subject='));
+  assert.match(decodeURIComponent(mail), /GPEMWW Prayer Request/);
 });

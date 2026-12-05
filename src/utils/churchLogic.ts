@@ -1,6 +1,8 @@
-export type SubmissionType = 'visitor' | 'prayer' | 'contact';
+export type SubmissionType = 'visitor' | 'prayer' | 'contact' | 'member';
 
 export type PrayerPrivacyPreference = 'prayer_team' | 'senior_pastor_only';
+
+export type PreferredBranch = 'nigeria' | 'canada' | 'online';
 
 export interface VisitorSubmissionInput {
   type: 'visitor';
@@ -8,6 +10,7 @@ export interface VisitorSubmissionInput {
   phone: string;
   email?: string;
   visitDate?: string;
+  preferredBranch?: PreferredBranch;
   message?: string;
   consent: boolean;
   website?: string; // Honeypot field (must remain empty)
@@ -28,15 +31,30 @@ export interface ContactSubmissionInput {
   fullName: string;
   email: string;
   phone?: string;
+  preferredBranch?: PreferredBranch;
   subject: string;
   message: string;
+  website?: string; // Honeypot field
+}
+
+export interface MemberSubmissionInput {
+  type: 'member';
+  fullName: string;
+  phone: string;
+  email: string;
+  preferredBranch: PreferredBranch;
+  address?: string;
+  departmentInterest?: string;
+  message?: string;
+  consent: boolean;
   website?: string; // Honeypot field
 }
 
 export type SubmissionPayload =
   | VisitorSubmissionInput
   | PrayerSubmissionInput
-  | ContactSubmissionInput;
+  | ContactSubmissionInput
+  | MemberSubmissionInput;
 
 export interface ValidationResult {
   valid: boolean;
@@ -70,6 +88,25 @@ function cleanText(value: unknown, maxLen: number): string {
   return value.trim().slice(0, maxLen);
 }
 
+function cleanBranch(value: unknown): PreferredBranch | undefined {
+  if (value === 'nigeria' || value === 'canada' || value === 'online') {
+    return value;
+  }
+  return undefined;
+}
+
+export function formatBranchLabel(branch?: PreferredBranch): string {
+  switch (branch) {
+    case 'canada':
+      return 'Canada Church Office (15370 Danby Rd, Georgetown ON)';
+    case 'online':
+      return 'Online Fellowship';
+    case 'nigeria':
+    default:
+      return 'Nigeria Headquarters (Ikot Anwa, Ukana)';
+  }
+}
+
 export function validateSubmission(input: unknown): ValidationResult {
   if (!input || typeof input !== 'object') {
     return { valid: false, isSpam: false, errors: { form: 'Invalid submission payload.' } };
@@ -93,6 +130,7 @@ export function validateSubmission(input: unknown): ValidationResult {
     const phone = cleanText(raw.phone, 40);
     const email = cleanText(raw.email, 160);
     const visitDate = cleanText(raw.visitDate, 40);
+    const preferredBranch = cleanBranch(raw.preferredBranch);
     const message = cleanText(raw.message, 2000);
     const consent = raw.consent === true;
 
@@ -123,6 +161,7 @@ export function validateSubmission(input: unknown): ValidationResult {
         phone,
         email: email || undefined,
         visitDate: visitDate || undefined,
+        preferredBranch,
         message: message || undefined,
         consent: true,
       },
@@ -167,6 +206,7 @@ export function validateSubmission(input: unknown): ValidationResult {
     const fullName = cleanText(raw.fullName, 120);
     const email = cleanText(raw.email, 160);
     const phone = cleanText(raw.phone, 40);
+    const preferredBranch = cleanBranch(raw.preferredBranch);
     const subject = cleanText(raw.subject, 160);
     const message = cleanText(raw.message, 3000);
 
@@ -199,8 +239,54 @@ export function validateSubmission(input: unknown): ValidationResult {
         fullName,
         email,
         phone: phone || undefined,
+        preferredBranch,
         subject,
         message,
+      },
+    };
+  }
+
+  if (type === 'member') {
+    const fullName = cleanText(raw.fullName, 120);
+    const phone = cleanText(raw.phone, 40);
+    const email = cleanText(raw.email, 160);
+    const preferredBranch: PreferredBranch = cleanBranch(raw.preferredBranch) ?? 'nigeria';
+    const address = cleanText(raw.address, 240);
+    const departmentInterest = cleanText(raw.departmentInterest, 120);
+    const message = cleanText(raw.message, 2000);
+    const consent = raw.consent === true;
+
+    if (fullName.length < 2) {
+      errors.fullName = 'Please enter your full name.';
+    }
+    if (!PHONE_REGEX.test(phone)) {
+      errors.phone = 'Please enter a valid phone or WhatsApp number.';
+    }
+    if (!EMAIL_REGEX.test(email)) {
+      errors.email = 'Please enter a valid email address.';
+    }
+    if (!consent) {
+      errors.consent = 'Please confirm that we may add your details to our church fellowship care.';
+    }
+
+    if (Object.keys(errors).length > 0) {
+      return { valid: false, isSpam: false, errors };
+    }
+
+    return {
+      valid: true,
+      isSpam: false,
+      errors: {},
+      sanitized: {
+        type: 'member',
+        fullName,
+        phone,
+        email,
+        preferredBranch,
+        address: address || undefined,
+        departmentInterest: departmentInterest || undefined,
+        message: message || undefined,
+        consent: true,
       },
     };
   }
@@ -220,6 +306,8 @@ export function createSubmissionFingerprint(payload: SubmissionPayload): string 
       return `prayer|${payload.prayerRequest.toLowerCase().slice(0, 120)}|${payload.privacyPreference}`;
     case 'contact':
       return `contact|${payload.email.toLowerCase()}|${payload.subject.toLowerCase()}`;
+    case 'member':
+      return `member|${payload.email.toLowerCase()}|${payload.phone}`;
   }
 }
 
@@ -268,6 +356,68 @@ export function buildWhatsAppUrl(phoneNumber: string, prefillText?: string): str
     return `${base}?text=${encodeURIComponent(prefillText.trim())}`;
   }
   return base;
+}
+
+export function buildSubmissionSummaryText(
+  payload: SubmissionPayload,
+  referenceId?: string,
+): { subject: string; body: string } {
+  const refLine = referenceId ? `Reference: ${referenceId}\n` : '';
+
+  if (payload.type === 'prayer') {
+    const privacyLabel =
+      payload.privacyPreference === 'senior_pastor_only'
+        ? 'Senior Pastor Only (Strictly Confidential)'
+        : 'Pastoral & Prayer Team';
+    return {
+      subject: `[GPEMWW Prayer Request]${referenceId ? ` ${referenceId}` : ''} · ${privacyLabel}`,
+      body: `Prayer Request — God's Palace Evangelical Ministry Worldwide (GPEMWW)\n${refLine}Privacy: ${privacyLabel}\nName: ${payload.fullName || 'Anonymous'}\nContact: ${payload.contactInfo || 'Not provided'}\n\nPrayer Request:\n${payload.prayerRequest}`,
+    };
+  }
+
+  if (payload.type === 'visitor') {
+    const branchLine = payload.preferredBranch
+      ? `Campus: ${formatBranchLabel(payload.preferredBranch)}\n`
+      : '';
+    return {
+      subject: `[GPEMWW Plan Your Visit] ${payload.fullName}${referenceId ? ` (${referenceId})` : ''}`,
+      body: `Plan Your Visit — God's Palace Evangelical Ministry Worldwide (GPEMWW)\n${refLine}${branchLine}Full Name: ${payload.fullName}\nPhone: ${payload.phone}\nEmail: ${payload.email || 'Not provided'}\nPlanned Date: ${payload.visitDate || 'Not specified'}\n\nNotes:\n${payload.message || 'None'}`,
+    };
+  }
+
+  if (payload.type === 'member') {
+    return {
+      subject: `[GPEMWW Member Registration] ${payload.fullName}${referenceId ? ` (${referenceId})` : ''}`,
+      body: `Member Registration — God's Palace Evangelical Ministry Worldwide (GPEMWW)\n${refLine}Campus: ${formatBranchLabel(payload.preferredBranch)}\nFull Name: ${payload.fullName}\nPhone: ${payload.phone}\nEmail: ${payload.email}\nAddress: ${payload.address || 'Not provided'}\nMinistry Interest: ${payload.departmentInterest || 'General Fellowship'}\n\nAdditional Notes:\n${payload.message || 'None'}`,
+    };
+  }
+
+  const branchLine = payload.preferredBranch
+    ? `Campus: ${formatBranchLabel(payload.preferredBranch)}\n`
+    : '';
+  return {
+    subject: `[GPEMWW Contact] ${payload.subject || 'Church Enquiry'} — ${payload.fullName}`,
+    body: `Church Enquiry — God's Palace Evangelical Ministry Worldwide (GPEMWW)\n${refLine}${branchLine}Full Name: ${payload.fullName}\nEmail: ${payload.email}\nPhone: ${payload.phone || 'Not provided'}\nSubject: ${payload.subject}\n\nMessage:\n${payload.message}`,
+  };
+}
+
+export function buildSubmissionWhatsAppUrl(
+  whatsappNumber: string,
+  payload: SubmissionPayload,
+  referenceId?: string,
+): string {
+  const { body } = buildSubmissionSummaryText(payload, referenceId);
+  return buildWhatsAppUrl(whatsappNumber, body);
+}
+
+export function buildSubmissionEmailHref(
+  recipientEmail: string,
+  payload: SubmissionPayload,
+  referenceId?: string,
+): string {
+  const cleanRecipient = recipientEmail.replace(/[\r\n<>]/g, '').trim() || 'gpemww@gmail.com';
+  const { subject, body } = buildSubmissionSummaryText(payload, referenceId);
+  return `mailto:${encodeURIComponent(cleanRecipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function buildGoogleMapsUrl(address: string): string {

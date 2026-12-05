@@ -1,5 +1,5 @@
 import nodemailer from 'nodemailer';
-import type { SubmissionPayload } from '../utils/churchLogic';
+import { formatBranchLabel, type SubmissionPayload } from '../utils/churchLogic';
 import {
   formatGivingAmount,
   getGivingCategory,
@@ -61,14 +61,14 @@ export function buildSubmissionEmailContent(
       text: lines.join('\n'),
       html: `
         <div style="font-family: Georgia, serif; color: #18181B; max-width: 600px;">
-          <h2 style="color: #1B365D; margin-bottom: 8px;">New Prayer Request (${escapeHtml(id)})</h2>
+          <h2 style="color: #162C4E; margin-bottom: 8px;">New Prayer Request (${escapeHtml(id)})</h2>
           <p style="font-family: sans-serif; font-size: 14px; color: #52525B;">
             <strong>Privacy:</strong> ${escapeHtml(privacyLabel)}<br/>
             <strong>Name:</strong> ${escapeHtml(payload.fullName || 'Anonymous')}<br/>
             <strong>Contact Info:</strong> ${escapeHtml(payload.contactInfo || 'Not provided')}<br/>
             <strong>Submitted:</strong> ${escapeHtml(submittedAt)}
           </p>
-          <div style="margin-top: 16px; padding: 14px; background: #FAF9F6; border: 1px solid #E5E0D8; border-radius: 8px; font-family: sans-serif; font-size: 14px; white-space: pre-wrap;">${escapeHtml(payload.prayerRequest)}</div>
+          <div style="margin-top: 16px; padding: 14px; background: #F8F6F1; border: 1px solid #E4DFD5; border-radius: 8px; font-family: sans-serif; font-size: 14px; white-space: pre-wrap;">${escapeHtml(payload.prayerRequest)}</div>
         </div>
       `,
       replyTo: cleanHeaderAddress(payload.contactInfo),
@@ -76,11 +76,13 @@ export function buildSubmissionEmailContent(
   }
 
   if (payload.type === 'visitor') {
+    const branchLabel = formatBranchLabel(payload.preferredBranch);
     const subject = `[GPEMWW Visit Plan] ${payload.fullName} (${id})`;
     const lines = [
       `New First-Time Visitor Registration — GPEMWW`,
       `Reference: ${id}`,
       `Submitted: ${submittedAt}`,
+      `Campus: ${branchLabel}`,
       `Full Name: ${payload.fullName}`,
       `Phone: ${payload.phone}`,
       `Email: ${payload.email || 'Not provided'}`,
@@ -94,26 +96,68 @@ export function buildSubmissionEmailContent(
       text: lines.join('\n'),
       html: `
         <div style="font-family: Georgia, serif; color: #18181B; max-width: 600px;">
-          <h2 style="color: #1B365D; margin-bottom: 8px;">Plan Your Visit Submission (${escapeHtml(id)})</h2>
+          <h2 style="color: #162C4E; margin-bottom: 8px;">Plan Your Visit Submission (${escapeHtml(id)})</h2>
           <p style="font-family: sans-serif; font-size: 14px; color: #52525B;">
+            <strong>Campus:</strong> ${escapeHtml(branchLabel)}<br/>
             <strong>Full Name:</strong> ${escapeHtml(payload.fullName)}<br/>
             <strong>Phone:</strong> ${escapeHtml(payload.phone)}<br/>
             <strong>Email:</strong> ${escapeHtml(payload.email || 'Not provided')}<br/>
             <strong>Planned Visit Date:</strong> ${escapeHtml(payload.visitDate || 'Not specified')}<br/>
             <strong>Submitted:</strong> ${escapeHtml(submittedAt)}
           </p>
-          <div style="margin-top: 16px; padding: 14px; background: #FAF9F6; border: 1px solid #E5E0D8; border-radius: 8px; font-family: sans-serif; font-size: 14px; white-space: pre-wrap;">${escapeHtml(payload.message || 'No additional notes.')}</div>
+          <div style="margin-top: 16px; padding: 14px; background: #F8F6F1; border: 1px solid #E4DFD5; border-radius: 8px; font-family: sans-serif; font-size: 14px; white-space: pre-wrap;">${escapeHtml(payload.message || 'No additional notes.')}</div>
         </div>
       `,
       replyTo: cleanHeaderAddress(payload.email),
     };
   }
 
+  if (payload.type === 'member') {
+    const branchLabel = formatBranchLabel(payload.preferredBranch);
+    const subject = `[GPEMWW Member Registration] ${payload.fullName} (${id})`;
+    const lines = [
+      `New Member Registration — God's Palace Evangelical Ministry Worldwide`,
+      `Reference: ${id}`,
+      `Submitted: ${submittedAt}`,
+      `Campus: ${branchLabel}`,
+      `Full Name: ${payload.fullName}`,
+      `Phone / WhatsApp: ${payload.phone}`,
+      `Email: ${payload.email}`,
+      `Address: ${payload.address || 'Not provided'}`,
+      `Ministry Interest: ${payload.departmentInterest || 'General Fellowship'}`,
+      ``,
+      `Additional Notes:`,
+      payload.message || 'None',
+    ];
+    return {
+      subject,
+      text: lines.join('\n'),
+      html: `
+        <div style="font-family: Georgia, serif; color: #18181B; max-width: 600px;">
+          <h2 style="color: #162C4E; margin-bottom: 8px;">New Member Registration (${escapeHtml(id)})</h2>
+          <p style="font-family: sans-serif; font-size: 14px; color: #52525B;">
+            <strong>Campus:</strong> ${escapeHtml(branchLabel)}<br/>
+            <strong>Full Name:</strong> ${escapeHtml(payload.fullName)}<br/>
+            <strong>Phone / WhatsApp:</strong> ${escapeHtml(payload.phone)}<br/>
+            <strong>Email:</strong> ${escapeHtml(payload.email)}<br/>
+            <strong>Address:</strong> ${escapeHtml(payload.address || 'Not provided')}<br/>
+            <strong>Ministry Interest:</strong> ${escapeHtml(payload.departmentInterest || 'General Fellowship')}<br/>
+            <strong>Submitted:</strong> ${escapeHtml(submittedAt)}
+          </p>
+          <div style="margin-top: 16px; padding: 14px; background: #F8F6F1; border: 1px solid #E4DFD5; border-radius: 8px; font-family: sans-serif; font-size: 14px; white-space: pre-wrap;">${escapeHtml(payload.message || 'No additional notes.')}</div>
+        </div>
+      `,
+      replyTo: cleanHeaderAddress(payload.email),
+    };
+  }
+
+  const branchLabel = formatBranchLabel(payload.preferredBranch);
   const subject = `[GPEMWW Contact] ${payload.subject} — ${payload.fullName}`;
   const lines = [
     `New Contact Us Message — God's Palace Evangelical Ministry Worldwide`,
     `Reference: ${id}`,
     `Submitted: ${submittedAt}`,
+    `Campus: ${branchLabel}`,
     `Full Name: ${payload.fullName}`,
     `Email: ${payload.email}`,
     `Phone: ${payload.phone || 'Not provided'}`,
@@ -127,14 +171,15 @@ export function buildSubmissionEmailContent(
     text: lines.join('\n'),
     html: `
       <div style="font-family: Georgia, serif; color: #18181B; max-width: 600px;">
-        <h2 style="color: #1B365D; margin-bottom: 8px;">New Contact Us Message (${escapeHtml(id)})</h2>
+        <h2 style="color: #162C4E; margin-bottom: 8px;">New Contact Us Message (${escapeHtml(id)})</h2>
         <p style="font-family: sans-serif; font-size: 14px; color: #52525B;">
+          <strong>Campus:</strong> ${escapeHtml(branchLabel)}<br/>
           <strong>From:</strong> ${escapeHtml(payload.fullName)} (${escapeHtml(payload.email)})<br/>
           <strong>Phone:</strong> ${escapeHtml(payload.phone || 'Not provided')}<br/>
           <strong>Subject:</strong> ${escapeHtml(payload.subject)}<br/>
           <strong>Submitted:</strong> ${escapeHtml(submittedAt)}
         </p>
-        <div style="margin-top: 16px; padding: 14px; background: #FAF9F6; border: 1px solid #E5E0D8; border-radius: 8px; font-family: sans-serif; font-size: 14px; white-space: pre-wrap;">${escapeHtml(payload.message)}</div>
+        <div style="margin-top: 16px; padding: 14px; background: #F8F6F1; border: 1px solid #E4DFD5; border-radius: 8px; font-family: sans-serif; font-size: 14px; white-space: pre-wrap;">${escapeHtml(payload.message)}</div>
       </div>
     `,
     replyTo: cleanHeaderAddress(payload.email),
@@ -173,7 +218,7 @@ export function buildGivingEmailContent(
     text: lines.join('\n'),
     html: `
       <div style="font-family: Georgia, serif; color: #18181B; max-width: 600px;">
-        <h2 style="color: #1B365D; margin-bottom: 8px;">New Giving Notification (${escapeHtml(id)})</h2>
+        <h2 style="color: #162C4E; margin-bottom: 8px;">New Giving Notification (${escapeHtml(id)})</h2>
         <p style="font-family: sans-serif; font-size: 14px; color: #52525B;">
           <strong>Purpose:</strong> ${escapeHtml(categoryLabel)} (${payload.frequency === 'monthly' ? 'Monthly' : 'One-Time'})<br/>
           <strong>Amount:</strong> ${escapeHtml(formattedAmount)}<br/>
@@ -185,7 +230,7 @@ export function buildGivingEmailContent(
         </p>
         ${
           payload.prayerNote
-            ? `<div style="margin-top: 16px; padding: 14px; background: #FAF9F6; border: 1px solid #E5E0D8; border-radius: 8px; font-family: sans-serif; font-size: 14px; white-space: pre-wrap;">${escapeHtml(payload.prayerNote)}</div>`
+            ? `<div style="margin-top: 16px; padding: 14px; background: #F8F6F1; border: 1px solid #E4DFD5; border-radius: 8px; font-family: sans-serif; font-size: 14px; white-space: pre-wrap;">${escapeHtml(payload.prayerNote)}</div>`
             : ''
         }
       </div>

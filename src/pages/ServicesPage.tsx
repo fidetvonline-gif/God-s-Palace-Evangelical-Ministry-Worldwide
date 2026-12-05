@@ -62,12 +62,25 @@ export function ServicesPage() {
                   Joining Us This Week?
                 </h2>
                 <p className="mt-2.5 text-sm text-[#57534E] leading-relaxed">
-                  Our hospitality and ushering teams welcome every first-time guest at the
-                  sanctuary entrance along Federal Polytechnic Ukana Annex Campus Road.
+                  Our hospitality and ushering teams welcome every first-time guest at our
+                  sanctuary in Nigeria and through our registered Canada church office.
                 </p>
-                <p className="mt-3 text-sm text-[#171614] font-medium">
-                  {churchConfig.contact.fullAddress}
-                </p>
+                <div className="mt-4 space-y-2.5 text-xs text-[#171614] bg-[#F8F6F1] border border-[#E4DFD5] rounded-md p-3.5">
+                  <div>
+                    <p className="font-semibold uppercase tracking-[0.12em] text-[#846338] text-[10px]">
+                      Nigeria Headquarters
+                    </p>
+                    <p className="mt-0.5 font-medium">{churchConfig.contact.fullAddress}</p>
+                    <p className="text-[#57534E]">{churchConfig.contact.phone}</p>
+                  </div>
+                  <div className="pt-2 border-t border-[#E4DFD5]">
+                    <p className="font-semibold uppercase tracking-[0.12em] text-[#846338] text-[10px]">
+                      Canada Church Office
+                    </p>
+                    <p className="mt-0.5 font-medium">{churchConfig.contact.canadaAddress}</p>
+                    <p className="text-[#57534E]">{churchConfig.contact.canadaPhone}</p>
+                  </div>
+                </div>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     to="/visit"

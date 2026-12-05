@@ -33,7 +33,7 @@ interface ResolvedMediaOverride {
 export function FacebookVideoPlayer({
   video,
   autoPlay = false,
-  showPosterBeforePlay = false,
+  showPosterBeforePlay = true,
   onStartPlay,
 }: FacebookVideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -295,7 +295,7 @@ export function FacebookVideoPlayer({
             src={activeSrc}
             poster={posterUrl}
             controls
-            autoPlay={autoPlay || started}
+            autoPlay={autoPlay || startedId === video.id}
             playsInline
             preload="metadata"
             onLoadStart={() => setIsBuffering(true)}

@@ -45,12 +45,21 @@ type MapClickAction = 'gps' | 'pin';
 
 interface ChurchDirectionsMapProps {
   compact?: boolean;
+  branch?: 'nigeria' | 'canada';
 }
 
-export function ChurchDirectionsMap({ compact = false }: ChurchDirectionsMapProps) {
+export function ChurchDirectionsMap({
+  compact = false,
+  branch = 'nigeria',
+}: ChurchDirectionsMapProps) {
   const envKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '').trim();
   const [apiKey, setApiKey] = useState<string>(envKey);
   const [configLoaded, setConfigLoaded] = useState<boolean>(Boolean(envKey));
+
+  const targetAddress =
+    branch === 'canada'
+      ? churchConfig.contact.canadaAddress
+      : churchConfig.contact.fullAddress;
 
   useEffect(() => {
     if (envKey) {
@@ -81,10 +90,10 @@ export function ChurchDirectionsMap({ compact = false }: ChurchDirectionsMapProp
   const fallbackMapsUrl = useMemo(
     () =>
       buildGoogleMapsDirectionsUrl({
-        destination: churchConfig.contact.fullAddress,
+        destination: targetAddress,
         travelMode: 'DRIVING',
       }),
-    [],
+    [targetAddress],
   );
 
   if (!configLoaded) {
@@ -101,18 +110,18 @@ export function ChurchDirectionsMap({ compact = false }: ChurchDirectionsMapProp
       <div className="rounded-lg border border-[#E4DFD5] bg-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <p className="text-xs font-medium uppercase tracking-wider text-[#846338]">
-            Sanctuary Address
+            {branch === 'canada' ? 'Canada Church Office' : 'Nigeria Sanctuary Address'}
           </p>
           <p className="font-serif text-xl font-semibold text-[#171614]">
             {churchConfig.identity.name}
           </p>
-          <p className="text-sm text-[#57534E]">{churchConfig.contact.fullAddress}</p>
+          <p className="text-sm text-[#57534E]">{targetAddress}</p>
         </div>
         <a
           href={fallbackMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#162C4E] rounded-md hover:bg-[#0F203A] transition-colors whitespace-nowrap shrink-0"
         >
           <Navigation className="w-4 h-4" aria-hidden="true" />
           <span>Get Directions on Google Maps</span>
@@ -127,14 +136,22 @@ export function ChurchDirectionsMap({ compact = false }: ChurchDirectionsMapProp
       apiKey={apiKey}
       libraries={['places', 'routes', 'marker']}
       language="en"
-      region="NG"
+      region={branch === 'canada' ? 'CA' : 'NG'}
     >
-      <ChurchDirectionsMapInner compact={compact} />
+      <ChurchDirectionsMapInner compact={compact} branch={branch} targetAddress={targetAddress} />
     </APIProvider>
   );
 }
 
-function ChurchDirectionsMapInner({ compact }: { compact: boolean }) {
+function ChurchDirectionsMapInner({
+  compact,
+  branch,
+  targetAddress,
+}: {
+  compact: boolean;
+  branch: 'nigeria' | 'canada';
+  targetAddress: string;
+}) {
   const map = useMap('church-directions-map');
   const placesLib = useMapsLibrary('places');
   const routesLib = useMapsLibrary('routes');
@@ -180,11 +197,16 @@ function ChurchDirectionsMapInner({ compact }: { compact: boolean }) {
     async function resolveChurch() {
       setResolvingChurch(true);
       setChurchResolveError('');
+      setUserOrigin(null);
+      setRouteSummary(null);
 
-      const queries = [
-        "God's Palace Evangelical Ministry Worldwide, Federal Polytechnic Ukana Annex Campus Road, Ikot Anwa, Akwa Ibom, Nigeria",
-        'Federal Polytechnic Ukana, Ukana Ikot Ntuen, Essien Udim, Akwa Ibom, Nigeria',
-      ];
+      const queries =
+        branch === 'canada'
+          ? ['15370 Danby Rd, Georgetown, ON L7G 0N2, Canada']
+          : [
+              "God's Palace Evangelical Ministry Worldwide, Federal Polytechnic Ukana Annex Campus Road, Ikot Anwa, Akwa Ibom, Nigeria",
+              'Federal Polytechnic Ukana, Ukana Ikot Ntuen, Essien Udim, Akwa Ibom, Nigeria',
+            ];
 
       try {
         for (const textQuery of queries) {
@@ -192,7 +214,7 @@ function ChurchDirectionsMapInner({ compact }: { compact: boolean }) {
             textQuery,
             fields: ['displayName', 'formattedAddress', 'location', 'id'],
             language: 'en',
-            region: 'NG',
+            region: branch === 'canada' ? 'CA' : 'NG',
           });
 
           const match = places?.find((p) => p.location);
@@ -202,8 +224,11 @@ function ChurchDirectionsMapInner({ compact }: { compact: boolean }) {
                 lat: match.location.lat(),
                 lng: match.location.lng(),
               },
-              displayName: match.displayName || churchConfig.identity.name,
-              formattedAddress: match.formattedAddress || churchConfig.contact.fullAddress,
+              displayName:
+                branch === 'canada'
+                  ? `${churchConfig.identity.shortName} · Canada Church Office`
+                  : match.displayName || churchConfig.identity.name,
+              formattedAddress: match.formattedAddress || targetAddress,
               placeId: match.id,
             });
             setResolvingChurch(false);
@@ -216,44 +241,45 @@ function ChurchDirectionsMapInner({ compact }: { compact: boolean }) {
         }
       }
 
-      // Server-side Geocoding API fallback
-      try {
-        const res = await fetch('/api/church-location');
-        const parsed = await safeReadJsonResponse<{
-          ok?: boolean;
-          quotaExceeded?: boolean;
-          location?: {
-            lat?: number;
-            lng?: number;
-            formattedAddress?: string;
-            placeId?: string;
-          };
-        }>(res);
-        const data = parsed.data;
-        if (!active) return;
+      if (branch === 'nigeria') {
+        try {
+          const res = await fetch('/api/church-location');
+          const parsed = await safeReadJsonResponse<{
+            ok?: boolean;
+            quotaExceeded?: boolean;
+            location?: {
+              lat?: number;
+              lng?: number;
+              formattedAddress?: string;
+              placeId?: string;
+            };
+          }>(res);
+          const data = parsed.data;
+          if (!active) return;
 
-        if (res.status === 429 || data?.quotaExceeded) {
-          window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
-        }
+          if (res.status === 429 || data?.quotaExceeded) {
+            window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+          }
 
-        if (
-          parsed.ok &&
-          data?.ok &&
-          data.location &&
-          typeof data.location.lat === 'number' &&
-          typeof data.location.lng === 'number'
-        ) {
-          setChurchPlace({
-            location: { lat: data.location.lat, lng: data.location.lng },
-            displayName: churchConfig.identity.name,
-            formattedAddress: data.location.formattedAddress || churchConfig.contact.fullAddress,
-            placeId: data.location.placeId,
-          });
-          setResolvingChurch(false);
-          return;
+          if (
+            parsed.ok &&
+            data?.ok &&
+            data.location &&
+            typeof data.location.lat === 'number' &&
+            typeof data.location.lng === 'number'
+          ) {
+            setChurchPlace({
+              location: { lat: data.location.lat, lng: data.location.lng },
+              displayName: churchConfig.identity.name,
+              formattedAddress: data.location.formattedAddress || targetAddress,
+              placeId: data.location.placeId,
+            });
+            setResolvingChurch(false);
+            return;
+          }
+        } catch {
+          // Ignore network error; handled below
         }
-      } catch {
-        // Ignore network error; handled below
       }
 
       if (active) {
@@ -268,7 +294,7 @@ function ChurchDirectionsMapInner({ compact }: { compact: boolean }) {
     return () => {
       active = false;
     };
-  }, [placesLib]);
+  }, [placesLib, branch, targetAddress]);
 
   // Trigger browser GPS lookup to pick the visitor's real-time location
   const requestDeviceLocation = useCallback(() => {
@@ -477,11 +503,11 @@ function ChurchDirectionsMapInner({ compact }: { compact: boolean }) {
     () =>
       buildGoogleMapsDirectionsUrl({
         origin: userOrigin,
-        destination: churchPlace ? churchPlace.location : churchConfig.contact.fullAddress,
+        destination: churchPlace ? churchPlace.location : targetAddress,
         destinationPlaceId: churchPlace?.placeId,
         travelMode,
       }),
-    [userOrigin, churchPlace, travelMode],
+    [userOrigin, churchPlace, targetAddress, travelMode],
   );
 
   if (resolvingChurch) {
@@ -498,12 +524,12 @@ function ChurchDirectionsMapInner({ compact }: { compact: boolean }) {
       <div className="rounded-lg border border-[#E4DFD5] bg-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <p className="text-xs font-medium uppercase tracking-wider text-[#846338]">
-            Sanctuary Directions
+            {branch === 'canada' ? 'Canada Church Office' : 'Sanctuary Directions'}
           </p>
           <p className="font-serif text-xl font-semibold text-[#171614]">
             {churchConfig.identity.name}
           </p>
-          <p className="text-sm text-[#57534E]">{churchConfig.contact.fullAddress}</p>
+          <p className="text-sm text-[#57534E]">{targetAddress}</p>
           {churchResolveError && (
             <p className="text-xs text-[#78716C] pt-1">{churchResolveError}</p>
           )}
@@ -512,7 +538,7 @@ function ChurchDirectionsMapInner({ compact }: { compact: boolean }) {
           href={externalDirectionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#162C4E] rounded-md hover:bg-[#0F203A] transition-colors whitespace-nowrap shrink-0"
         >
           <Navigation className="w-4 h-4" aria-hidden="true" />
           <span>Open Turn-by-Turn Navigation</span>
@@ -698,10 +724,8 @@ function ChurchDirectionsMapInner({ compact }: { compact: boolean }) {
                   onCloseClick={() => setActiveInfoWindow(null)}
                 >
                   <div className="max-w-[230px] p-0.5 text-xs text-[#171614]">
-                    <p className="font-semibold text-[#162C4E]">{churchConfig.identity.name}</p>
-                    <p className="mt-1 text-[#57534E] leading-snug">
-                      {churchConfig.contact.fullAddress}
-                    </p>
+                    <p className="font-semibold text-[#162C4E]">{churchPlace.displayName}</p>
+                    <p className="mt-1 text-[#57534E] leading-snug">{targetAddress}</p>
                     {!userOrigin && (
                       <button
                         type="button"

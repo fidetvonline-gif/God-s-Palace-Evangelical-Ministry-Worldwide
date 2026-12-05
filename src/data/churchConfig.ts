@@ -90,14 +90,14 @@ export const churchConfig = {
     shortName: 'GPEMWW',
     welcomeHeadline: 'A Sanctuary of Purpose, Worship, and Grace.',
     welcomeSubtext:
-      "Welcome to God's Palace Evangelical Ministry Worldwide (GPEMWW)—a Christ-centered church family headquartered in Ukana, Essien Udim LGA, Nigeria and officially approved and registered in Canada.",
+      "Welcome to God's Palace Evangelical Ministry Worldwide (GPEMWW)—a Christ-centered church family headquartered in Ikot Anwa, Ukana, Nigeria with our approved and registered Canada Church Office at 15370 Danby Rd, Georgetown ON L7G 0N2, Canada.",
     themeTitle: 'City of the Great King · Purposeful Living',
     themeScripture: 'GPEMWW',
     scriptureQuote:
       'In the journey of life, do not walk without a purpose—purpose in Christ is the key to a fulfilled life.',
     introTitle: "God's Palace Evangelical Ministry Worldwide",
     introParagraph:
-      "Founded by Rev. Dr. Anthony Agbonmwanre Omorogieva, God's Palace Evangelical Ministry Worldwide (City of the Great King) is headquartered along Federal Polytechnic Ukana Annex Campus Road in Ikot Anwa (Ukana Ikot Ntuen), Essien Udim LGA, Akwa Ibom State, Nigeria, and is officially approved and registered in Canada to advance the gospel internationally.",
+      "Founded by Rev. Dr. Anthony Agbonmwanre Omorogieva, God's Palace Evangelical Ministry Worldwide (City of the Great King) is headquartered along Federal Polytechnic Ukana Annex Campus Road in Ikot Anwa (Ukana Ikot Ntuen), Essien Udim LGA, Akwa Ibom State, Nigeria, and serves North America from our approved and registered Canada office at 15370 Danby Rd, Georgetown ON L7G 0N2, Canada.",
   },
 
   contact: {
@@ -106,13 +106,18 @@ export const churchConfig = {
     fullAddress:
       'Federal Polytechnic Ukana Annex Campus Road, Ikot Anwa (Ukana Ikot Ntuen), Essien Udim LGA, Akwa Ibom State, Nigeria',
     phone: '+234 813 695 8098',
+    canadaAddressLine1: '15370 Danby Rd',
+    canadaCityStateZip: 'Georgetown ON L7G 0N2, Canada',
+    canadaAddress: '15370 Danby Rd, Georgetown ON L7G 0N2, Canada',
+    canadaPhone: '+1 (437) 992-7441',
     email: 'gpemww@gmail.com',
     prayerEmail: 'gpemww@gmail.com',
     whatsappNumber: '+2348136958098',
+    whatsappDisplay: '+234 813 695 8098',
     whatsappPrefill:
       "Hello God's Palace Evangelical Ministry Worldwide (GPEMWW), I would like to connect with the church.",
-    officeHours: 'Church Office · Call or Message Anytime',
-    sundaySummary: 'Ikot Anwa (Ukana Ikot Ntuen) · Essien Udim LGA',
+    officeHours: 'Nigeria & Canada Offices · Call, Email, or WhatsApp',
+    sundaySummary: 'Ikot Anwa, Nigeria · Georgetown, ON, Canada',
     facebookUrl: 'https://www.facebook.com/profile.php?id=100080364799775',
     socials: [
       {
@@ -567,37 +572,37 @@ export const churchConfig = {
 
   international: {
     eyebrow: 'Global Ministry Mandate',
-    headline: 'International Presence & Official Canada Registration',
+    headline: 'International Presence · Nigeria HQ & Canada Church Office',
     description:
-      "God's Palace Evangelical Ministry Worldwide fulfills its global evangelical mandate across continents—anchored by our international headquarters in Nigeria and officially approved and registered as a recognized ministry in Canada.",
+      "God's Palace Evangelical Ministry Worldwide fulfills its global evangelical mandate across continents—anchored by our international headquarters in Ikot Anwa, Nigeria and our officially approved and registered Canada Church Office in Georgetown, Ontario.",
     locations: [
       {
         id: 'nigeria-hq',
-        country: 'Nigeria',
-        regionLabel: 'Global Headquarters · Akwa Ibom State',
-        statusLabel: 'Active Sanctuary & Apostolic Base',
+        country: 'Nigeria Headquarters',
+        regionLabel: 'West Africa · Global Apostolic Base',
+        statusLabel: 'Active Sanctuary & Headquarters',
         legalName: "God's Palace Evangelical Ministry Worldwide",
         address:
           'Federal Polytechnic Ukana Annex Campus Road, Ikot Anwa (Ukana Ikot Ntuen), Essien Udim LGA, Akwa Ibom State, Nigeria',
         phone: '+234 813 695 8098',
         email: 'gpemww@gmail.com',
         summary:
-          'Home sanctuary led by Founder & General Overseer Rev. Dr. Anthony Agbonmwanre Omorogieva, serving families, professionals, and students around Federal Polytechnic Ukana.',
+          'Home sanctuary led by Founder & General Overseer Rev. Dr. Anthony Agbonmwanre Omorogieva, serving families, professionals, and students around Federal Polytechnic Ukana. Call or message on official WhatsApp anytime.',
       },
       {
         id: 'canada-registration',
-        country: 'Canada',
-        regionLabel: 'North America · International Ministry',
+        country: 'Canada Church Office',
+        regionLabel: 'North America · Georgetown, Ontario',
         statusLabel: 'Officially Approved & Registered in Canada',
         legalName: "God's Palace Evangelical Ministry Worldwide",
         registrationNumber: '',
         registryJurisdiction: 'Canada (Official Approval & Registration Documents Issued)',
         registeredDate: '',
-        address: '',
-        phone: '',
+        address: '15370 Danby Rd, Georgetown ON L7G 0N2, Canada',
+        phone: '+1 (437) 992-7441',
         email: 'gpemww@gmail.com',
         summary:
-          "God's Palace Evangelical Ministry Worldwide has received official government approval and registration in Canada. Fellowship updates, Canadian branch coordination, and verification enquiries are welcomed through our central ministry office.",
+          "God's Palace Evangelical Ministry Worldwide is officially approved and registered in Canada with our regional church office at 15370 Danby Rd, Georgetown ON L7G 0N2, Canada. Reach our Canada line at +1 (437) 992-7441 or gpemww@gmail.com.",
       },
     ] as InternationalPresenceItem[],
   },

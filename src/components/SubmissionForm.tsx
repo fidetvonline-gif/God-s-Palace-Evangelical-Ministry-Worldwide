@@ -1,9 +1,20 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { CheckCircle2, AlertCircle, Loader2, Lock, Mail } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Loader2,
+  Lock,
+  Mail,
+  MessageCircle,
+  Send,
+} from 'lucide-react';
 import { churchConfig } from '@/src/data/churchConfig';
 import {
+  buildSubmissionEmailHref,
+  buildSubmissionWhatsAppUrl,
   validateSubmission,
   type PrayerPrivacyPreference,
+  type PreferredBranch,
   type SubmissionPayload,
   type SubmissionType,
 } from '../utils/churchLogic';
@@ -12,6 +23,7 @@ import { safeReadJsonResponse } from '../utils/httpJson';
 interface SubmissionFormProps {
   mode: SubmissionType;
   initialSubject?: string;
+  defaultBranch?: PreferredBranch;
 }
 
 interface SubmissionReceipt {
@@ -19,16 +31,24 @@ interface SubmissionReceipt {
   message: string;
   emailDelivered?: boolean;
   notificationEmail?: string;
-  mailtoHref?: string;
+  mailtoHref: string;
+  whatsappHref: string;
 }
 
-export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProps) {
+export function SubmissionForm({
+  mode,
+  initialSubject = '',
+  defaultBranch = 'nigeria',
+}: SubmissionFormProps) {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [visitDate, setVisitDate] = useState('');
+  const [preferredBranch, setPreferredBranch] = useState<PreferredBranch>(defaultBranch);
   const [subject, setSubject] = useState(initialSubject);
   const [message, setMessage] = useState('');
+  const [address, setAddress] = useState('');
+  const [departmentInterest, setDepartmentInterest] = useState('');
   const [contactInfo, setContactInfo] = useState('');
   const [prayerRequest, setPrayerRequest] = useState('');
   const [privacyPreference, setPrivacyPreference] =
@@ -43,6 +63,12 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
   const receiptRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (initialSubject) {
+      setSubject(initialSubject);
+    }
+  }, [initialSubject]);
+
+  useEffect(() => {
     if (receipt && receiptRef.current) {
       receiptRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -53,8 +79,11 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
     setPhone('');
     setEmail('');
     setVisitDate('');
+    setPreferredBranch(defaultBranch);
     setSubject(initialSubject);
     setMessage('');
+    setAddress('');
+    setDepartmentInterest('');
     setContactInfo('');
     setPrayerRequest('');
     setPrivacyPreference('prayer_team');
@@ -73,6 +102,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
         phone,
         email,
         visitDate,
+        preferredBranch,
         message,
         consent,
         website,
@@ -89,14 +119,76 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
         website,
       };
     }
+    if (mode === 'member') {
+      return {
+        type: 'member',
+        fullName,
+        phone,
+        email,
+        preferredBranch,
+        address,
+        departmentInterest,
+        message,
+        consent,
+        website,
+      };
+    }
     return {
       type: 'contact',
       fullName,
       email,
       phone,
+      preferredBranch,
       subject,
       message,
       website,
+    };
+  };
+
+  const buildDraftPayload = (): SubmissionPayload => {
+    if (mode === 'prayer') {
+      return {
+        type: 'prayer',
+        fullName: fullName.trim() || undefined,
+        contactInfo: contactInfo.trim() || undefined,
+        prayerRequest: prayerRequest.trim() || 'Please stand with me in prayer.',
+        privacyPreference,
+        consent: true,
+      };
+    }
+    if (mode === 'visitor') {
+      return {
+        type: 'visitor',
+        fullName: fullName.trim() || 'Guest',
+        phone: phone.trim() || 'Not provided',
+        email: email.trim() || undefined,
+        visitDate: visitDate || undefined,
+        preferredBranch,
+        message: message.trim() || undefined,
+        consent: true,
+      };
+    }
+    if (mode === 'member') {
+      return {
+        type: 'member',
+        fullName: fullName.trim() || 'New Member',
+        phone: phone.trim() || 'Not provided',
+        email: email.trim() || 'Not provided',
+        preferredBranch,
+        address: address.trim() || undefined,
+        departmentInterest: departmentInterest.trim() || undefined,
+        message: message.trim() || undefined,
+        consent: true,
+      };
+    }
+    return {
+      type: 'contact',
+      fullName: fullName.trim() || 'Enquirer',
+      email: email.trim() || 'Not provided',
+      phone: phone.trim() || undefined,
+      preferredBranch,
+      subject: subject.trim() || 'Church Office Enquiry',
+      message: message.trim() || 'Hello God’s Palace Evangelical Ministry Worldwide.',
     };
   };
 
@@ -143,40 +235,43 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
         }
         setSubmitError(
           data?.error ||
-            `We could not send your submission online right now. Please email ${churchConfig.contact.email} or call ${churchConfig.contact.phone}.`,
+            `We could not send your submission online right now. Please email ${churchConfig.contact.email} or message WhatsApp (${churchConfig.contact.phone}).`,
         );
         return;
       }
 
+      const referenceId = data.id || 'RECEIVED';
       const targetEmail = data.notificationEmail || churchConfig.contact.email;
-      const mailSubject =
-        mode === 'prayer'
-          ? `[Prayer Request] ${data.id || ''}`
-          : mode === 'visitor'
-            ? `[Plan Your Visit] ${fullName}`
-            : `[Contact Us] ${subject || 'Website Enquiry'}`;
-      const mailBody =
-        mode === 'prayer'
-          ? `Name: ${fullName || 'Anonymous'}\nContact: ${contactInfo || 'Not provided'}\nPrivacy: ${privacyPreference}\nReference: ${data.id || ''}\n\nPrayer Request:\n${prayerRequest}`
-          : mode === 'visitor'
-            ? `Full Name: ${fullName}\nPhone: ${phone}\nEmail: ${email || 'Not provided'}\nVisit Date: ${visitDate || 'Not specified'}\nReference: ${data.id || ''}\n\nMessage:\n${message || 'None'}`
-            : `Full Name: ${fullName}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nSubject: ${subject}\nReference: ${data.id || ''}\n\nMessage:\n${message}`;
+      const mailtoHref = buildSubmissionEmailHref(targetEmail, check.sanitized, referenceId);
+      const whatsappHref = buildSubmissionWhatsAppUrl(
+        churchConfig.contact.whatsappNumber,
+        check.sanitized,
+        referenceId,
+      );
 
       setReceipt({
-        id: data.id || 'RECEIVED',
+        id: referenceId,
         message: data.message || 'Your submission has been received.',
         emailDelivered: Boolean(data.emailDelivered),
         notificationEmail: targetEmail,
-        mailtoHref: `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`,
+        mailtoHref,
+        whatsappHref,
       });
     } catch {
       setSubmitError(
-        'Network error while sending your form. Please check your connection and try again.',
+        `Network error while sending your form. You can still send directly via WhatsApp (${churchConfig.contact.phone}) or email (${churchConfig.contact.email}) below.`,
       );
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  const draftPayload = buildDraftPayload();
+  const directEmailHref = buildSubmissionEmailHref(churchConfig.contact.email, draftPayload);
+  const directWhatsAppHref = buildSubmissionWhatsAppUrl(
+    churchConfig.contact.whatsappNumber,
+    draftPayload,
+  );
 
   if (receipt) {
     return (
@@ -184,61 +279,121 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
         ref={receiptRef}
         role="status"
         aria-live="polite"
-        className="scroll-mt-24 bg-white border border-[#E4DFD5] rounded-lg p-6 sm:p-8"
+        className="scroll-mt-24 bg-white border border-[#E4DFD5] rounded-lg p-6 sm:p-8 space-y-6"
       >
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-3.5">
           <CheckCircle2
-            className="w-6 h-6 text-[#14532D] shrink-0 mt-0.5"
+            className="w-7 h-7 text-[#14532D] shrink-0 mt-0.5"
             aria-hidden="true"
           />
           <div>
-            <h3 className="font-serif text-2xl font-semibold text-[#171614]">
+            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#846338] tabular-nums">
+              Reference &middot; {receipt.id}
+            </p>
+            <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#171614] mt-1">
               {mode === 'prayer'
-                ? 'Prayer Request Received'
+                ? 'Prayer Request Logged'
                 : mode === 'visitor'
                   ? 'We Look Forward to Welcoming You'
-                  : 'Message Sent'}
+                  : mode === 'member'
+                    ? 'Membership Registration Logged'
+                    : 'Enquiry Received'}
             </h3>
-            <p className="mt-2 text-[#57534E] leading-relaxed">{receipt.message}</p>
-            <p className="mt-3 text-xs font-medium tracking-wide uppercase text-[#846338] tabular-nums">
-              Reference · {receipt.id}
+            <p className="mt-2 text-sm sm:text-base text-[#57534E] leading-relaxed">
+              {receipt.message}
               {receipt.emailDelivered && receipt.notificationEmail
-                ? ` · Sent directly to ${receipt.notificationEmail}`
-                : ''}
+                ? ` Forwarded directly to ${receipt.notificationEmail}.`
+                : ` Route a copy directly to our official WhatsApp (${churchConfig.contact.phone}) or email (${receipt.notificationEmail || churchConfig.contact.email}) below for immediate confirmation.`}
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              {!receipt.emailDelivered && receipt.mailtoHref && (
-                <a
-                  href={receipt.mailtoHref}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] transition-colors whitespace-nowrap"
-                >
-                  <Mail className="w-4 h-4" aria-hidden="true" />
-                  <span>Send Directly to {receipt.notificationEmail}</span>
-                </a>
-              )}
-              <button
-                type="button"
-                onClick={resetForm}
-                className="inline-flex items-center px-4 py-2 text-sm font-medium text-[#162C4E] border border-[#E4DFD5] rounded-lg hover:bg-[#EFECE5] transition-colors whitespace-nowrap"
-              >
-                {mode === 'prayer'
-                  ? 'Submit Another Prayer Request'
-                  : mode === 'visitor'
-                    ? 'Submit Another Visit Note'
-                    : 'Send Another Message'}
-              </button>
-            </div>
           </div>
+        </div>
+
+        <div className="p-5 rounded-lg bg-[#F8F6F1] border border-[#E4DFD5] space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#846338]">
+            Official Church Delivery Channels
+          </p>
+          <p className="text-xs sm:text-sm text-[#57534E]">
+            Your details are pre-filled below so you can message the pastoral office immediately on
+            WhatsApp or send directly via email to{' '}
+            <strong className="font-medium text-[#171614]">
+              {receipt.notificationEmail || churchConfig.contact.email}
+            </strong>
+            .
+          </p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href={receipt.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors whitespace-nowrap"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Send via WhatsApp ({churchConfig.contact.phone})</span>
+            </a>
+            <a
+              href={receipt.mailtoHref}
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#162C4E] bg-white border border-[#162C4E] rounded-md hover:bg-[#162C4E] hover:text-white transition-colors whitespace-nowrap"
+            >
+              <Mail className="w-4 h-4" aria-hidden="true" />
+              <span>
+                {receipt.emailDelivered
+                  ? `Email Copy (${receipt.notificationEmail})`
+                  : `Send to ${receipt.notificationEmail}`}
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <button
+            type="button"
+            onClick={resetForm}
+            className="inline-flex items-center px-4 py-2 text-sm font-medium text-[#57534E] border border-[#D6CFC3] rounded-md hover:bg-[#EFECE5] hover:text-[#171614] transition-colors whitespace-nowrap"
+          >
+            {mode === 'prayer'
+              ? 'Submit Another Prayer Request'
+              : mode === 'visitor'
+                ? 'Submit Another Visit Note'
+                : mode === 'member'
+                  ? 'Register Another Member'
+                  : 'Send Another Message'}
+          </button>
         </div>
       </div>
     );
   }
 
   const inputBase =
-    'w-full px-3.5 py-2.5 text-sm text-[#171614] bg-white border rounded-lg transition-colors placeholder:text-[#78716C] focus:outline-none focus:ring-2 focus:ring-[#162C4E]/20 focus:border-[#162C4E]';
+    'w-full px-3.5 py-2.5 text-sm text-[#171614] bg-white border rounded-md transition-colors placeholder:text-[#78716C] focus:outline-none focus:ring-2 focus:ring-[#162C4E]/20 focus:border-[#162C4E]';
 
   const fieldBorder = (name: string) =>
     errors[name] ? 'border-[#991B1B]' : 'border-[#D6CFC3]';
+
+  const renderBranchSelector = (idPrefix: string) => (
+    <div>
+      <label
+        htmlFor={`${idPrefix}-preferredBranch`}
+        className="block text-sm font-medium text-[#171614] mb-1.5"
+      >
+        Campus / Branch Office
+      </label>
+      <select
+        id={`${idPrefix}-preferredBranch`}
+        name="preferredBranch"
+        value={preferredBranch}
+        onChange={(e) => setPreferredBranch(e.target.value as PreferredBranch)}
+        className={`${inputBase} border-[#D6CFC3]`}
+      >
+        <option value="nigeria">
+          Nigeria Headquarters &middot; Ikot Anwa, Ukana ({churchConfig.contact.phone})
+        </option>
+        <option value="canada">
+          Canada Church Office &middot; 15370 Danby Rd, Georgetown ON ({churchConfig.contact.canadaPhone})
+        </option>
+        <option value="online">Online Worship &amp; Global Fellowship</option>
+      </select>
+    </div>
+  );
 
   return (
     <form
@@ -263,7 +418,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
       {submitError && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 p-3.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-sm text-[#991B1B]"
+          className="flex items-start gap-2.5 p-3.5 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-sm text-[#991B1B]"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>{submitError}</span>
@@ -272,6 +427,8 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
 
       {mode === 'visitor' && (
         <>
+          {renderBranchSelector('visitor')}
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
@@ -323,7 +480,11 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
                 }}
                 aria-invalid={Boolean(errors.phone)}
                 aria-describedby={errors.phone ? 'visitor-phone-err' : undefined}
-                placeholder="+234 813 695 8098"
+                placeholder={
+                  preferredBranch === 'canada'
+                    ? churchConfig.contact.canadaPhone
+                    : churchConfig.contact.phone
+                }
                 className={`${inputBase} ${fieldBorder('phone')}`}
               />
               {errors.phone && (
@@ -397,7 +558,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
               rows={3}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Let us know if you are bringing children, need accessibility assistance, or have any questions."
+              placeholder="Let us know if you are bringing children, need directions, or have any questions."
               className={`${inputBase} border-[#D6CFC3]`}
             />
           </div>
@@ -416,8 +577,8 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
                 className="mt-1 h-4 w-4 rounded border-[#D6CFC3] text-[#162C4E] focus:ring-[#162C4E]"
               />
               <span className="text-sm text-[#57534E] leading-snug">
-                I consent to {`God's Palace Evangelical Ministry Worldwide`} contacting me to
-                help welcome me for my visit. <span className="text-[#991B1B]">*</span>
+                I consent to {churchConfig.identity.name} contacting me to help welcome me for my
+                visit. <span className="text-[#991B1B]">*</span>
               </span>
             </label>
             {errors.consent && (
@@ -429,11 +590,16 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
 
       {mode === 'prayer' && (
         <>
-          <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-[#EFECE5] text-sm text-[#57534E]">
+          <div className="flex items-start gap-2.5 p-3.5 rounded-md bg-[#EFECE5] text-sm text-[#57534E]">
             <Lock className="w-4 h-4 text-[#162C4E] shrink-0 mt-0.5" aria-hidden="true" />
             <span>
-              Your request is treated with reverence and care. It is never published
-              online and is shared only according to the privacy setting you choose below.
+              Your request is treated with reverence and care. It is routed privately to{' '}
+              <strong className="font-medium text-[#171614]">{churchConfig.contact.email}</strong>{' '}
+              and can also be sent straight to our official WhatsApp prayer line (
+              <strong className="font-medium text-[#171614] tabular-nums">
+                {churchConfig.contact.phone}
+              </strong>
+              ).
             </span>
           </div>
 
@@ -513,7 +679,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
             </legend>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label
-                className={`flex items-start gap-2.5 p-3 rounded-lg border cursor-pointer transition-colors ${
+                className={`flex items-start gap-2.5 p-3 rounded-md border cursor-pointer transition-colors ${
                   privacyPreference === 'prayer_team'
                     ? 'border-[#162C4E] bg-[#F8FAFC]'
                     : 'border-[#E4DFD5] hover:bg-[#F8F6F1]'
@@ -538,7 +704,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
               </label>
 
               <label
-                className={`flex items-start gap-2.5 p-3 rounded-lg border cursor-pointer transition-colors ${
+                className={`flex items-start gap-2.5 p-3 rounded-md border cursor-pointer transition-colors ${
                   privacyPreference === 'senior_pastor_only'
                     ? 'border-[#162C4E] bg-[#F8FAFC]'
                     : 'border-[#E4DFD5] hover:bg-[#F8F6F1]'
@@ -578,8 +744,193 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
                 className="mt-1 h-4 w-4 rounded border-[#D6CFC3] text-[#162C4E] focus:ring-[#162C4E]"
               />
               <span className="text-sm text-[#57534E] leading-snug">
-                I consent to {`God's Palace Evangelical Ministry Worldwide`} receiving and
-                praying over this request according to my selected privacy preference.{' '}
+                I consent to {churchConfig.identity.name} receiving and praying over this request
+                according to my selected privacy preference.{' '}
+                <span className="text-[#991B1B]">*</span>
+              </span>
+            </label>
+            {errors.consent && (
+              <p className="mt-1.5 text-xs text-[#991B1B]">{errors.consent}</p>
+            )}
+          </div>
+        </>
+      )}
+
+      {mode === 'member' && (
+        <>
+          {renderBranchSelector('member')}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                htmlFor="member-fullName"
+                className="block text-sm font-medium text-[#171614] mb-1.5"
+              >
+                Full Name <span className="text-[#991B1B]">*</span>
+              </label>
+              <input
+                id="member-fullName"
+                name="fullName"
+                type="text"
+                required
+                autoComplete="name"
+                value={fullName}
+                onChange={(e) => {
+                  setFullName(e.target.value);
+                  if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: '' }));
+                }}
+                aria-invalid={Boolean(errors.fullName)}
+                placeholder="Your full name"
+                className={`${inputBase} ${fieldBorder('fullName')}`}
+              />
+              {errors.fullName && (
+                <p className="mt-1.5 text-xs text-[#991B1B]">{errors.fullName}</p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="member-phone"
+                className="block text-sm font-medium text-[#171614] mb-1.5"
+              >
+                Phone / WhatsApp Number <span className="text-[#991B1B]">*</span>
+              </label>
+              <input
+                id="member-phone"
+                name="phone"
+                type="tel"
+                required
+                autoComplete="tel"
+                value={phone}
+                onChange={(e) => {
+                  setPhone(e.target.value);
+                  if (errors.phone) setErrors((prev) => ({ ...prev, phone: '' }));
+                }}
+                aria-invalid={Boolean(errors.phone)}
+                placeholder={
+                  preferredBranch === 'canada'
+                    ? churchConfig.contact.canadaPhone
+                    : churchConfig.contact.phone
+                }
+                className={`${inputBase} ${fieldBorder('phone')}`}
+              />
+              {errors.phone && (
+                <p className="mt-1.5 text-xs text-[#991B1B]">{errors.phone}</p>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                htmlFor="member-email"
+                className="block text-sm font-medium text-[#171614] mb-1.5"
+              >
+                Email Address <span className="text-[#991B1B]">*</span>
+              </label>
+              <input
+                id="member-email"
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errors.email) setErrors((prev) => ({ ...prev, email: '' }));
+                }}
+                aria-invalid={Boolean(errors.email)}
+                placeholder="you@example.com"
+                className={`${inputBase} ${fieldBorder('email')}`}
+              />
+              {errors.email && (
+                <p className="mt-1.5 text-xs text-[#991B1B]">{errors.email}</p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="member-departmentInterest"
+                className="block text-sm font-medium text-[#171614] mb-1.5"
+              >
+                Ministry / Department Interest{' '}
+                <span className="text-[#78716C] font-normal">(Optional)</span>
+              </label>
+              <select
+                id="member-departmentInterest"
+                name="departmentInterest"
+                value={departmentInterest}
+                onChange={(e) => setDepartmentInterest(e.target.value)}
+                className={`${inputBase} border-[#D6CFC3]`}
+              >
+                <option value="">General Fellowship Membership</option>
+                {churchConfig.ministries.map((m) => (
+                  <option key={m.id} value={m.name}>
+                    {m.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="member-address"
+              className="block text-sm font-medium text-[#171614] mb-1.5"
+            >
+              Residential Area / City{' '}
+              <span className="text-[#78716C] font-normal">(Optional)</span>
+            </label>
+            <input
+              id="member-address"
+              name="address"
+              type="text"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              placeholder={
+                preferredBranch === 'canada'
+                  ? 'e.g., Georgetown / Halton Hills, ON'
+                  : 'e.g., Ikot Anwa, Ukana, Essien Udim LGA'
+              }
+              className={`${inputBase} border-[#D6CFC3]`}
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="member-message"
+              className="block text-sm font-medium text-[#171614] mb-1.5"
+            >
+              Household Notes or Prayer Needs{' '}
+              <span className="text-[#78716C] font-normal">(Optional)</span>
+            </label>
+            <textarea
+              id="member-message"
+              name="message"
+              rows={3}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Share family members joining with you, baptism interest, or pastoral care notes."
+              className={`${inputBase} border-[#D6CFC3]`}
+            />
+          </div>
+
+          <div>
+            <label className="flex items-start gap-2.5 cursor-pointer">
+              <input
+                id="member-consent"
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => {
+                  setConsent(e.target.checked);
+                  if (errors.consent) setErrors((prev) => ({ ...prev, consent: '' }));
+                }}
+                aria-invalid={Boolean(errors.consent)}
+                className="mt-1 h-4 w-4 rounded border-[#D6CFC3] text-[#162C4E] focus:ring-[#162C4E]"
+              />
+              <span className="text-sm text-[#57534E] leading-snug">
+                I consent to {churchConfig.identity.name} recording my membership details for
+                pastoral follow-up and church fellowship care.{' '}
                 <span className="text-[#991B1B]">*</span>
               </span>
             </label>
@@ -592,6 +943,8 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
 
       {mode === 'contact' && (
         <>
+          {renderBranchSelector('contact')}
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
@@ -675,7 +1028,11 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
                 }}
                 aria-invalid={Boolean(errors.phone)}
                 aria-describedby={errors.phone ? 'contact-phone-err' : undefined}
-                placeholder="+234 813 695 8098"
+                placeholder={
+                  preferredBranch === 'canada'
+                    ? churchConfig.contact.canadaPhone
+                    : churchConfig.contact.phone
+                }
                 className={`${inputBase} ${fieldBorder('phone')}`}
               />
               {errors.phone && (
@@ -734,7 +1091,7 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
               }}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? 'contact-message-err' : undefined}
-              placeholder="How can our church office help you?"
+              placeholder="How can our Nigeria or Canada church office help you?"
               className={`${inputBase} ${fieldBorder('message')}`}
             />
             {errors.message && (
@@ -746,14 +1103,16 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
         </>
       )}
 
-      <div className="pt-2">
+      <div className="pt-2 space-y-4">
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#162C4E] rounded-md hover:bg-[#0F203A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
         >
-          {isSubmitting && (
+          {isSubmitting ? (
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <Send className="w-4 h-4" aria-hidden="true" />
           )}
           <span>
             {isSubmitting
@@ -762,9 +1121,40 @@ export function SubmissionForm({ mode, initialSubject = '' }: SubmissionFormProp
                 ? 'Submit Visit Details'
                 : mode === 'prayer'
                   ? 'Send Prayer Request'
-                  : 'Send Message'}
+                  : mode === 'member'
+                    ? 'Submit Member Registration'
+                    : 'Send Message'}
           </span>
         </button>
+
+        <div className="pt-4 border-t border-[#E4DFD5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#57534E]">
+          <span>
+            Direct delivery to{' '}
+            <strong className="font-medium text-[#171614]">{churchConfig.contact.email}</strong> or
+            official WhatsApp:
+          </span>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href={directWhatsAppHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium text-[#14532D] hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>WhatsApp ({churchConfig.contact.phone})</span>
+            </a>
+            <span aria-hidden="true" className="text-[#C6BEB0]">
+              &middot;
+            </span>
+            <a
+              href={directEmailHref}
+              className="inline-flex items-center gap-1.5 font-medium text-[#162C4E] hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Email ({churchConfig.contact.email})</span>
+            </a>
+          </div>
+        </div>
       </div>
     </form>
   );

@@ -743,18 +743,22 @@ export function GivingPage() {
                       href={whatsAppConfirmHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#14532D] rounded-lg hover:bg-[#0F3F22] transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors whitespace-nowrap"
                     >
                       <MessageCircle className="w-4 h-4" aria-hidden="true" />
                       <span>Message {churchConfig.contact.phone} on WhatsApp</span>
                     </a>
-                    {!receipt.emailDelivered && receiptMailHref && (
+                    {receiptMailHref && (
                       <a
                         href={receiptMailHref}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#F8F6F1] transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#F8F6F1] transition-colors whitespace-nowrap"
                       >
                         <Mail className="w-4 h-4" aria-hidden="true" />
-                        <span>Email Copy to {churchConfig.contact.email}</span>
+                        <span>
+                          {receipt.emailDelivered
+                            ? `Send Email Copy (${churchConfig.contact.email})`
+                            : `Email ${churchConfig.contact.email}`}
+                        </span>
                       </a>
                     )}
                   </div>

@@ -39,7 +39,9 @@ export default async function handler(req: ServerlessRequest, res: ServerlessRes
         ? 'Your prayer request has been received safely and routed according to your privacy preference.'
         : validation.sanitized.type === 'visitor'
           ? 'Thank you for planning a visit with us! Our welcome team looks forward to greeting you.'
-          : 'Thank you for reaching out. Our church office will respond as soon as possible.';
+          : validation.sanitized.type === 'member'
+            ? 'Welcome to the GPEMWW family! Your membership details have been logged for pastoral care.'
+            : 'Thank you for reaching out. Our church office will respond as soon as possible.';
 
     sendJson(res, 201, {
       ok: true,

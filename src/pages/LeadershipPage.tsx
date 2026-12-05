@@ -236,7 +236,7 @@ export function LeadershipPage() {
               >
                 <div>
                   {leader.photo ? (
-                    <div className="w-20 h-20 rounded-full overflow-hidden border border-[#E4DFD5] mb-4">
+                    <div className="w-20 h-20 rounded-lg overflow-hidden border border-[#E4DFD5] mb-4">
                       <ResilientImage
                         src={leader.photo}
                         alt={leader.name}

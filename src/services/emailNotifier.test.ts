@@ -61,3 +61,21 @@ test('buildGivingEmailContent includes amount, category, narration, and donor em
   assert.equal(email.replyTo, 'grace@example.com');
   assert.match(email.text, /TITHE - GRACE AKPAN/);
 });
+
+test('buildSubmissionEmailContent formats member registration email with campus and ministry interest', () => {
+  const memberEmail = buildSubmissionEmailContent('GH-MEM101', '2026-12-04T12:00:00Z', {
+    type: 'member',
+    fullName: 'Daniel Etim',
+    phone: '+1 (437) 992-7441',
+    email: 'daniel@example.com',
+    preferredBranch: 'canada',
+    address: 'Georgetown, ON',
+    departmentInterest: 'Choir & Worship Band',
+    consent: true,
+  });
+
+  assert.match(memberEmail.subject, /Member Registration/);
+  assert.match(memberEmail.text, /15370 Danby Rd, Georgetown ON/);
+  assert.match(memberEmail.text, /Choir & Worship Band/);
+  assert.equal(memberEmail.replyTo, 'daniel@example.com');
+});

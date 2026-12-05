@@ -39,8 +39,8 @@ const DROPDOWN_MENUS: Record<DropdownKey, { label: string; routes: string[]; ite
       },
       {
         to: '/about#international',
-        label: 'Canada & Global Registration',
-        description: 'Nigeria headquarters & approved Canada ministry',
+        label: 'Nigeria HQ & Canada Office',
+        description: 'Ikot Anwa, Nigeria & Georgetown, Ontario, Canada',
       },
     ],
   },
@@ -71,18 +71,18 @@ const DROPDOWN_MENUS: Record<DropdownKey, { label: string; routes: string[]; ite
     items: [
       {
         to: '/contact',
-        label: 'Contact & Directions Map',
-        description: 'Live Google Maps directions & church office enquiry',
+        label: 'Offices, Contact & Directions',
+        description: 'Nigeria HQ & Canada office details + live map',
       },
       {
         to: '/prayer',
         label: 'Prayer Request',
-        description: 'Confidential intercession by our pastors & prayer team',
+        description: 'Confidential prayer routed to email & official WhatsApp',
       },
       {
         to: '/register',
         label: 'Member Registration',
-        description: 'Official GPEMWW membership directory form',
+        description: 'Join our church family in Nigeria, Canada, or online',
       },
     ],
   },
@@ -95,7 +95,7 @@ const MOBILE_NAV_GROUPS = [
       { to: '/', label: 'Home' },
       { to: '/about', label: 'About Us & Beliefs' },
       { to: '/leadership', label: 'Founder & Leadership' },
-      { to: '/about#international', label: 'Canada & Global Presence' },
+      { to: '/about#international', label: 'Nigeria & Canada Offices' },
     ],
   },
   {
@@ -161,7 +161,8 @@ export function Layout() {
     churchConfig.contact.whatsappNumber,
     churchConfig.contact.whatsappPrefill,
   );
-  const mapsHref = buildGoogleMapsUrl(churchConfig.contact.fullAddress);
+  const nigeriaMapsHref = buildGoogleMapsUrl(churchConfig.contact.fullAddress);
+  const canadaMapsHref = buildGoogleMapsUrl(churchConfig.contact.canadaAddress);
 
   const isGroupActive = (routes: string[]) => routes.some((route) => pathname === route);
 
@@ -174,8 +175,59 @@ export function Layout() {
         Skip to content
       </a>
 
+      {/* Institutional Global Campus Utility Bar */}
+      <div className="hidden lg:block bg-[#0B1524] text-[#D6D3CD] border-b border-[#1D2D44] text-[11px] tracking-[0.02em]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-9 flex items-center justify-between gap-6">
+          <div className="flex items-center gap-4 tabular-nums min-w-0 truncate">
+            <span className="truncate">
+              <strong className="font-medium text-[#D8BE94]">Nigeria HQ:</strong> Ukana, Akwa Ibom
+              &middot;{' '}
+              <a
+                href={`tel:${churchConfig.contact.phone.replace(/[^\d+]/g, '')}`}
+                className="hover:text-white transition-colors"
+              >
+                {churchConfig.contact.phone}
+              </a>
+            </span>
+            <span aria-hidden="true" className="text-[#44403C]">
+              |
+            </span>
+            <span className="truncate">
+              <strong className="font-medium text-[#D8BE94]">Canada Office:</strong> Georgetown,
+              ON &middot;{' '}
+              <a
+                href={`tel:${churchConfig.contact.canadaPhone.replace(/[^\d+]/g, '')}`}
+                className="hover:text-white transition-colors"
+              >
+                {churchConfig.contact.canadaPhone}
+              </a>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-4 shrink-0">
+            <a
+              href={`mailto:${churchConfig.contact.email}`}
+              className="hover:text-white transition-colors"
+            >
+              {churchConfig.contact.email}
+            </a>
+            <span aria-hidden="true" className="text-[#44403C]">
+              &middot;
+            </span>
+            <a
+              href={whatsAppHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#D8BE94] hover:text-white font-medium transition-colors"
+            >
+              Official WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
       {/* Strict 3-Zone Institutional Top Bar */}
-      <header className="sticky top-0 z-40 bg-[#F8F6F1]/95 backdrop-blur-md border-b border-[#E4DFD5]">
+      <header className="sticky top-0 z-40 bg-[#F8F6F1]/95 backdrop-blur-md border-b border-[#DED8CC]">
         <div
           ref={headerNavRef}
           className="max-w-6xl mx-auto px-5 sm:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-8"
@@ -230,13 +282,13 @@ export function Layout() {
 
                   {isOpen && (
                     <div className="absolute left-0 top-full pt-2 w-80 z-50">
-                      <div className="bg-white border border-[#E4DFD5] rounded-lg shadow-xl p-2 divide-y divide-[#EFECE5]">
+                      <div className="bg-white border border-[#E4DFD5] border-t-2 border-t-[#846338] rounded-md shadow-xl p-2 divide-y divide-[#EFECE5]">
                         {group.items.map((item) => (
                           <Link
                             key={item.to}
                             to={item.to}
                             onClick={() => setOpenDropdown(null)}
-                            className="block px-3.5 py-2.5 rounded-md hover:bg-[#F8F6F1] transition-colors group/item"
+                            className="block px-3.5 py-2.5 rounded hover:bg-[#F8F6F1] transition-colors group/item"
                           >
                             <span className="block font-serif text-base font-semibold text-[#171614] group-hover/item:text-[#162C4E]">
                               {item.label}
@@ -312,13 +364,13 @@ export function Layout() {
 
                   {isOpen && (
                     <div className="absolute right-0 top-full pt-2 w-80 z-50">
-                      <div className="bg-white border border-[#E4DFD5] rounded-lg shadow-xl p-2 divide-y divide-[#EFECE5]">
+                      <div className="bg-white border border-[#E4DFD5] border-t-2 border-t-[#846338] rounded-md shadow-xl p-2 divide-y divide-[#EFECE5]">
                         {group.items.map((item) => (
                           <Link
                             key={item.to}
                             to={item.to}
                             onClick={() => setOpenDropdown(null)}
-                            className="block px-3.5 py-2.5 rounded-md hover:bg-[#F8F6F1] transition-colors group/item"
+                            className="block px-3.5 py-2.5 rounded hover:bg-[#F8F6F1] transition-colors group/item"
                           >
                             <span className="block font-serif text-base font-semibold text-[#171614] group-hover/item:text-[#162C4E]">
                               {item.label}
@@ -395,19 +447,31 @@ export function Layout() {
               </div>
             ))}
 
-            <div className="pt-4 border-t border-[#E4DFD5] flex flex-col gap-2.5">
+            <div className="pt-4 border-t border-[#E4DFD5] space-y-2.5 text-xs text-[#57534E]">
+              <p className="tabular-nums">
+                <strong className="text-[#171614]">Nigeria HQ:</strong> {churchConfig.contact.phone}
+              </p>
+              <p className="tabular-nums">
+                <strong className="text-[#171614]">Canada Office:</strong>{' '}
+                {churchConfig.contact.canadaAddress} &middot; {churchConfig.contact.canadaPhone}
+              </p>
+            </div>
+
+            <div className="pt-2 flex flex-col gap-2.5">
               <Link
                 to="/visit"
                 className="w-full text-center px-4 py-3 text-sm font-medium text-white bg-[#162C4E] rounded-md hover:bg-[#0F203A] transition-colors"
               >
                 Plan Your Visit
               </Link>
-              <Link
-                to="/give"
-                className="w-full text-center px-4 py-3 text-sm font-medium text-[#162C4E] border border-[#D6CFC3] rounded-md hover:bg-[#F8F6F1] transition-colors"
+              <a
+                href={whatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full text-center px-4 py-3 text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors"
               >
-                Tithes &amp; Offerings
-              </Link>
+                Message Official WhatsApp
+              </a>
             </div>
           </nav>
         )}
@@ -417,181 +481,190 @@ export function Layout() {
         <Outlet />
       </main>
 
-      {/* Institutional Sanctuary Footer */}
-      <footer className="border-t border-[#E4DFD5] bg-[#EFECE5] text-[#44403C]">
+      {/* Flagship Institutional Sanctuary Footer */}
+      <footer className="border-t border-[#1D2D44] bg-[#0B1524] text-[#D6D3CD]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
-            {/* Sanctuary Identity & Verified Presence */}
-            <div className="md:col-span-5 space-y-5">
-              <div className="flex items-center gap-3 text-[#171614]">
-                <ChurchLogo className="w-7 h-7 text-[#162C4E] shrink-0" />
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-10">
+            {/* Column 1: Identity & Core Channels */}
+            <div className="md:col-span-4 space-y-5">
+              <div className="flex items-center gap-3 text-[#F8F6F1]">
+                <ChurchLogo className="w-8 h-8 text-[#D8BE94] shrink-0" />
                 <span className="font-serif text-2xl font-semibold leading-tight">
                   {churchConfig.identity.name}
                 </span>
               </div>
-              <p className="text-sm text-[#57534E] leading-relaxed max-w-md">
+              <p className="text-sm text-[#A8A29E] leading-relaxed">
                 {churchConfig.identity.welcomeSubtext}
               </p>
-
-              <div className="pt-2 space-y-2.5 text-sm border-t border-[#DFD9CE]">
-                <p className="flex items-start gap-2.5 pt-2">
-                  <MapPin
-                    className="w-4 h-4 text-[#162C4E] shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <a
-                    href={mapsHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#162C4E] underline decoration-[#CCC4B6] underline-offset-4"
-                  >
-                    {churchConfig.contact.fullAddress}
-                  </a>
-                </p>
-                <p className="flex items-center gap-2.5 tabular-nums">
-                  <Phone className="w-4 h-4 text-[#162C4E] shrink-0" aria-hidden="true" />
-                  <a
-                    href={`tel:${churchConfig.contact.phone.replace(/[^\d+]/g, '')}`}
-                    className="hover:text-[#162C4E]"
-                  >
-                    {churchConfig.contact.phone}
-                  </a>
-                </p>
-                <p className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-[#162C4E] shrink-0" aria-hidden="true" />
+              <div className="pt-2 space-y-2 text-sm border-t border-white/10">
+                <p className="flex items-center gap-2.5 pt-2">
+                  <Mail className="w-4 h-4 text-[#D8BE94] shrink-0" aria-hidden="true" />
                   <a
                     href={`mailto:${churchConfig.contact.email}`}
-                    className="hover:text-[#162C4E]"
+                    className="text-[#F8F6F1] hover:text-[#D8BE94] transition-colors"
                   >
                     {churchConfig.contact.email}
                   </a>
                 </p>
-                <p className="flex items-start gap-2.5">
-                  <Globe2
-                    className="w-4 h-4 text-[#14532D] shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    <strong className="font-medium text-[#171614]">Canada Registration:</strong>{' '}
-                    Officially Approved &amp; Registered &middot;{' '}
-                    <Link
-                      to="/about#international"
-                      className="text-[#162C4E] hover:underline underline-offset-4"
-                    >
-                      International Record
-                    </Link>
-                  </span>
-                </p>
-              </div>
-            </div>
-
-            {/* Ministry Links */}
-            <div className="md:col-span-3 space-y-3">
-              <h2 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#846338] font-sans">
-                Ministry &amp; Worship
-              </h2>
-              <ul className="space-y-2.5 text-sm">
-                <li>
-                  <Link to="/about" className="hover:text-[#162C4E] transition-colors">
-                    About Us &amp; Statement of Faith
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/leadership" className="hover:text-[#162C4E] transition-colors">
-                    General Overseer &amp; Council
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/services" className="hover:text-[#162C4E] transition-colors">
-                    Weekly Service Schedule
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/ministries" className="hover:text-[#162C4E] transition-colors">
-                    Ministries &amp; Departments
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/activities" className="hover:text-[#162C4E] transition-colors">
-                    Church Activities
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/videos" className="hover:text-[#162C4E] transition-colors">
-                    Sermons &amp; Ministry Videos
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Stewardship & Connection */}
-            <div className="md:col-span-4 space-y-4">
-              <h2 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#846338] font-sans">
-                Gather, Give &amp; Connect
-              </h2>
-              <p className="text-sm text-[#57534E] leading-relaxed">
-                {churchConfig.contact.sundaySummary}
-                <br />
-                {churchConfig.contact.officeHours}
-              </p>
-
-              <div className="p-4 rounded-md bg-white border border-[#E4DFD5] space-y-1">
-                <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#846338]">
-                  Tithes &amp; Offerings · {churchConfig.giving.bankName}
-                </p>
-                <p className="font-mono text-base font-semibold text-[#162C4E] tabular-nums">
-                  {churchConfig.giving.accountNumber}
-                </p>
-                <p className="text-xs text-[#57534E]">{churchConfig.giving.accountName}</p>
-              </div>
-
-              <div className="pt-1 flex flex-wrap gap-2.5">
-                <Link
-                  to="/visit"
-                  className="inline-flex items-center px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#162C4E] rounded-md hover:bg-[#0F203A] transition-colors whitespace-nowrap"
-                >
-                  Plan Your Visit
-                </Link>
-                <Link
-                  to="/give"
-                  className="inline-flex items-center px-4 py-2 text-xs sm:text-sm font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#F8F6F1] transition-colors whitespace-nowrap"
-                >
-                  Give Online
-                </Link>
-                <Link
-                  to="/prayer"
-                  className="inline-flex items-center px-4 py-2 text-xs sm:text-sm font-medium text-[#171614] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#F8F6F1] transition-colors whitespace-nowrap"
-                >
-                  Prayer Request
-                </Link>
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center gap-4 text-sm">
-                <a
-                  href={whatsAppHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-[#14532D] hover:underline"
-                >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                  <span>WhatsApp Office</span>
-                </a>
-                {churchConfig.contact.socials.map((social) => (
+                <p className="flex items-center gap-2.5">
+                  <MessageCircle className="w-4 h-4 text-[#D8BE94] shrink-0" aria-hidden="true" />
                   <a
-                    key={social.label}
-                    href={social.href}
+                    href={whatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#57534E] hover:text-[#162C4E] transition-colors"
+                    className="text-[#F8F6F1] hover:text-[#D8BE94] transition-colors tabular-nums"
                   >
-                    {social.label}
+                    WhatsApp Office ({churchConfig.contact.phone})
                   </a>
-                ))}
+                </p>
+              </div>
+            </div>
+
+            {/* Column 2: Global Campuses (Nigeria HQ + Canada Office) */}
+            <div className="md:col-span-4 space-y-5">
+              <h2 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#D8BE94] font-sans">
+                Sanctuary &amp; Regional Offices
+              </h2>
+
+              <div className="space-y-4 text-sm">
+                <div className="pb-4 border-b border-white/10 space-y-1.5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#F8F6F1]">
+                    Nigeria Global Headquarters
+                  </p>
+                  <p className="flex items-start gap-2 text-[#A8A29E]">
+                    <MapPin className="w-4 h-4 text-[#D8BE94] shrink-0 mt-0.5" aria-hidden="true" />
+                    <a
+                      href={nigeriaMapsHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white underline decoration-white/20 underline-offset-4"
+                    >
+                      {churchConfig.contact.fullAddress}
+                    </a>
+                  </p>
+                  <p className="flex items-center gap-2 tabular-nums text-[#F8F6F1]">
+                    <Phone className="w-3.5 h-3.5 text-[#D8BE94] shrink-0" aria-hidden="true" />
+                    <a
+                      href={`tel:${churchConfig.contact.phone.replace(/[^\d+]/g, '')}`}
+                      className="hover:text-[#D8BE94]"
+                    >
+                      {churchConfig.contact.phone}
+                    </a>
+                  </p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#F8F6F1] flex items-center gap-1.5">
+                    <Globe2 className="w-3.5 h-3.5 text-[#D8BE94]" aria-hidden="true" />
+                    <span>Canada Church Office</span>
+                  </p>
+                  <p className="flex items-start gap-2 text-[#A8A29E]">
+                    <MapPin className="w-4 h-4 text-[#D8BE94] shrink-0 mt-0.5" aria-hidden="true" />
+                    <a
+                      href={canadaMapsHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white underline decoration-white/20 underline-offset-4"
+                    >
+                      {churchConfig.contact.canadaAddress}
+                    </a>
+                  </p>
+                  <p className="flex items-center gap-2 tabular-nums text-[#F8F6F1]">
+                    <Phone className="w-3.5 h-3.5 text-[#D8BE94] shrink-0" aria-hidden="true" />
+                    <a
+                      href={`tel:${churchConfig.contact.canadaPhone.replace(/[^\d+]/g, '')}`}
+                      className="hover:text-[#D8BE94]"
+                    >
+                      {churchConfig.contact.canadaPhone}
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Column 3: Ministry Links + Giving Summary */}
+            <div className="md:col-span-4 space-y-5">
+              <div className="grid grid-cols-2 gap-6">
+                <div className="space-y-2.5">
+                  <h2 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#D8BE94] font-sans">
+                    Ministry
+                  </h2>
+                  <ul className="space-y-2 text-sm text-[#D6D3CD]">
+                    <li>
+                      <Link to="/about" className="hover:text-white transition-colors">
+                        About Us
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/leadership" className="hover:text-white transition-colors">
+                        General Overseer
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/services" className="hover:text-white transition-colors">
+                        Service Times
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/ministries" className="hover:text-white transition-colors">
+                        Ministries
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/videos" className="hover:text-white transition-colors">
+                        Sermon Archive
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="space-y-2.5">
+                  <h2 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#D8BE94] font-sans">
+                    Care &amp; Action
+                  </h2>
+                  <ul className="space-y-2 text-sm text-[#D6D3CD]">
+                    <li>
+                      <Link to="/visit" className="hover:text-white transition-colors">
+                        Plan Your Visit
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/prayer" className="hover:text-white transition-colors">
+                        Prayer Request
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/register" className="hover:text-white transition-colors">
+                        Member Register
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/give" className="hover:text-white transition-colors">
+                        Tithes &amp; Offerings
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/contact" className="hover:text-white transition-colors">
+                        Contact &amp; Maps
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-md bg-[#122036] border border-white/15 space-y-1">
+                <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#D8BE94]">
+                  Tithes &amp; Offerings &middot; {churchConfig.giving.bankName}
+                </p>
+                <p className="font-mono text-base font-semibold text-[#F8F6F1] tabular-nums">
+                  {churchConfig.giving.accountNumber}
+                </p>
+                <p className="text-xs text-[#A8A29E]">{churchConfig.giving.accountName}</p>
               </div>
             </div>
           </div>
 
-          <div className="mt-14 pt-6 border-t border-[#DFD9CE] flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-[#78716C]">
+          <div className="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-[#A8A29E]">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <p>
                 &copy; {new Date().getFullYear()} {churchConfig.identity.name}. All rights
@@ -602,22 +675,30 @@ export function Layout() {
                 href="https://fidelissibe.fidetv.online/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#57534E] hover:text-[#162C4E] underline decoration-[#D6CFC3] underline-offset-4 transition-colors"
+                className="font-medium text-[#D6D3CD] hover:text-white underline decoration-white/25 underline-offset-4 transition-colors"
               >
                 Powered by Fidetvmedia Studio
               </a>
             </div>
             <div className="flex flex-wrap items-center gap-4">
-              <Link to="/register" className="hover:text-[#171614]">
-                Member Registration
-              </Link>
+              {churchConfig.contact.socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  {social.label}
+                </a>
+              ))}
               <span aria-hidden="true">&middot;</span>
-              <Link to="/prayer" className="hover:text-[#171614]">
+              <Link to="/prayer" className="hover:text-white transition-colors">
                 Confidential Prayer
               </Link>
               <span aria-hidden="true">&middot;</span>
-              <Link to="/contact" className="hover:text-[#171614]">
-                Directions &amp; Contact
+              <Link to="/contact" className="hover:text-white transition-colors">
+                Nigeria &amp; Canada Offices
               </Link>
             </div>
           </div>

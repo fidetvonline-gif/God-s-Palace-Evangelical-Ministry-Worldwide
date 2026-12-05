@@ -42,13 +42,12 @@ export function VideosPage() {
 
   const requestedId = searchParams.get('v');
   const [selectedId, setSelectedId] = useState<string | null>(requestedId);
-  const [autoPlayActive, setAutoPlayActive] = useState<boolean>(Boolean(requestedId));
+  const [autoPlayActive, setAutoPlayActive] = useState<boolean>(false);
   const [showLiveFeedFrame, setShowLiveFeedFrame] = useState(false);
 
   useEffect(() => {
     if (requestedId) {
       setSelectedId(requestedId);
-      setAutoPlayActive(true);
     }
   }, [requestedId]);
 
@@ -179,6 +178,7 @@ export function VideosPage() {
                 <div className="w-full">
                   <FacebookVideoPlayer
                     video={activeVideo}
+                    showPosterBeforePlay={!autoPlayActive}
                     autoPlay={autoPlayActive}
                     onStartPlay={() => setAutoPlayActive(true)}
                   />
@@ -363,7 +363,13 @@ export function VideosPage() {
                           className="inline-flex items-center gap-1.5 text-xs font-medium text-[#162C4E] hover:underline"
                         >
                           <Video className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>{isSelected ? 'Now Playing Above' : 'Play on Site'}</span>
+                          <span>
+                            {isSelected && autoPlayActive
+                              ? 'Now Playing Above'
+                              : isSelected
+                                ? 'Selected · Click to Play'
+                                : 'Play on Site'}
+                          </span>
                         </button>
                         <a
                           href={video.url}

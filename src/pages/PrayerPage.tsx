@@ -1,16 +1,25 @@
-import { Shield } from 'lucide-react';
+import { Mail, MessageCircle, Shield } from 'lucide-react';
 import { churchConfig } from '@/src/data/churchConfig';
+import { buildWhatsAppUrl } from '../utils/churchLogic';
 import { PageHeader } from '../components/PageHeader';
 import { SubmissionForm } from '../components/SubmissionForm';
 
 export function PrayerPage() {
+  const prayerWhatsAppHref = buildWhatsAppUrl(
+    churchConfig.contact.whatsappNumber,
+    "Hello God's Palace Evangelical Ministry Worldwide (GPEMWW), I would like to share a confidential prayer request:",
+  );
+  const prayerEmailHref = `mailto:${encodeURIComponent(churchConfig.contact.prayerEmail)}?subject=${encodeURIComponent(
+    '[GPEMWW Prayer Request] Confidential Petition',
+  )}`;
+
   return (
     <div>
       <PageHeader
         eyebrow="Prayer Ministry"
         breadcrumb="Prayer Request"
         title="Submit a Prayer Request"
-        description="Whatever season you are walking through, our pastors and prayer team would be honored to bring your needs before God in prayer."
+        description="Whatever season you are walking through, our pastors and prayer team stand with you in faith. Every prayer request goes directly to gpemww@gmail.com or our official WhatsApp prayer line."
       />
 
       <section className="py-16 sm:py-20 bg-[#F8F6F1]">
@@ -29,28 +38,48 @@ export function PrayerPage() {
                 preference.
               </p>
               <p className="text-sm text-[#57534E] leading-relaxed">
-                You may submit a request anonymously by leaving your name and contact
-                fields blank, or include your details if you would welcome pastoral
-                encouragement.
+                You may submit anonymously by leaving your name and contact details blank, or send
+                your request straight to our official WhatsApp or church email below.
               </p>
+
+              <div className="pt-3 border-t border-[#E4DFD5] flex flex-wrap gap-3">
+                <a
+                  href={prayerWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors whitespace-nowrap"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <span className="tabular-nums">WhatsApp Prayer ({churchConfig.contact.phone})</span>
+                </a>
+                <a
+                  href={prayerEmailHref}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-medium text-[#162C4E] bg-[#F8F6F1] border border-[#D6CFC3] rounded-md hover:bg-[#EFECE5] transition-colors whitespace-nowrap"
+                >
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                  <span>{churchConfig.contact.prayerEmail}</span>
+                </a>
+              </div>
             </div>
 
-            <div className="p-7 rounded-lg border border-[#E4DFD5] bg-[#EFECE5]/70">
+            <div className="p-7 rounded-lg border border-[#E4DFD5] bg-[#EFECE5]/70 space-y-3">
               <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#846338]">
                 Corporate Prayer &amp; Intercession
               </p>
-              <p className="mt-2 font-serif text-2xl font-semibold text-[#171614]">
+              <p className="font-serif text-2xl font-semibold text-[#171614]">
                 {churchConfig.services.find((s) => s.id === 'prayer-service')?.name ??
                   'Weekly Corporate Prayer'}
               </p>
-              <p className="mt-1.5 text-sm text-[#57534E] tabular-nums">
-                {churchConfig.services.find((s) => s.id === 'prayer-service')?.day ??
-                  'Weekly'}{' '}
-                &middot; Confirm hours via {churchConfig.contact.phone}
-              </p>
-              <p className="mt-1 text-sm text-[#57534E]">
-                Main Sanctuary &middot; {churchConfig.contact.fullAddress}
-              </p>
+              <div className="space-y-1.5 text-xs sm:text-sm text-[#57534E] tabular-nums">
+                <p>
+                  <strong className="font-medium text-[#171614]">Nigeria HQ:</strong>{' '}
+                  {churchConfig.contact.fullAddress} &middot; {churchConfig.contact.phone}
+                </p>
+                <p>
+                  <strong className="font-medium text-[#171614]">Canada Office:</strong>{' '}
+                  {churchConfig.contact.canadaAddress} &middot; {churchConfig.contact.canadaPhone}
+                </p>
+              </div>
             </div>
           </div>
 

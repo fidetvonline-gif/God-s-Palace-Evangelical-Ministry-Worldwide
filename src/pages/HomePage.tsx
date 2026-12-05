@@ -47,41 +47,46 @@ export function HomePage() {
     <div>
       {/* 1. Architectural Sanctuary Hero */}
       <section className="relative bg-[#0B1524] border-b border-[#1D2D44] overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(216,190,148,0.10),transparent_52%)]"
+        />
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Authentic GPEMWW Sanctuary Frame (Top on Mobile, Full-Height Right Half on Desktop) */}
-          <div className="order-1 lg:order-2 lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[580px] overflow-hidden bg-[#101D31]">
+          <div className="order-1 lg:order-2 lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[600px] overflow-hidden bg-[#101D31]">
             <ResilientImage
               src={CHURCH_MEDIA.heroSanctuary}
               alt="Rev. Dr. Anthony Agbonmwanre Omorogieva leading worship with uplifted hands at the altar of God's Palace Evangelical Ministry Worldwide (City of the Great King)"
               loading="eager"
-              className="w-full h-full object-cover object-[50%_20%]"
+              className="w-full h-full object-cover object-[50%_18%]"
               containerClassName="w-full h-full"
               fallbackTitle="God's Palace Evangelical Ministry Worldwide"
             />
             <div
               aria-hidden="true"
-              className="hidden lg:block absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#0B1524] via-[#0B1524]/45 to-transparent pointer-events-none"
+              className="hidden lg:block absolute inset-y-0 left-0 w-36 bg-gradient-to-r from-[#0B1524] via-[#0B1524]/50 to-transparent pointer-events-none"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0B1524]/55 via-[#0B1524]/15 to-transparent pointer-events-none"
+              className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0B1524]/60 via-[#0B1524]/15 to-transparent pointer-events-none"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0B1524]/90 via-[#0B1524]/35 to-transparent pointer-events-none"
+              className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0B1524]/95 via-[#0B1524]/40 to-transparent pointer-events-none"
             />
-            <p className="hidden lg:block absolute bottom-4 right-5 text-[11px] font-medium tracking-[0.12em] uppercase text-[#E4D5BC]/95 text-right pointer-events-none">
-              Main Sanctuary Altar &middot; Ikot Anwa, Ukana
+            <p className="hidden lg:block absolute bottom-5 right-6 text-[11px] font-medium tracking-[0.14em] uppercase text-[#E4D5BC]/95 text-right pointer-events-none">
+              Main Sanctuary Altar &middot; Ikot Anwa, Ukana &middot; Georgetown, Canada
             </p>
           </div>
 
           {/* Authoritative Editorial & Pastoral Column (Left Half on Desktop, Aligned to max-w-6xl Grid) */}
-          <div className="order-2 lg:order-1 lg:col-span-6 px-5 sm:px-8 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:pr-12 py-10 sm:py-14 lg:py-16 flex flex-col justify-between text-white">
+          <div className="order-2 lg:order-1 lg:col-span-6 px-5 sm:px-8 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:pr-12 py-11 sm:py-16 lg:py-18 flex flex-col justify-between text-white">
             <div className="max-w-xl">
+              <div className="w-10 h-[1.5px] bg-[#D8BE94] mb-4" aria-hidden="true" />
               <p className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#D8BE94]">
                 City of the Great King &middot; {churchConfig.identity.shortName}
               </p>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.45rem] font-semibold leading-[1.06] tracking-tight text-[#F8F6F1] mt-4">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.65rem] font-semibold leading-[1.04] tracking-tight text-[#F8F6F1] mt-3.5">
                 {churchConfig.identity.welcomeHeadline}
               </h1>
               <p className="mt-5 text-sm sm:text-base text-[#D6D3CD] leading-relaxed max-w-lg">
@@ -106,21 +111,29 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="mt-10 pt-6 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 max-w-xl">
+            <div className="mt-10 pt-6 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-xl">
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#D8BE94]">
-                  Sunday Celebration
+                <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#D8BE94] whitespace-nowrap">
+                  Sunday Worship
                 </p>
                 <p className="font-serif text-lg font-medium text-[#F8F6F1] mt-1">
-                  Every Sunday &middot; Morning Worship
+                  Weekly Service
                 </p>
               </div>
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#D8BE94]">
-                  Morning Dew Service
+                <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#D8BE94] whitespace-nowrap">
+                  Morning Dew
                 </p>
                 <p className="font-serif text-lg font-medium text-[#F8F6F1] mt-1 tabular-nums">
-                  1st of Month &middot; 6:00 AM
+                  1st of Month &middot; 6 AM
+                </p>
+              </div>
+              <div>
+                <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#D8BE94] whitespace-nowrap">
+                  Pastoral Line
+                </p>
+                <p className="font-serif text-lg font-medium text-[#F8F6F1] mt-1 tabular-nums whitespace-nowrap">
+                  {churchConfig.contact.phone}
                 </p>
               </div>
             </div>
@@ -137,37 +150,37 @@ export function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E4DFD5]">
             <Link
               to="/contact#church-map"
-              className="py-5 sm:pr-6 lg:px-6 lg:first:pl-0 group block hover:bg-[#F8F6F1]/70 transition-colors"
+              className="py-5 sm:pr-6 lg:px-6 lg:first:pl-0 group block hover:bg-[#F8F6F1]/75 transition-colors"
             >
               <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#846338]">
-                Global Headquarters
+                Nigeria Headquarters
               </p>
               <p className="font-serif text-lg font-semibold text-[#171614] mt-1 group-hover:text-[#162C4E]">
                 Ikot Anwa, Ukana &middot; Nigeria
               </p>
-              <p className="text-xs text-[#78716C] mt-0.5">
-                Federal Polytechnic Ukana Annex Campus Rd
+              <p className="text-xs text-[#57534E] mt-0.5 tabular-nums">
+                Tel / WhatsApp: {churchConfig.contact.phone}
               </p>
             </Link>
 
             <Link
-              to="/about#international"
-              className="py-5 sm:pl-6 lg:px-6 group block hover:bg-[#F8F6F1]/70 transition-colors"
+              to="/contact?subject=Canada%20Church%20Office"
+              className="py-5 sm:pl-6 lg:px-6 group block hover:bg-[#F8F6F1]/75 transition-colors"
             >
               <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#846338]">
-                International Presence
+                Canada Church Office
               </p>
               <p className="font-serif text-lg font-semibold text-[#171614] mt-1 group-hover:text-[#162C4E]">
-                Approved &amp; Registered in Canada
+                15370 Danby Rd, Georgetown ON
               </p>
-              <p className="text-xs text-[#14532D] font-medium mt-0.5">
-                Official international recognition
+              <p className="text-xs text-[#14532D] font-medium mt-0.5 tabular-nums">
+                L7G 0N2, Canada &middot; {churchConfig.contact.canadaPhone}
               </p>
             </Link>
 
             <Link
               to="/give"
-              className="py-5 sm:pr-6 lg:px-6 group block hover:bg-[#F8F6F1]/70 transition-colors"
+              className="py-5 sm:pr-6 lg:px-6 group block hover:bg-[#F8F6F1]/75 transition-colors"
             >
               <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#846338]">
                 Tithes &amp; Offerings
@@ -176,22 +189,20 @@ export function HomePage() {
                 {givingConfig?.primaryAccount.bankName || churchConfig.giving.bankName} &middot;{' '}
                 {givingConfig?.primaryAccount.accountNumber || churchConfig.giving.accountNumber}
               </p>
-              <p className="text-xs text-[#78716C] mt-0.5">Transfer details &amp; receipt</p>
+              <p className="text-xs text-[#57534E] mt-0.5">Direct transfer &amp; confirmation</p>
             </Link>
 
             <Link
-              to="/services"
-              className="py-5 sm:pl-6 lg:px-6 lg:last:pr-0 group block hover:bg-[#F8F6F1]/70 transition-colors"
+              to="/prayer"
+              className="py-5 sm:pl-6 lg:px-6 lg:last:pr-0 group block hover:bg-[#F8F6F1]/75 transition-colors"
             >
               <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#846338]">
-                Weekly Gatherings
+                Prayer &amp; Ministry Office
               </p>
               <p className="font-serif text-lg font-semibold text-[#171614] mt-1 group-hover:text-[#162C4E]">
-                Worship, Word &amp; Intercession
+                Confidential Intercession
               </p>
-              <p className="text-xs text-[#78716C] mt-0.5 tabular-nums">
-                Office line: {churchConfig.contact.phone}
-              </p>
+              <p className="text-xs text-[#57534E] mt-0.5">{churchConfig.contact.email}</p>
             </Link>
           </div>
         </div>
@@ -625,15 +636,15 @@ export function HomePage() {
                 Find Us &amp; Get Live Directions
               </h2>
               <p className="mt-2 text-sm sm:text-base text-[#57534E] max-w-2xl">
-                {churchConfig.contact.fullAddress}. Click the map or tap below to pick your
-                location and get turn-by-turn directions straight to church.
+                Nigeria HQ: {churchConfig.contact.fullAddress}. Canada Office:{' '}
+                {churchConfig.contact.canadaAddress}.
               </p>
             </div>
             <Link
               to="/contact#church-map"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#162C4E] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
             >
-              <span>Full directions page</span>
+              <span>Nigeria &amp; Canada Maps</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>

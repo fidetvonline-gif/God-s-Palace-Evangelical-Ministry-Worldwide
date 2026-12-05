@@ -47,9 +47,9 @@ export function VisitPage() {
 
             <div className="bg-white border border-[#E4DFD5] rounded-lg p-7 space-y-4">
               <h3 className="font-serif text-2xl font-semibold text-[#171614]">
-                Worship Times &amp; Address
+                Worship Times &amp; Addresses
               </h3>
-              <div className="space-y-3 text-sm text-[#57534E]">
+              <div className="space-y-3.5 text-sm text-[#57534E]">
                 <div className="flex items-start gap-2.5 tabular-nums">
                   <Clock
                     className="w-4 h-4 text-[#162C4E] shrink-0 mt-0.5"
@@ -66,22 +66,49 @@ export function VisitPage() {
                     ))}
                   </div>
                 </div>
-                <p className="flex items-start gap-2.5">
-                  <MapPin
-                    className="w-4 h-4 text-[#162C4E] shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <span>{churchConfig.contact.fullAddress}</span>
-                </p>
-                <p className="flex items-center gap-2.5 tabular-nums">
-                  <Phone className="w-4 h-4 text-[#162C4E] shrink-0" aria-hidden="true" />
-                  <a
-                    href={`tel:${churchConfig.contact.phone.replace(/[^\d+]/g, '')}`}
-                    className="hover:text-[#162C4E]"
-                  >
-                    {churchConfig.contact.phone}
-                  </a>
-                </p>
+                <div className="pt-2 border-t border-[#E4DFD5] space-y-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#846338]">
+                    Nigeria Headquarters
+                  </p>
+                  <p className="flex items-start gap-2.5">
+                    <MapPin
+                      className="w-4 h-4 text-[#162C4E] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{churchConfig.contact.fullAddress}</span>
+                  </p>
+                  <p className="flex items-center gap-2.5 tabular-nums">
+                    <Phone className="w-4 h-4 text-[#162C4E] shrink-0" aria-hidden="true" />
+                    <a
+                      href={`tel:${churchConfig.contact.phone.replace(/[^\d+]/g, '')}`}
+                      className="hover:text-[#162C4E]"
+                    >
+                      {churchConfig.contact.phone} (Call &amp; WhatsApp)
+                    </a>
+                  </p>
+                </div>
+
+                <div className="pt-2 border-t border-[#E4DFD5] space-y-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#846338]">
+                    Canada Church Office
+                  </p>
+                  <p className="flex items-start gap-2.5">
+                    <MapPin
+                      className="w-4 h-4 text-[#162C4E] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{churchConfig.contact.canadaAddress}</span>
+                  </p>
+                  <p className="flex items-center gap-2.5 tabular-nums">
+                    <Phone className="w-4 h-4 text-[#162C4E] shrink-0" aria-hidden="true" />
+                    <a
+                      href={`tel:${churchConfig.contact.canadaPhone.replace(/[^\d+]/g, '')}`}
+                      className="hover:text-[#162C4E]"
+                    >
+                      {churchConfig.contact.canadaPhone}
+                    </a>
+                  </p>
+                </div>
               </div>
               <a
                 href={mapsUrl}

@@ -7,6 +7,10 @@ export interface FacebookVideoItem {
   titleSource?: 'auto' | 'ai';
   url: string;
   embedUrl: string;
+  streamUrl?: string;
+  sdStreamUrl?: string;
+  mediaWidth?: number;
+  mediaHeight?: number;
   thumbnailUrl: string;
   durationText: string;
   durationSeconds: number;
@@ -195,11 +199,13 @@ export function generateCleanVideoTitle(
     return formatContextualUntitledVideo(durationSeconds);
   }
 
-  let candidate = normalized;
+  let candidate = normalized
+    .replace(/^[\u{1F534}\s]*live\s+now\s*[|:\-–—]+\s*/iu, '')
+    .trim();
 
-  // Extract explicit sermon title after phrases like "Message Titled ..."
+  // Extract explicit sermon title after phrases like "Message Titled ..." or "... on marriage Titled: ..."
   const titledMatch = candidate.match(
-    /(?:message|sermon|word)\s+titled[:\s-]+(.+?)(?:(?:don'?t|listen|stay|be blessed|what a|$))/i,
+    /(?:message|sermon|word|marriage|advice|teaching)\s+titled[:\s-]+(.+?)(?:(?:don'?t\s+miss|listen(?:\s+that|\s+and)?|stay\s+bless|what\s+a|$))/i,
   );
   if (titledMatch && titledMatch[1] && titledMatch[1].trim().length >= 5) {
     const afterTitled = candidate.slice(candidate.toLowerCase().indexOf('titled') + 6).trim();
@@ -211,7 +217,7 @@ export function generateCleanVideoTitle(
     .replace(/\*?\s*courtesy\s*:.*$/i, '')
     .replace(/see you in church\.*/gi, '')
     .replace(/(?:We are grateful to announce|Praising God).*$/i, '')
-    .replace(/[.\s]*(?:listen(?:\s+that|\s+and)?|stay\s+bless(?:ed)?\s+as\s+you\s+listen).*$/i, '')
+    .replace(/[.\s]*(?:listen(?:\s+that|\s+and)?\s+(?:be\s+blessed|stay)|stay\s+bless(?:ed)?\s+as\s+you\s+listen).*$/i, '')
     .replace(/what a powerful message\.?/gi, '')
     .replace(/it was awesome with our father/gi, 'Worship With Our Father')
     .replace(/god'?s palace evangelical ministry worldwide$/i, '')

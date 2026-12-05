@@ -48,9 +48,9 @@ export function ServicesPage() {
             <div className="bg-white border border-[#E4DFD5] rounded-lg overflow-hidden">
               <div className="aspect-[16/9] overflow-hidden">
                 <ResilientImage
-                  src={CHURCH_MEDIA.heroSanctuary}
-                  alt="Rev. Dr. Anthony Agbonmwanre Omorogieva preaching at God's Palace Evangelical Ministry Worldwide sanctuary"
-                  className="w-full h-full object-cover object-[center_20%]"
+                  src={CHURCH_MEDIA.sanctuaryPrayer}
+                  alt="Congregation standing together in prayer and Scripture reading inside God's Palace Evangelical Ministry Worldwide sanctuary"
+                  className="w-full h-full object-cover object-top"
                   containerClassName="w-full h-full"
                 />
               </div>

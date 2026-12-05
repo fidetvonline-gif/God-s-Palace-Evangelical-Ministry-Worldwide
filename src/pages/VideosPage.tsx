@@ -13,7 +13,8 @@ import {
 import { CHURCH_MEDIA, churchConfig } from '@/src/data/churchConfig';
 import { getBundledVideoThumbnail } from '@/src/data/facebookBaselineVideos';
 import { useFacebookVideos } from '../hooks/useFacebookVideos';
-import { isSafeFacebookUrl, type VideoSortMode } from '../utils/facebookVideoLogic';
+import type { VideoSortMode } from '../utils/facebookVideoLogic';
+import { FacebookVideoPlayer } from '../components/FacebookVideoPlayer';
 import { PageHeader } from '../components/PageHeader';
 import { ResilientImage } from '../components/ResilientImage';
 
@@ -41,11 +42,13 @@ export function VideosPage() {
 
   const requestedId = searchParams.get('v');
   const [selectedId, setSelectedId] = useState<string | null>(requestedId);
+  const [autoPlayActive, setAutoPlayActive] = useState<boolean>(Boolean(requestedId));
   const [showLiveFeedFrame, setShowLiveFeedFrame] = useState(false);
 
   useEffect(() => {
     if (requestedId) {
       setSelectedId(requestedId);
+      setAutoPlayActive(true);
     }
   }, [requestedId]);
 
@@ -146,6 +149,7 @@ export function VideosPage() {
                 type="button"
                 onClick={() => {
                   setSelectedId(newVideoIds[0]);
+                  setAutoPlayActive(true);
                   setSearchParams({ v: newVideoIds[0] });
                 }}
                 className="text-xs font-semibold text-[#162C4E] hover:underline whitespace-nowrap"
@@ -171,25 +175,14 @@ export function VideosPage() {
             </div>
           ) : activeVideo ? (
             <div className="bg-white border border-[#E4DFD5] rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-7 bg-[#111827] aspect-video flex items-center justify-center">
-                {isSafeFacebookUrl(activeVideo.url) && activeVideo.embedUrl ? (
-                  <iframe
-                    key={activeVideo.id}
-                    src={activeVideo.embedUrl}
-                    title={activeVideo.title}
-                    className="w-full h-full border-0"
-                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen"
-                    allowFullScreen
+              <div className="lg:col-span-7 bg-[#0B111C] flex items-center justify-center">
+                <div className="w-full">
+                  <FacebookVideoPlayer
+                    video={activeVideo}
+                    autoPlay={autoPlayActive}
+                    onStartPlay={() => setAutoPlayActive(true)}
                   />
-                ) : (
-                  <ResilientImage
-                    src={activeVideo.thumbnailUrl || getBundledVideoThumbnail(activeVideo.id)}
-                    fallbackSrc={getBundledVideoThumbnail(activeVideo.id)}
-                    alt={activeVideo.title}
-                    className="w-full h-full object-cover"
-                    containerClassName="w-full h-full"
-                  />
-                )}
+                </div>
               </div>
 
               <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
@@ -299,6 +292,7 @@ export function VideosPage() {
                           type="button"
                           onClick={() => {
                             setSelectedId(video.id);
+                            setAutoPlayActive(true);
                             setSearchParams({ v: video.id });
                             window.scrollTo({ top: 180, behavior: 'smooth' });
                           }}
@@ -362,6 +356,7 @@ export function VideosPage() {
                           type="button"
                           onClick={() => {
                             setSelectedId(video.id);
+                            setAutoPlayActive(true);
                             setSearchParams({ v: video.id });
                             window.scrollTo({ top: 180, behavior: 'smooth' });
                           }}

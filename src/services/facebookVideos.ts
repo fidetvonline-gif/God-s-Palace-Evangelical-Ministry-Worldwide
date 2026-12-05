@@ -18,6 +18,7 @@ import {
   type VideoSortMode,
 } from '../utils/facebookVideoLogic.ts';
 import { applyAutomaticVideoTitles } from './videoAutoTitler.ts';
+import { resolveFacebookPlayableStream } from '../utils/facebookStreamExtractor.ts';
 import {
   FACEBOOK_PAGE_ID,
   FACEBOOK_PAGE_URL,
@@ -367,6 +368,27 @@ async function syncViaPublicHttpFetch(): Promise<FacebookVideoItem[] | null> {
   }
 }
 
+async function attachPlayableStreams(videos: FacebookVideoItem[]): Promise<FacebookVideoItem[]> {
+  return Promise.all(
+    videos.map(async (video, index) => {
+      if (index >= 9) return video;
+      try {
+        const resolved = await resolveFacebookPlayableStream(video.url, 3_500);
+        if (!resolved.streamUrl) return video;
+        return {
+          ...video,
+          streamUrl: resolved.streamUrl,
+          sdStreamUrl: resolved.sdUrl,
+          mediaWidth: resolved.width,
+          mediaHeight: resolved.height,
+        };
+      } catch {
+        return video;
+      }
+    }),
+  );
+}
+
 async function finalizeSnapshot(
   rawVideos: FacebookVideoItem[],
   syncSource: 'facebook-live' | 'facebook-graph',
@@ -377,16 +399,17 @@ async function finalizeSnapshot(
     screened.length > 0 ? screened : rawVideos,
     getSafeThumbFilePath,
   );
+  const playableVideos = await attachPlayableStreams(titledVideos);
 
   const previous = memorySnapshot ?? (await readDiskCache());
   const prevIds = new Set((previous?.videos || []).map((v) => v.id));
   const newVideoIds =
     previous && previous.videos.length > 0
-      ? titledVideos.filter((v) => !prevIds.has(v.id)).map((v) => v.id)
+      ? playableVideos.filter((v) => !prevIds.has(v.id)).map((v) => v.id)
       : [];
 
   const snapshot: VideoFeedSnapshot = {
-    videos: titledVideos,
+    videos: playableVideos,
     lastSyncedAt: attemptIso,
     lastAttemptAt: attemptIso,
     syncSource,
@@ -400,10 +423,11 @@ async function finalizeSnapshot(
   const hasChanged =
     newVideoIds.length > 0 ||
     !previous ||
-    previous.videos.length !== titledVideos.length ||
-    previous.videos[0]?.id !== titledVideos[0]?.id ||
-    previous.videos[0]?.title !== titledVideos[0]?.title ||
-    previous.videos[0]?.viewsCount !== titledVideos[0]?.viewsCount;
+    previous.videos.length !== playableVideos.length ||
+    previous.videos[0]?.id !== playableVideos[0]?.id ||
+    previous.videos[0]?.title !== playableVideos[0]?.title ||
+    previous.videos[0]?.viewsCount !== playableVideos[0]?.viewsCount ||
+    !previous.videos[0]?.streamUrl;
 
   memorySnapshot = snapshot;
   await writeDiskCache(snapshot);
@@ -523,6 +547,13 @@ export async function getRankedFacebookVideos(sortMode: VideoSortMode = 'latest'
         listenerIntervalSeconds: Math.round(LISTENER_INTERVAL_MS / 1000),
       };
     }
+  }
+
+  if (memorySnapshot && memorySnapshot.videos.some((v) => !v.streamUrl)) {
+    memorySnapshot = {
+      ...memorySnapshot,
+      videos: await attachPlayableStreams(memorySnapshot.videos),
+    };
   }
 
   const lastAttemptMs = Date.parse(memorySnapshot.lastAttemptAt) || 0;

@@ -180,6 +180,19 @@ test('generateCleanVideoTitle automatically creates clean sermon titles from mes
   );
 
   assert.equal(
+    generateCleanVideoTitle(
+      "In the multitude of counsellors there is safety Prov. 11:14. Watch and listen to the Advice from our Father Rev. Dr. Omorogieva Agbonmwanre Anthony on marriage Titled: Don't Destroy Your Home. Listen and be Blessed.",
+      916,
+    ),
+    "Don't Destroy Your Home",
+  );
+
+  assert.equal(
+    generateCleanVideoTitle('🔴 LIVE NOW | WEDDING CEREMONY', 3986),
+    'Wedding Ceremony',
+  );
+
+  assert.equal(
     generateCleanVideoTitle("God's Palace Evangelical Ministry Worldwide's video", 96),
     "Short Word & Prayer Charge — God's Palace Ministry",
   );

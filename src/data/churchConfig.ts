@@ -72,7 +72,7 @@ export interface InternationalPresenceItem {
 }
 
 export const CHURCH_MEDIA = {
-  heroSanctuary: '/src/assets/images/gpemww_fb_hero_sanctuary.jpg',
+  heroSanctuary: '/src/assets/images/gpemww_gallery_3_BLX6KWWM.jpg',
   communityFellowship: '/src/assets/images/gpemww_fb_congregation.jpg',
   pastorPortrait: '/src/assets/images/gpemww_overseer_8j4chRxV.jpg',
   pastorMinistry: '/src/assets/images/gpemww_fb_hero_sanctuary.jpg',
@@ -88,9 +88,9 @@ export const churchConfig = {
     name: "God's Palace Evangelical Ministry Worldwide",
     headerName: "God's Palace Evangelical Ministry",
     shortName: 'GPEMWW',
-    welcomeHeadline: 'Welcome to the City of the Great King—a place of purpose, worship, and grace.',
+    welcomeHeadline: 'A Sanctuary of Purpose, Worship, and Grace.',
     welcomeSubtext:
-      "God's Palace Evangelical Ministry Worldwide (GPEMWW) is a Christ-centered church family headquartered in Ukana, Essien Udim LGA, Nigeria and officially approved and registered in Canada.",
+      "Welcome to God's Palace Evangelical Ministry Worldwide (GPEMWW)—a Christ-centered church family headquartered in Ukana, Essien Udim LGA, Nigeria and officially approved and registered in Canada.",
     themeTitle: 'City of the Great King · Purposeful Living',
     themeScripture: 'GPEMWW',
     scriptureQuote:
@@ -466,16 +466,16 @@ export const churchConfig = {
       id: 'purpose-teaching-series',
       title: 'In the Journey of Life: Walking in Divine Purpose',
       category: 'Word & Message Series',
-      date: 'November 2026',
-      isoDate: '2026-11-23',
+      date: 'Ongoing Word Series',
+      isoDate: '2026-12-06',
       time: 'Featured Ministry Message',
       venue: 'Main Sanctuary · Ukana Ikot Ntuen & Facebook Live',
       status: 'upcoming',
       description:
-        '“In the journey of life, don’t go without a purpose — purpose is a key to a fulfilled life.” Join us in person or follow our latest teachings on our official Facebook page.',
+        '“In the journey of life, don’t go without a purpose — purpose is a key to a fulfilled life.” Watch our General Overseer’s teaching series and worship with us in person or online.',
       image: CHURCH_MEDIA.sanctuaryPrayer,
-      registrationLabel: 'Watch & Follow on Facebook',
-      registrationHref: '/contact?subject=Purpose%20Message%20Enquiry',
+      registrationLabel: 'Watch Sermon Video',
+      registrationHref: '/videos?v=1507625324804658',
     },
     {
       id: 'sunday-harvest-fellowship',

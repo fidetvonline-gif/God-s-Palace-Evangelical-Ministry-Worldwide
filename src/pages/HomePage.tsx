@@ -5,9 +5,9 @@ import { CHURCH_MEDIA, churchConfig } from '@/src/data/churchConfig';
 import { getBundledVideoThumbnail } from '@/src/data/facebookBaselineVideos';
 import { useFacebookVideos } from '../hooks/useFacebookVideos';
 import { filterActivities } from '../utils/churchLogic';
-import { isSafeFacebookUrl } from '../utils/facebookVideoLogic';
 import type { GivingConfig } from '../utils/givingLogic';
 import { safeReadJsonResponse } from '../utils/httpJson';
+import { FacebookVideoPlayer } from '../components/FacebookVideoPlayer';
 import { ResilientImage } from '../components/ResilientImage';
 import { MinistryIcon } from '../components/MinistryIcon';
 import { ChurchDirectionsMap } from '../components/ChurchDirectionsMap';
@@ -15,10 +15,13 @@ import { InternationalPresenceSection } from '../components/InternationalPresenc
 
 export function HomePage() {
   const { videos: rankedVideos } = useFacebookVideos('latest');
+  const [selectedVideoId, setSelectedVideoId] = useState<string | null>(null);
   const [playingHomeVideo, setPlayingHomeVideo] = useState(false);
   const [givingConfig, setGivingConfig] = useState<GivingConfig | null>(null);
   const topThreeVideos = rankedVideos.slice(0, 3);
-  const leadVideo = topThreeVideos[0];
+  const leadVideo =
+    (selectedVideoId ? topThreeVideos.find((v) => v.id === selectedVideoId) : undefined) ||
+    topThreeVideos[0];
 
   useEffect(() => {
     let active = true;
@@ -43,51 +46,83 @@ export function HomePage() {
   return (
     <div>
       {/* 1. Architectural Sanctuary Hero */}
-      <section className="relative min-h-[560px] lg:min-h-[640px] flex items-end overflow-hidden bg-[#101826]">
-        <div className="absolute inset-0">
-          <ResilientImage
-            src={CHURCH_MEDIA.heroSanctuary}
-            alt="Rev. Dr. Anthony Agbonmwanre Omorogieva ministering at the altar of God's Palace Evangelical Ministry Worldwide (City of the Great King)"
-            loading="eager"
-            className="w-full h-full object-cover object-[center_18%]"
-            containerClassName="w-full h-full"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#091322]/92 via-[#091322]/66 to-[#091322]/22"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#091322]/78 via-transparent to-transparent"
-          />
-        </div>
-
-        <div className="relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-8 py-16 sm:py-20 lg:py-24">
-          <div className="max-w-2xl text-white">
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E4D5BC] mb-4">
-              {churchConfig.identity.themeTitle} &middot; {churchConfig.identity.themeScripture}
+      <section className="relative bg-[#0B1524] border-b border-[#1D2D44] overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          {/* Authentic GPEMWW Sanctuary Frame (Top on Mobile, Full-Height Right Half on Desktop) */}
+          <div className="order-1 lg:order-2 lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[580px] overflow-hidden bg-[#101D31]">
+            <ResilientImage
+              src={CHURCH_MEDIA.heroSanctuary}
+              alt="Rev. Dr. Anthony Agbonmwanre Omorogieva leading worship with uplifted hands at the altar of God's Palace Evangelical Ministry Worldwide (City of the Great King)"
+              loading="eager"
+              className="w-full h-full object-cover object-[50%_20%]"
+              containerClassName="w-full h-full"
+              fallbackTitle="God's Palace Evangelical Ministry Worldwide"
+            />
+            <div
+              aria-hidden="true"
+              className="hidden lg:block absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#0B1524] via-[#0B1524]/45 to-transparent pointer-events-none"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0B1524]/55 via-[#0B1524]/15 to-transparent pointer-events-none"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0B1524]/90 via-[#0B1524]/35 to-transparent pointer-events-none"
+            />
+            <p className="hidden lg:block absolute bottom-4 right-5 text-[11px] font-medium tracking-[0.12em] uppercase text-[#E4D5BC]/95 text-right pointer-events-none">
+              Main Sanctuary Altar &middot; Ikot Anwa, Ukana
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.85rem] font-semibold leading-[1.06] tracking-tight text-white">
-              {churchConfig.identity.welcomeHeadline}
-            </h1>
-            <p className="mt-5 text-base sm:text-lg text-[#E7E5E4] leading-relaxed max-w-xl">
-              {churchConfig.identity.welcomeSubtext}
-            </p>
+          </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                to="/visit"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium bg-white text-[#171614] rounded-md hover:bg-[#EFECE5] transition-colors whitespace-nowrap shrink-0"
-              >
-                <span>Plan Your Visit</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/videos"
-                className="inline-flex items-center px-5 py-3 text-sm font-medium text-white border border-white/45 rounded-md hover:bg-white/10 transition-colors whitespace-nowrap shrink-0"
-              >
-                Watch Latest Sermons
-              </Link>
+          {/* Authoritative Editorial & Pastoral Column (Left Half on Desktop, Aligned to max-w-6xl Grid) */}
+          <div className="order-2 lg:order-1 lg:col-span-6 px-5 sm:px-8 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:pr-12 py-10 sm:py-14 lg:py-16 flex flex-col justify-between text-white">
+            <div className="max-w-xl">
+              <p className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#D8BE94]">
+                City of the Great King &middot; {churchConfig.identity.shortName}
+              </p>
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.45rem] font-semibold leading-[1.06] tracking-tight text-[#F8F6F1] mt-4">
+                {churchConfig.identity.welcomeHeadline}
+              </h1>
+              <p className="mt-5 text-sm sm:text-base text-[#D6D3CD] leading-relaxed max-w-lg">
+                {churchConfig.identity.welcomeSubtext}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <Link
+                  to="/visit"
+                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-[#F8F6F1] text-[#162C4E] rounded-md hover:bg-[#EFECE5] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <span>Plan Your Visit</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/videos"
+                  className="inline-flex items-center gap-2 py-2 text-sm font-medium text-[#F8F6F1] hover:text-[#D8BE94] underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                  <span>Watch Latest Sermons</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="mt-10 pt-6 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 max-w-xl">
+              <div>
+                <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#D8BE94]">
+                  Sunday Celebration
+                </p>
+                <p className="font-serif text-lg font-medium text-[#F8F6F1] mt-1">
+                  Every Sunday &middot; Morning Worship
+                </p>
+              </div>
+              <div>
+                <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#D8BE94]">
+                  Morning Dew Service
+                </p>
+                <p className="font-serif text-lg font-medium text-[#F8F6F1] mt-1 tabular-nums">
+                  1st of Month &middot; 6:00 AM
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -386,47 +421,12 @@ export function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
               {/* Lead Video */}
               <div className="lg:col-span-7 bg-[#F8F6F1] border border-[#E4DFD5] rounded-lg overflow-hidden">
-                <div className="aspect-video bg-[#111827] relative overflow-hidden">
-                  {playingHomeVideo && isSafeFacebookUrl(leadVideo.url) && leadVideo.embedUrl ? (
-                    <iframe
-                      src={leadVideo.embedUrl}
-                      title={leadVideo.title}
-                      className="w-full h-full border-0"
-                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen"
-                      allowFullScreen
-                    />
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setPlayingHomeVideo(true)}
-                      className="w-full h-full relative group text-left block"
-                      aria-label={`Play latest Facebook video: ${leadVideo.title}`}
-                    >
-                      <ResilientImage
-                        src={leadVideo.thumbnailUrl || getBundledVideoThumbnail(leadVideo.id)}
-                        fallbackSrc={getBundledVideoThumbnail(leadVideo.id)}
-                        alt={leadVideo.title}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                        containerClassName="w-full h-full"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"
-                      />
-                      <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-white text-xs font-mono tabular-nums">
-                        {leadVideo.durationText}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-0 flex items-center justify-center"
-                      >
-                        <span className="w-14 h-14 rounded-full bg-white/95 text-[#162C4E] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
-                          <Play className="w-6 h-6 fill-current ml-0.5" />
-                        </span>
-                      </span>
-                    </button>
-                  )}
-                </div>
+                <FacebookVideoPlayer
+                  video={leadVideo}
+                  showPosterBeforePlay={!playingHomeVideo}
+                  autoPlay={playingHomeVideo}
+                  onStartPlay={() => setPlayingHomeVideo(true)}
+                />
 
                 <div className="p-6 sm:p-7">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-[#846338] font-medium tabular-nums">
@@ -464,40 +464,61 @@ export function HomePage() {
                 </div>
               </div>
 
-              {/* Ranked Archive Column */}
+              {/* Ranked Archive Column — Click any item to play immediately */}
               <div className="lg:col-span-5 divide-y divide-[#E4DFD5] border-y border-[#E4DFD5]">
-                {topThreeVideos.map((video, index) => (
-                  <Link
-                    key={video.id}
-                    to={`/videos?v=${encodeURIComponent(video.id)}`}
-                    className="group py-4 flex items-center gap-4 hover:bg-[#F8F6F1]/70 px-2 -mx-2 rounded-md transition-colors"
-                  >
-                    <div className="relative w-32 aspect-video rounded-md overflow-hidden bg-[#171614] shrink-0">
-                      <ResilientImage
-                        src={video.thumbnailUrl || getBundledVideoThumbnail(video.id)}
-                        fallbackSrc={getBundledVideoThumbnail(video.id)}
-                        alt={video.title}
-                        className="w-full h-full object-cover"
-                        containerClassName="w-full h-full"
-                      />
-                      <span className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 text-white text-[10px] font-mono tabular-nums">
-                        {video.durationText}
-                      </span>
-                    </div>
+                {topThreeVideos.map((video, index) => {
+                  const isActive = leadVideo.id === video.id;
+                  return (
+                    <button
+                      key={video.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedVideoId(video.id);
+                        setPlayingHomeVideo(true);
+                      }}
+                      className={`w-full text-left group py-4 flex items-center gap-4 px-3 -mx-1 rounded-md transition-colors ${
+                        isActive && playingHomeVideo
+                          ? 'bg-[#F8F6F1] ring-1 ring-[#162C4E]/20'
+                          : 'hover:bg-[#F8F6F1]/70'
+                      }`}
+                      aria-label={`Play sermon #${index + 1}: ${video.title}`}
+                    >
+                      <div className="relative w-32 aspect-video rounded-md overflow-hidden bg-[#171614] shrink-0">
+                        <ResilientImage
+                          src={video.thumbnailUrl || getBundledVideoThumbnail(video.id)}
+                          fallbackSrc={getBundledVideoThumbnail(video.id)}
+                          alt={video.title}
+                          className="w-full h-full object-cover"
+                          containerClassName="w-full h-full"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity"
+                        >
+                          <span className="w-8 h-8 rounded-full bg-white/95 text-[#162C4E] flex items-center justify-center shadow">
+                            <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                          </span>
+                        </span>
+                        <span className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 text-white text-[10px] font-mono tabular-nums">
+                          {video.durationText}
+                        </span>
+                      </div>
 
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs text-[#846338] font-medium tabular-nums">
-                        0{index + 1} &middot; {video.publishedText}
-                        {video.viewsCount > 0
-                          ? ` · ${video.viewsCount.toLocaleString()} views`
-                          : ''}
-                      </p>
-                      <h3 className="font-serif text-lg font-semibold text-[#171614] mt-1 line-clamp-2 group-hover:text-[#162C4E] transition-colors leading-snug">
-                        {video.title}
-                      </h3>
-                    </div>
-                  </Link>
-                ))}
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs text-[#846338] font-medium tabular-nums">
+                          0{index + 1} &middot; {video.publishedText}
+                          {video.viewsCount > 0
+                            ? ` · ${video.viewsCount.toLocaleString()} views`
+                            : ''}
+                          {isActive && playingHomeVideo ? ' · Playing' : ''}
+                        </p>
+                        <h3 className="font-serif text-lg font-semibold text-[#171614] mt-1 line-clamp-2 group-hover:text-[#162C4E] transition-colors leading-snug">
+                          {video.title}
+                        </h3>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>

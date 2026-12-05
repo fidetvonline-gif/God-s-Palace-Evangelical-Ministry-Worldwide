@@ -15,7 +15,12 @@ import {
   parseGoogleFormUrl,
   type MemberFormConfig,
 } from './src/utils/memberFormLogic.ts';
-import { rankFacebookVideos, type VideoSortMode } from './src/utils/facebookVideoLogic.ts';
+import {
+  isSafeFacebookUrl,
+  rankFacebookVideos,
+  type VideoSortMode,
+} from './src/utils/facebookVideoLogic.ts';
+import { resolveFacebookPlayableStream } from './src/utils/facebookStreamExtractor.ts';
 import {
   getRankedFacebookVideos,
   getSafeThumbFilePath,
@@ -274,6 +279,20 @@ async function startServer() {
     } catch (err) {
       console.error('Failed to serve Facebook videos:', err);
       res.status(500).json({ ok: false, error: 'Unable to load church videos right now.' });
+    }
+  });
+
+  app.get('/api/video-play', async (req, res) => {
+    const targetUrl = typeof req.query.url === 'string' ? req.query.url.trim() : '';
+    if (!targetUrl || !isSafeFacebookUrl(targetUrl)) {
+      res.status(400).json({ ok: false, error: 'A valid Facebook video URL is required.' });
+      return;
+    }
+    try {
+      const resolved = await resolveFacebookPlayableStream(targetUrl, 6_500);
+      res.json(resolved);
+    } catch {
+      res.status(500).json({ ok: false, error: 'Unable to resolve video stream right now.' });
     }
   });
 

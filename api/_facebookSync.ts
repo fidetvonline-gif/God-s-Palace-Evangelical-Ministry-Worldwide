@@ -18,6 +18,7 @@ import {
   type FacebookVideoItem,
   type VideoSortMode,
 } from '../src/utils/facebookVideoLogic';
+import { resolveFacebookPlayableStream } from '../src/utils/facebookStreamExtractor';
 
 const PUBLIC_FETCH_HEADERS = {
   'User-Agent':
@@ -161,6 +162,27 @@ async function fetchViaOptionalGraphApi(token: string): Promise<FacebookVideoIte
   }
 }
 
+async function attachPlayableStreams(videos: FacebookVideoItem[]): Promise<FacebookVideoItem[]> {
+  return Promise.all(
+    videos.map(async (video, index) => {
+      if (index >= 9) return video;
+      try {
+        const resolved = await resolveFacebookPlayableStream(video.url, 3_500);
+        if (!resolved.streamUrl) return video;
+        return {
+          ...video,
+          streamUrl: resolved.streamUrl,
+          sdStreamUrl: resolved.sdUrl,
+          mediaWidth: resolved.width,
+          mediaHeight: resolved.height,
+        };
+      } catch {
+        return video;
+      }
+    }),
+  );
+}
+
 export async function getServerlessFacebookFeed(sortMode: VideoSortMode) {
   const attemptIso = new Date().toISOString();
 
@@ -168,7 +190,7 @@ export async function getServerlessFacebookFeed(sortMode: VideoSortMode) {
   const publicVideos = await fetchViaPublicHtml();
   if (publicVideos && publicVideos.length > 0) {
     const screened = filterGoodFacebookVideos(publicVideos);
-    const list = screened.length > 0 ? screened : publicVideos;
+    const list = await attachPlayableStreams(screened.length > 0 ? screened : publicVideos);
     return {
       ok: true,
       sortMode,
@@ -188,7 +210,7 @@ export async function getServerlessFacebookFeed(sortMode: VideoSortMode) {
     const graphVideos = await fetchViaOptionalGraphApi(token);
     if (graphVideos && graphVideos.length > 0) {
       const screened = filterGoodFacebookVideos(graphVideos);
-      const list = screened.length > 0 ? screened : graphVideos;
+      const list = await attachPlayableStreams(screened.length > 0 ? screened : graphVideos);
       return {
         ok: true,
         sortMode,
@@ -204,10 +226,12 @@ export async function getServerlessFacebookFeed(sortMode: VideoSortMode) {
   }
 
   const baseline = buildBaselineVideoFeed(sortMode);
+  const enrichedBaseline = await attachPlayableStreams(baseline.videos);
   return {
     ok: true,
     sortMode,
     supportsStream: false,
     ...baseline,
+    videos: rankFacebookVideos(enrichedBaseline, sortMode),
   };
 }

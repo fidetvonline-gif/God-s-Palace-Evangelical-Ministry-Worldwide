@@ -153,14 +153,14 @@ export function RegisterPage() {
         description="Register as a member in Nigeria, Georgetown Ontario (Canada), or online fellowship—routed straight to our church office at gpemww@gmail.com and official WhatsApp."
       />
 
-      <section className="py-14 sm:py-20 bg-[#F8F6F1]">
+      <section className="py-14 sm:py-20 bg-[#FAF7F0]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
           {/* Registration Mode Switcher */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E4DFD5]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E2DACB]">
             <div
               role="tablist"
               aria-label="Member registration method"
-              className="inline-flex items-center gap-1 p-1 bg-[#EFECE5] border border-[#E4DFD5] rounded-md self-start"
+              className="inline-flex items-center gap-1 p-1 bg-[#F2EDE2] border border-[#E2DACB] rounded-md self-start"
             >
               <button
                 type="button"
@@ -169,7 +169,7 @@ export function RegisterPage() {
                 onClick={() => setRegistrationMode('direct')}
                 className={`px-4 py-2 text-xs sm:text-sm font-medium rounded transition-colors whitespace-nowrap ${
                   registrationMode === 'direct'
-                    ? 'bg-white text-[#162C4E] shadow-xs'
+                    ? 'bg-white text-[#162A4C] shadow-xs'
                     : 'text-[#57534E] hover:text-[#171614]'
                 }`}
               >
@@ -182,7 +182,7 @@ export function RegisterPage() {
                 onClick={() => setRegistrationMode('google_form')}
                 className={`px-4 py-2 text-xs sm:text-sm font-medium rounded transition-colors whitespace-nowrap ${
                   registrationMode === 'google_form'
-                    ? 'bg-white text-[#162C4E] shadow-xs'
+                    ? 'bg-white text-[#162A4C] shadow-xs'
                     : 'text-[#57534E] hover:text-[#171614]'
                 }`}
               >
@@ -199,11 +199,11 @@ export function RegisterPage() {
           {registrationMode === 'direct' ? (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-5 space-y-6">
-                <div className="bg-white border border-[#E4DFD5] rounded-lg p-7 space-y-4">
-                  <div className="w-10 h-10 rounded-md bg-[#EFECE5] text-[#162C4E] flex items-center justify-center">
+                <div className="sanctuary-card border-t-2 border-t-[#162A4C] rounded-lg p-7 space-y-4">
+                  <div className="w-10 h-10 rounded-md bg-[#F2EDE2] text-[#162A4C] flex items-center justify-center">
                     <UserPlus className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#846338]">
+                  <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#8A6520]">
                     Nigeria &amp; Canada Membership
                   </p>
                   <h2 className="font-serif text-3xl font-semibold text-[#171614]">
@@ -215,9 +215,9 @@ export function RegisterPage() {
                     received by our pastoral leadership for care and discipleship.
                   </p>
 
-                  <dl className="pt-2 divide-y divide-[#E4DFD5] border-y border-[#E4DFD5] text-xs sm:text-sm">
+                  <dl className="pt-2 divide-y divide-[#E2DACB] border-y border-[#E2DACB] text-xs sm:text-sm">
                     <div className="py-3 space-y-0.5">
-                      <dt className="text-[11px] font-semibold uppercase tracking-wider text-[#846338]">
+                      <dt className="text-[11px] font-semibold uppercase tracking-wider text-[#8A6520]">
                         Nigeria Headquarters
                       </dt>
                       <dd className="text-[#171614] font-medium">
@@ -226,7 +226,7 @@ export function RegisterPage() {
                       <dd className="text-[#57534E] tabular-nums">{churchConfig.contact.phone}</dd>
                     </div>
                     <div className="py-3 space-y-0.5">
-                      <dt className="text-[11px] font-semibold uppercase tracking-wider text-[#846338]">
+                      <dt className="text-[11px] font-semibold uppercase tracking-wider text-[#8A6520]">
                         Canada Church Office
                       </dt>
                       <dd className="text-[#171614] font-medium">
@@ -252,7 +252,7 @@ export function RegisterPage() {
                       href={`mailto:${churchConfig.contact.email}?subject=${encodeURIComponent(
                         'GPEMWW Member Registration',
                       )}`}
-                      className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#162C4E] border border-[#D6CFC3] bg-[#F8F6F1] rounded-md hover:bg-[#EFECE5] transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#162A4C] border border-[#D6CFC3] bg-[#FAF7F0] rounded-md hover:bg-[#F2EDE2] transition-colors whitespace-nowrap"
                     >
                       <Mail className="w-4 h-4" aria-hidden="true" />
                       <span>{churchConfig.contact.email}</span>
@@ -279,10 +279,10 @@ export function RegisterPage() {
 
               {config && parseGoogleFormUrl(config.embedUrl).valid ? (
                 <div className="space-y-6">
-                  <div className="bg-white border border-[#E4DFD5] rounded-lg overflow-hidden">
-                    <div className="px-6 py-4 border-b border-[#E4DFD5] bg-[#EFECE5]/60 flex flex-wrap items-center justify-between gap-3">
+                  <div className="bg-white border border-[#E2DACB] rounded-lg overflow-hidden">
+                    <div className="px-6 py-4 border-b border-[#E2DACB] bg-[#F2EDE2]/60 flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#846338]">
+                        <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#8A6520]">
                           Official Google Form · Connected
                         </p>
                         <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#171614]">
@@ -295,7 +295,7 @@ export function RegisterPage() {
                           href={config.viewUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#162C4E] rounded-md hover:bg-[#0F203A] transition-colors whitespace-nowrap"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#162A4C] rounded-md hover:bg-[#0F203A] transition-colors whitespace-nowrap"
                         >
                           <span>Open Form in Full Screen</span>
                           <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -303,7 +303,7 @@ export function RegisterPage() {
                         <button
                           type="button"
                           onClick={() => setShowAdminSetup((prev) => !prev)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#57534E] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#EFECE5] transition-colors whitespace-nowrap"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#57534E] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#F2EDE2] transition-colors whitespace-nowrap"
                         >
                           <Settings2 className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>{showAdminSetup ? 'Hide Form Settings' : 'Change Google Form'}</span>
@@ -312,7 +312,7 @@ export function RegisterPage() {
                     </div>
 
                     {showAdminSetup && (
-                      <div className="p-6 border-b border-[#E4DFD5] bg-[#EFECE5]/55">
+                      <div className="p-6 border-b border-[#E2DACB] bg-[#F2EDE2]/55">
                         <form onSubmit={handleConnectForm} className="space-y-4 max-w-2xl">
                           <div>
                             <label
@@ -328,7 +328,7 @@ export function RegisterPage() {
                               value={formUrlInput}
                               onChange={(e) => setFormUrlInput(e.target.value)}
                               placeholder="https://docs.google.com/forms/d/e/.../viewform"
-                              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D6CFC3] rounded-md focus:outline-none focus:ring-2 focus:ring-[#162C4E]"
+                              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D6CFC3] rounded-md focus:outline-none focus:ring-2 focus:ring-[#162A4C]"
                             />
                           </div>
                           <div>
@@ -343,7 +343,7 @@ export function RegisterPage() {
                               type="text"
                               value={formTitleInput}
                               onChange={(e) => setFormTitleInput(e.target.value)}
-                              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D6CFC3] rounded-md focus:outline-none focus:ring-2 focus:ring-[#162C4E]"
+                              className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D6CFC3] rounded-md focus:outline-none focus:ring-2 focus:ring-[#162A4C]"
                             />
                           </div>
                           {error && (
@@ -355,7 +355,7 @@ export function RegisterPage() {
                             <button
                               type="submit"
                               disabled={saving}
-                              className="px-4 py-2 text-sm font-medium text-white bg-[#162C4E] rounded-md hover:bg-[#0F203A] disabled:opacity-60 transition-colors"
+                              className="px-4 py-2 text-sm font-medium text-white bg-[#162A4C] rounded-md hover:bg-[#0F203A] disabled:opacity-60 transition-colors"
                             >
                               {saving ? 'Saving...' : 'Save Updated Link'}
                             </button>
@@ -364,7 +364,7 @@ export function RegisterPage() {
                                 type="button"
                                 onClick={handleRestoreDefaultForm}
                                 disabled={saving}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#EFECE5] transition-colors"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-[#162A4C] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#F2EDE2] transition-colors"
                               >
                                 <RotateCcw className="w-4 h-4" aria-hidden="true" />
                                 <span>Restore Official Form</span>
@@ -394,7 +394,7 @@ export function RegisterPage() {
                             href={config.viewUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#162C4E] rounded-md hover:bg-[#0F203A] transition-colors"
+                            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#162A4C] rounded-md hover:bg-[#0F203A] transition-colors"
                           >
                             <span>Fill Out Member Registration Google Form</span>
                             <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -404,14 +404,14 @@ export function RegisterPage() {
                     </div>
                   </div>
 
-                  <div className="bg-white border border-[#E4DFD5] rounded-lg px-6 py-5 flex flex-wrap items-center justify-between gap-4 text-sm text-[#57534E]">
+                  <div className="bg-white border border-[#E2DACB] rounded-lg px-6 py-5 flex flex-wrap items-center justify-between gap-4 text-sm text-[#57534E]">
                     <p>
                       Having trouble viewing the embedded form?{' '}
                       <a
                         href={config.viewUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#162C4E] font-medium hover:underline"
+                        className="text-[#162A4C] font-medium hover:underline"
                       >
                         Open it directly in Google Forms
                       </a>{' '}
@@ -428,7 +428,7 @@ export function RegisterPage() {
                     </p>
                     <Link
                       to="/visit"
-                      className="text-sm font-medium text-[#162C4E] hover:underline whitespace-nowrap"
+                      className="text-sm font-medium text-[#162A4C] hover:underline whitespace-nowrap"
                     >
                       Plan a Sunday Visit &rarr;
                     </Link>
@@ -436,12 +436,12 @@ export function RegisterPage() {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  <div className="lg:col-span-5 bg-white border border-[#E4DFD5] rounded-lg p-6 sm:p-8 space-y-6">
+                  <div className="lg:col-span-5 bg-white border border-[#E2DACB] rounded-lg p-6 sm:p-8 space-y-6">
                     <div>
-                      <div className="w-10 h-10 rounded-md bg-[#EFECE5] text-[#162C4E] flex items-center justify-center mb-4">
+                      <div className="w-10 h-10 rounded-md bg-[#F2EDE2] text-[#162A4C] flex items-center justify-center mb-4">
                         <UserPlus className="w-5 h-5" aria-hidden="true" />
                       </div>
-                      <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#846338]">
+                      <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8A6520]">
                         Step 1 &amp; 2 · Church Office Setup
                       </p>
                       <h2 className="font-serif text-2xl font-semibold text-[#171614] mt-1">
@@ -454,8 +454,8 @@ export function RegisterPage() {
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-md bg-[#F8F6F1] border border-[#E4DFD5] space-y-3">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#846338]">
+                    <div className="p-4 rounded-md bg-[#FAF7F0] border border-[#E2DACB] space-y-3">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#8A6520]">
                         Quick Launch
                       </p>
                       <div className="flex flex-wrap gap-2.5">
@@ -463,7 +463,7 @@ export function RegisterPage() {
                           href="https://docs.google.com/forms/u/0/create"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#EFECE5] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#162A4C] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#F2EDE2] transition-colors"
                         >
                           <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Create New Google Form</span>
@@ -472,7 +472,7 @@ export function RegisterPage() {
                         <button
                           type="button"
                           onClick={handleCopyChecklist}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#171614] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#EFECE5] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#171614] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#F2EDE2] transition-colors"
                         >
                           {copiedChecklist ? (
                             <>
@@ -504,7 +504,7 @@ export function RegisterPage() {
                           value={formUrlInput}
                           onChange={(e) => setFormUrlInput(e.target.value)}
                           placeholder="https://docs.google.com/forms/d/e/.../viewform"
-                          className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D6CFC3] rounded-md focus:outline-none focus:ring-2 focus:ring-[#162C4E]"
+                          className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D6CFC3] rounded-md focus:outline-none focus:ring-2 focus:ring-[#162A4C]"
                         />
                       </div>
 
@@ -520,7 +520,7 @@ export function RegisterPage() {
                           type="text"
                           value={formTitleInput}
                           onChange={(e) => setFormTitleInput(e.target.value)}
-                          className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D6CFC3] rounded-md focus:outline-none focus:ring-2 focus:ring-[#162C4E]"
+                          className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D6CFC3] rounded-md focus:outline-none focus:ring-2 focus:ring-[#162A4C]"
                         />
                       </div>
 
@@ -536,17 +536,17 @@ export function RegisterPage() {
                       <button
                         type="submit"
                         disabled={saving}
-                        className="w-full px-5 py-3 text-sm font-medium text-white bg-[#162C4E] rounded-md hover:bg-[#0F203A] disabled:opacity-60 transition-colors"
+                        className="w-full px-5 py-3 text-sm font-medium text-white bg-[#162A4C] rounded-md hover:bg-[#0F203A] disabled:opacity-60 transition-colors"
                       >
                         {saving ? 'Connecting Google Form...' : 'Connect & Embed Google Form'}
                       </button>
                     </form>
                   </div>
 
-                  <div className="lg:col-span-7 bg-white border border-[#E4DFD5] rounded-lg p-6 sm:p-8 space-y-6">
-                    <div className="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-[#E4DFD5]">
+                  <div className="lg:col-span-7 bg-white border border-[#E2DACB] rounded-lg p-6 sm:p-8 space-y-6">
+                    <div className="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-[#E2DACB]">
                       <div>
-                        <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#846338]">
+                        <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8A6520]">
                           Recommended Google Form Structure
                         </p>
                         <h2 className="font-serif text-2xl font-semibold text-[#171614] mt-1">
@@ -565,17 +565,17 @@ export function RegisterPage() {
                         );
                         return (
                           <div key={section} className="space-y-3">
-                            <h3 className="text-xs font-semibold tracking-[0.12em] uppercase text-[#162C4E]">
+                            <h3 className="text-xs font-semibold tracking-[0.12em] uppercase text-[#162A4C]">
                               {section}
                             </h3>
-                            <div className="divide-y divide-[#E4DFD5] border border-[#E4DFD5] rounded-md">
+                            <div className="divide-y divide-[#E2DACB] border border-[#E2DACB] rounded-md">
                               {fields.map((field) => (
-                                <div key={field.id} className="p-3.5 sm:p-4 bg-[#F8F6F1]/60">
+                                <div key={field.id} className="p-3.5 sm:p-4 bg-[#FAF7F0]/60">
                                   <div className="flex flex-wrap items-center justify-between gap-2">
                                     <p className="text-sm font-semibold text-[#171614]">
                                       {field.label}
                                       {field.required && (
-                                        <span className="ml-1 text-[#846338]" aria-label="required">
+                                        <span className="ml-1 text-[#8A6520]" aria-label="required">
                                           *
                                         </span>
                                       )}

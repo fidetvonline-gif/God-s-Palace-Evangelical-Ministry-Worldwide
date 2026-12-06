@@ -98,8 +98,8 @@ export function ChurchDirectionsMap({
 
   if (!configLoaded) {
     return (
-      <div className="rounded-lg border border-[#E4DFD5] bg-[#F8F6F1] p-8 flex items-center justify-center gap-3 text-sm text-[#57534E]">
-        <Loader2 className="w-4 h-4 animate-spin text-[#162C4E]" aria-hidden="true" />
+      <div className="rounded-lg border border-[#E2DACB] bg-[#FAF7F0] p-8 flex items-center justify-center gap-3 text-sm text-[#57534E]">
+        <Loader2 className="w-4 h-4 animate-spin text-[#162A4C]" aria-hidden="true" />
         <span>Loading interactive church map&hellip;</span>
       </div>
     );
@@ -107,9 +107,9 @@ export function ChurchDirectionsMap({
 
   if (!apiKey) {
     return (
-      <div className="rounded-lg border border-[#E4DFD5] bg-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-lg border border-[#E2DACB] bg-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="text-xs font-medium uppercase tracking-wider text-[#846338]">
+          <p className="text-xs font-medium uppercase tracking-wider text-[#8A6520]">
             {branch === 'canada' ? 'Canada Church Office' : 'Nigeria Sanctuary Address'}
           </p>
           <p className="font-serif text-xl font-semibold text-[#171614]">
@@ -121,7 +121,7 @@ export function ChurchDirectionsMap({
           href={fallbackMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#162C4E] rounded-md hover:bg-[#0F203A] transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#162A4C] rounded-md hover:bg-[#0F203A] transition-colors whitespace-nowrap shrink-0"
         >
           <Navigation className="w-4 h-4" aria-hidden="true" />
           <span>Get Directions on Google Maps</span>
@@ -444,7 +444,7 @@ function ChurchDirectionsMapInner({
         const polylines = primaryRoute.createPolylines();
         for (const polyline of polylines) {
           polyline.setOptions({
-            strokeColor: '#162C4E',
+            strokeColor: '#162A4C',
             strokeWeight: 5,
             strokeOpacity: 0.92,
             map: map!,
@@ -512,8 +512,8 @@ function ChurchDirectionsMapInner({
 
   if (resolvingChurch) {
     return (
-      <div className="rounded-lg border border-[#E4DFD5] bg-[#F8F6F1] h-[360px] flex flex-col items-center justify-center gap-3 text-sm text-[#57534E]">
-        <Loader2 className="w-5 h-5 animate-spin text-[#162C4E]" aria-hidden="true" />
+      <div className="rounded-lg border border-[#E2DACB] bg-[#FAF7F0] h-[360px] flex flex-col items-center justify-center gap-3 text-sm text-[#57534E]">
+        <Loader2 className="w-5 h-5 animate-spin text-[#162A4C]" aria-hidden="true" />
         <span>Locating {churchConfig.identity.name} on Google Maps&hellip;</span>
       </div>
     );
@@ -521,9 +521,9 @@ function ChurchDirectionsMapInner({
 
   if (!churchPlace || churchResolveError) {
     return (
-      <div className="rounded-lg border border-[#E4DFD5] bg-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-lg border border-[#E2DACB] bg-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="text-xs font-medium uppercase tracking-wider text-[#846338]">
+          <p className="text-xs font-medium uppercase tracking-wider text-[#8A6520]">
             {branch === 'canada' ? 'Canada Church Office' : 'Sanctuary Directions'}
           </p>
           <p className="font-serif text-xl font-semibold text-[#171614]">
@@ -538,7 +538,7 @@ function ChurchDirectionsMapInner({
           href={externalDirectionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#162C4E] rounded-md hover:bg-[#0F203A] transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#162A4C] rounded-md hover:bg-[#0F203A] transition-colors whitespace-nowrap shrink-0"
         >
           <Navigation className="w-4 h-4" aria-hidden="true" />
           <span>Open Turn-by-Turn Navigation</span>
@@ -551,14 +551,14 @@ function ChurchDirectionsMapInner({
   return (
     <div className="space-y-5">
       {/* Action Toolbar */}
-      <div className="bg-[#F8F6F1] border border-[#E4DFD5] rounded-lg p-4 sm:p-5 space-y-4">
+      <div className="bg-[#FAF7F0] border border-[#E2DACB] rounded-lg p-4 sm:p-5 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={requestDeviceLocation}
               disabled={locatingUser}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] disabled:opacity-60 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#162A4C] rounded-lg hover:bg-[#0F203A] disabled:opacity-60 transition-colors whitespace-nowrap"
             >
               {locatingUser ? (
                 <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -578,7 +578,7 @@ function ChurchDirectionsMapInner({
               className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border transition-colors whitespace-nowrap ${
                 clickAction === 'pin'
                   ? 'bg-[#14532D] text-white border-[#14532D]'
-                  : 'bg-white text-[#171614] border-[#D6CFC3] hover:border-[#162C4E]'
+                  : 'bg-white text-[#171614] border-[#D6CFC3] hover:border-[#162A4C]'
               }`}
             >
               <MapPin className="w-4 h-4" aria-hidden="true" />
@@ -591,7 +591,7 @@ function ChurchDirectionsMapInner({
               <button
                 type="button"
                 onClick={handleResetRoute}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-[#57534E] bg-white border border-[#E4DFD5] rounded-lg hover:text-[#171614] hover:border-[#162C4E] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-[#57534E] bg-white border border-[#E2DACB] rounded-lg hover:text-[#171614] hover:border-[#162A4C] transition-colors whitespace-nowrap"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Clear Route</span>
@@ -615,13 +615,13 @@ function ChurchDirectionsMapInner({
                 value={landmarkQuery}
                 onChange={(e) => setLandmarkQuery(e.target.value)}
                 placeholder="Starting town (e.g. Ikot Ekpene)"
-                className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-[#D6CFC3] rounded-lg text-[#171614] placeholder:text-[#78716C] focus:outline-none focus:border-[#162C4E]"
+                className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-[#D6CFC3] rounded-lg text-[#171614] placeholder:text-[#78716C] focus:outline-none focus:border-[#162A4C]"
               />
             </div>
             <button
               type="submit"
               disabled={searchingLandmark || !landmarkQuery.trim()}
-              className="px-3.5 py-2 text-sm font-medium text-[#162C4E] bg-white border border-[#162C4E] rounded-lg hover:bg-[#162C4E] hover:text-white disabled:opacity-50 transition-colors whitespace-nowrap"
+              className="px-3.5 py-2 text-sm font-medium text-[#162A4C] bg-white border border-[#162A4C] rounded-lg hover:bg-[#162A4C] hover:text-white disabled:opacity-50 transition-colors whitespace-nowrap"
             >
               {searchingLandmark ? 'Finding…' : 'Route'}
             </button>
@@ -629,7 +629,7 @@ function ChurchDirectionsMapInner({
         </div>
 
         {/* Mode & Guidance Strip */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#E4DFD5]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#E2DACB]">
           <p className="text-xs text-[#57534E]">
             {clickAction === 'pin'
               ? 'Click or tap anywhere on the map below to set your starting point and calculate directions to the sanctuary.'
@@ -641,7 +641,7 @@ function ChurchDirectionsMapInner({
           <div
             role="group"
             aria-label="Travel mode"
-            className="inline-flex items-center rounded-lg border border-[#E4DFD5] bg-white p-0.5 self-start sm:self-auto shrink-0"
+            className="inline-flex items-center rounded-lg border border-[#E2DACB] bg-white p-0.5 self-start sm:self-auto shrink-0"
           >
             {TRAVEL_MODE_OPTIONS.map((mode) => (
               <button
@@ -650,7 +650,7 @@ function ChurchDirectionsMapInner({
                 onClick={() => setTravelMode(mode.id)}
                 className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                   travelMode === mode.id
-                    ? 'bg-[#162C4E] text-white'
+                    ? 'bg-[#162A4C] text-white'
                     : 'text-[#57534E] hover:text-[#171614]'
                 }`}
               >
@@ -674,7 +674,7 @@ function ChurchDirectionsMapInner({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className={userOrigin ? 'lg:col-span-7' : 'lg:col-span-12'}>
           <div
-            className={`relative w-full overflow-hidden rounded-lg border border-[#E4DFD5] bg-[#EFECE5] ${
+            className={`relative w-full overflow-hidden rounded-lg border border-[#E2DACB] bg-[#F2EDE2] ${
               compact ? 'h-[360px] sm:h-[400px]' : 'h-[380px] sm:h-[450px]'
             }`}
           >
@@ -696,9 +696,9 @@ function ChurchDirectionsMapInner({
                 onClick={() => setActiveInfoWindow('church')}
               >
                 <Pin
-                  background="#162C4E"
+                  background="#162A4C"
                   borderColor="#0A172B"
-                  glyphColor="#F8F6F1"
+                  glyphColor="#FAF7F0"
                 />
               </AdvancedMarker>
 
@@ -724,13 +724,13 @@ function ChurchDirectionsMapInner({
                   onCloseClick={() => setActiveInfoWindow(null)}
                 >
                   <div className="max-w-[230px] p-0.5 text-xs text-[#171614]">
-                    <p className="font-semibold text-[#162C4E]">{churchPlace.displayName}</p>
+                    <p className="font-semibold text-[#162A4C]">{churchPlace.displayName}</p>
                     <p className="mt-1 text-[#57534E] leading-snug">{targetAddress}</p>
                     {!userOrigin && (
                       <button
                         type="button"
                         onClick={requestDeviceLocation}
-                        className="mt-2 inline-flex items-center gap-1 font-medium text-[#162C4E] underline"
+                        className="mt-2 inline-flex items-center gap-1 font-medium text-[#162A4C] underline"
                       >
                         Get directions from my location
                       </button>
@@ -758,7 +758,7 @@ function ChurchDirectionsMapInner({
                 <button
                   type="button"
                   onClick={requestDeviceLocation}
-                  className="pointer-events-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white/95 backdrop-blur border border-[#D6CFC3] shadow-md text-xs sm:text-sm font-medium text-[#162C4E] hover:bg-[#162C4E] hover:text-white transition-colors whitespace-nowrap"
+                  className="pointer-events-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white/95 backdrop-blur border border-[#D6CFC3] shadow-md text-xs sm:text-sm font-medium text-[#162A4C] hover:bg-[#162A4C] hover:text-white transition-colors whitespace-nowrap"
                 >
                   <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Tap map or click here to pick your location</span>
@@ -770,10 +770,10 @@ function ChurchDirectionsMapInner({
 
         {/* Turn-by-Turn Route Summary Panel */}
         {userOrigin && (
-          <div className="lg:col-span-5 bg-[#F8F6F1] border border-[#E4DFD5] rounded-lg p-5 sm:p-6 space-y-4">
+          <div className="lg:col-span-5 bg-[#FAF7F0] border border-[#E2DACB] rounded-lg p-5 sm:p-6 space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-[#846338]">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#8A6520]">
                   Live Route to Church
                 </p>
                 <h3 className="font-serif text-xl font-semibold text-[#171614] mt-0.5">
@@ -790,19 +790,19 @@ function ChurchDirectionsMapInner({
               </div>
 
               {computingRoute && (
-                <Loader2 className="w-5 h-5 animate-spin text-[#162C4E] shrink-0" aria-hidden="true" />
+                <Loader2 className="w-5 h-5 animate-spin text-[#162A4C] shrink-0" aria-hidden="true" />
               )}
             </div>
 
             {routeSummary && (
               <div className="grid grid-cols-2 gap-3 tabular-nums">
-                <div className="rounded-lg bg-white border border-[#E4DFD5] p-3">
+                <div className="rounded-lg bg-white border border-[#E2DACB] p-3">
                   <p className="text-[11px] uppercase tracking-wider text-[#78716C]">Estimated Time</p>
-                  <p className="font-serif text-lg font-semibold text-[#162C4E] mt-0.5">
+                  <p className="font-serif text-lg font-semibold text-[#162A4C] mt-0.5">
                     {routeSummary.durationText}
                   </p>
                 </div>
-                <div className="rounded-lg bg-white border border-[#E4DFD5] p-3">
+                <div className="rounded-lg bg-white border border-[#E2DACB] p-3">
                   <p className="text-[11px] uppercase tracking-wider text-[#78716C]">Total Distance</p>
                   <p className="font-serif text-lg font-semibold text-[#171614] mt-0.5">
                     {routeSummary.distanceText}
@@ -812,17 +812,17 @@ function ChurchDirectionsMapInner({
             )}
 
             {routeSummary && routeSummary.steps.length > 0 && (
-              <div className="border-t border-[#E4DFD5] pt-3">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#846338] mb-2">
+              <div className="border-t border-[#E2DACB] pt-3">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#8A6520] mb-2">
                   Turn-by-Turn Directions ({routeSummary.steps.length} steps)
                 </p>
                 <ol className="max-h-[210px] overflow-y-auto pr-1 space-y-2 text-xs text-[#57534E]">
                   {routeSummary.steps.map((step) => (
                     <li
                       key={step.index}
-                      className="rounded-lg bg-white border border-[#E4DFD5] px-3 py-2 flex items-start gap-2.5"
+                      className="rounded-lg bg-white border border-[#E2DACB] px-3 py-2 flex items-start gap-2.5"
                     >
-                      <span className="w-5 h-5 rounded bg-[#EFECE5] text-[#162C4E] font-semibold flex items-center justify-center shrink-0 tabular-nums">
+                      <span className="w-5 h-5 rounded bg-[#F2EDE2] text-[#162A4C] font-semibold flex items-center justify-center shrink-0 tabular-nums">
                         {step.index}
                       </span>
                       <div className="min-w-0 flex-1">
@@ -839,7 +839,7 @@ function ChurchDirectionsMapInner({
               </div>
             )}
 
-            <div className="pt-2 border-t border-[#E4DFD5] flex flex-wrap items-center gap-3">
+            <div className="pt-2 border-t border-[#E2DACB] flex flex-wrap items-center gap-3">
               <a
                 href={externalDirectionsUrl}
                 target="_blank"

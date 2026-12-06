@@ -43,14 +43,14 @@ export function ContactPage() {
         description="Reach our Global Headquarters in Ikot Anwa, Nigeria or our Canada Church Office at 15370 Danby Rd, Georgetown ON L7G 0N2. All enquiries route directly to gpemww@gmail.com and official WhatsApp."
       />
 
-      <section className="py-16 sm:py-20 border-b border-[#E4DFD5] bg-[#F8F6F1]">
+      <section className="py-16 sm:py-20 border-b border-[#E2DACB] bg-[#FAF7F0]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Dual-Campus Contact Information */}
           <div className="lg:col-span-5 space-y-6">
             {/* Nigeria Headquarters Card */}
-            <div className="bg-white border border-[#E4DFD5] border-t-2 border-t-[#162C4E] rounded-lg p-7 space-y-4">
+            <div className="sanctuary-card border-t-2 border-t-[#162A4C] rounded-lg p-7 space-y-4">
               <div>
-                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#846338]">
+                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#8A6520]">
                   01 &middot; Global Headquarters
                 </p>
                 <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#171614] mt-1">
@@ -60,7 +60,7 @@ export function ContactPage() {
 
               <div className="space-y-3.5 text-sm text-[#57534E]">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#162C4E] shrink-0 mt-1" aria-hidden="true" />
+                  <MapPin className="w-4 h-4 text-[#162A4C] shrink-0 mt-1" aria-hidden="true" />
                   <div>
                     <p className="font-medium text-[#171614]">{churchConfig.contact.addressLine1}</p>
                     <p>{churchConfig.contact.cityStateZip}</p>
@@ -68,7 +68,7 @@ export function ContactPage() {
                       href={nigeriaMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#162C4E] hover:underline"
+                      className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#162A4C] hover:underline"
                     >
                       <span>View on Google Maps</span>
                       <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -77,14 +77,14 @@ export function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3 tabular-nums">
-                  <Phone className="w-4 h-4 text-[#162C4E] shrink-0 mt-1" aria-hidden="true" />
+                  <Phone className="w-4 h-4 text-[#162A4C] shrink-0 mt-1" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#78716C]">
                       Nigeria Phone &amp; Official WhatsApp
                     </p>
                     <a
                       href={`tel:${churchConfig.contact.phone.replace(/[^\d+]/g, '')}`}
-                      className="font-medium text-[#171614] hover:text-[#162C4E]"
+                      className="font-medium text-[#171614] hover:text-[#162A4C]"
                     >
                       {churchConfig.contact.phone}
                     </a>
@@ -92,7 +92,7 @@ export function ContactPage() {
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#E4DFD5] flex flex-wrap gap-3">
+              <div className="pt-2 border-t border-[#E2DACB] flex flex-wrap gap-3">
                 <a
                   href={whatsAppUrl}
                   target="_blank"
@@ -106,9 +106,9 @@ export function ContactPage() {
             </div>
 
             {/* Canada Church Office Card */}
-            <div className="bg-white border border-[#E4DFD5] border-t-2 border-t-[#846338] rounded-lg p-7 space-y-4">
+            <div className="sanctuary-card border-t-2 border-t-[#8A6520] rounded-lg p-7 space-y-4">
               <div>
-                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#846338] flex items-center gap-1.5">
+                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#8A6520] flex items-center gap-1.5">
                   <Globe2 className="w-3.5 h-3.5 text-[#14532D]" aria-hidden="true" />
                   <span>02 &middot; North America Ministry</span>
                 </p>
@@ -119,7 +119,7 @@ export function ContactPage() {
 
               <div className="space-y-3.5 text-sm text-[#57534E]">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#162C4E] shrink-0 mt-1" aria-hidden="true" />
+                  <MapPin className="w-4 h-4 text-[#162A4C] shrink-0 mt-1" aria-hidden="true" />
                   <div>
                     <p className="font-medium text-[#171614]">
                       {churchConfig.contact.canadaAddressLine1}
@@ -129,7 +129,7 @@ export function ContactPage() {
                       href={canadaMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#162C4E] hover:underline"
+                      className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#162A4C] hover:underline"
                     >
                       <span>View Georgetown Map</span>
                       <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -138,14 +138,14 @@ export function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3 tabular-nums">
-                  <Phone className="w-4 h-4 text-[#162C4E] shrink-0 mt-1" aria-hidden="true" />
+                  <Phone className="w-4 h-4 text-[#162A4C] shrink-0 mt-1" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#78716C]">
                       Canada Telephone
                     </p>
                     <a
                       href={`tel:${churchConfig.contact.canadaPhone.replace(/[^\d+]/g, '')}`}
-                      className="font-medium text-[#171614] hover:text-[#162C4E]"
+                      className="font-medium text-[#171614] hover:text-[#162A4C]"
                     >
                       {churchConfig.contact.canadaPhone}
                     </a>
@@ -155,28 +155,28 @@ export function ContactPage() {
             </div>
 
             {/* Central Email & Socials Card */}
-            <div className="bg-[#EFECE5]/75 border border-[#E4DFD5] rounded-lg p-6 space-y-3 text-sm text-[#57534E]">
+            <div className="bg-[#F2EDE2]/75 border border-[#E2DACB] rounded-lg p-6 space-y-3 text-sm text-[#57534E]">
               <div className="flex items-start gap-3">
-                <Mail className="w-4 h-4 text-[#162C4E] shrink-0 mt-1" aria-hidden="true" />
+                <Mail className="w-4 h-4 text-[#162A4C] shrink-0 mt-1" aria-hidden="true" />
                 <div>
                   <p className="font-medium text-[#171614]">Central Official Email</p>
                   <a
                     href={`mailto:${churchConfig.contact.email}`}
-                    className="text-[#162C4E] font-medium hover:underline"
+                    className="text-[#162A4C] font-medium hover:underline"
                   >
                     {churchConfig.contact.email}
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Clock className="w-4 h-4 text-[#162C4E] shrink-0 mt-1" aria-hidden="true" />
+                <Clock className="w-4 h-4 text-[#162A4C] shrink-0 mt-1" aria-hidden="true" />
                 <div>
                   <p className="font-medium text-[#171614]">Service Coordination</p>
                   <p>{churchConfig.contact.officeHours}</p>
                 </div>
               </div>
               <div className="pt-2 border-t border-[#DFD9CE] flex flex-wrap items-center gap-4">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#846338]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#8A6520]">
                   Follow:
                 </span>
                 {churchConfig.contact.socials.map((social) => (
@@ -185,7 +185,7 @@ export function ContactPage() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#57534E] hover:text-[#162C4E] underline decoration-[#D6CFC3] underline-offset-4"
+                    className="text-[#57534E] hover:text-[#162A4C] underline decoration-[#D6CFC3] underline-offset-4"
                   >
                     {social.label}
                   </a>
@@ -197,7 +197,7 @@ export function ContactPage() {
           {/* Contact Form */}
           <div className="lg:col-span-7">
             <div className="mb-5">
-              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#846338]">
+              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#8A6520]">
                 Send an Enquiry
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#171614] mt-1">
@@ -223,7 +223,7 @@ export function ContactPage() {
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
-              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#846338]">
+              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#8A6520]">
                 Interactive Location &amp; Route Finder
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#171614] mt-1">
@@ -238,7 +238,7 @@ export function ContactPage() {
               href={activeMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#162C4E] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#162A4C] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
             >
               <span>Open in Google Maps</span>
               <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -249,7 +249,7 @@ export function ContactPage() {
           <div
             role="tablist"
             aria-label="Select church campus map"
-            className="mb-6 inline-flex flex-wrap items-center gap-1 p-1 bg-[#EFECE5] border border-[#E4DFD5] rounded-md"
+            className="mb-6 inline-flex flex-wrap items-center gap-1 p-1 bg-[#F2EDE2] border border-[#E2DACB] rounded-md"
           >
             <button
               type="button"
@@ -258,7 +258,7 @@ export function ContactPage() {
               onClick={() => setMapBranch('nigeria')}
               className={`px-4 py-2 text-xs sm:text-sm font-medium rounded transition-colors whitespace-nowrap ${
                 mapBranch === 'nigeria'
-                  ? 'bg-white text-[#162C4E] shadow-xs'
+                  ? 'bg-white text-[#162A4C] shadow-xs'
                   : 'text-[#57534E] hover:text-[#171614]'
               }`}
             >
@@ -271,7 +271,7 @@ export function ContactPage() {
               onClick={() => setMapBranch('canada')}
               className={`px-4 py-2 text-xs sm:text-sm font-medium rounded transition-colors whitespace-nowrap ${
                 mapBranch === 'canada'
-                  ? 'bg-white text-[#162C4E] shadow-xs'
+                  ? 'bg-white text-[#162A4C] shadow-xs'
                   : 'text-[#57534E] hover:text-[#171614]'
               }`}
             >

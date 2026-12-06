@@ -22,11 +22,11 @@ export function PrayerPage() {
         description="Whatever season you are walking through, our pastors and prayer team stand with you in faith. Every prayer request goes directly to gpemww@gmail.com or our official WhatsApp prayer line."
       />
 
-      <section className="py-16 sm:py-20 bg-[#F8F6F1]">
+      <section className="py-16 sm:py-20 bg-[#FAF7F0]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white border border-[#E4DFD5] rounded-lg p-7 space-y-4">
-              <div className="w-10 h-10 rounded-md bg-[#EFECE5] text-[#162C4E] flex items-center justify-center">
+            <div className="sanctuary-card border-t-2 border-t-[#162A4C] rounded-lg p-7 space-y-4">
+              <div className="w-10 h-10 rounded-md bg-[#F2EDE2] text-[#162A4C] flex items-center justify-center">
                 <Shield className="w-5 h-5" aria-hidden="true" />
               </div>
               <h2 className="font-serif text-3xl font-semibold text-[#171614]">
@@ -42,7 +42,7 @@ export function PrayerPage() {
                 your request straight to our official WhatsApp or church email below.
               </p>
 
-              <div className="pt-3 border-t border-[#E4DFD5] flex flex-wrap gap-3">
+              <div className="pt-3 border-t border-[#E2DACB] flex flex-wrap gap-3">
                 <a
                   href={prayerWhatsAppHref}
                   target="_blank"
@@ -54,7 +54,7 @@ export function PrayerPage() {
                 </a>
                 <a
                   href={prayerEmailHref}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-medium text-[#162C4E] bg-[#F8F6F1] border border-[#D6CFC3] rounded-md hover:bg-[#EFECE5] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-medium text-[#162A4C] bg-[#FAF7F0] border border-[#D6CFC3] rounded-md hover:bg-[#F2EDE2] transition-colors whitespace-nowrap"
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
                   <span>{churchConfig.contact.prayerEmail}</span>
@@ -62,13 +62,17 @@ export function PrayerPage() {
               </div>
             </div>
 
-            <div className="p-7 rounded-lg border border-[#E4DFD5] bg-[#EFECE5]/70 space-y-3">
-              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#846338]">
+            <div className="p-7 rounded-lg border border-[#E2DACB] bg-[#F2EDE2]/70 space-y-3">
+              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#8A6520]">
                 Corporate Prayer &amp; Intercession
               </p>
               <p className="font-serif text-2xl font-semibold text-[#171614]">
-                {churchConfig.services.find((s) => s.id === 'prayer-service')?.name ??
-                  'Weekly Corporate Prayer'}
+                {churchConfig.services.find((s) => s.id === 'deliverance-prophetic')?.name ??
+                  'Deliverance and Prophetic Service'}
+              </p>
+              <p className="text-xs text-[#57534E] tabular-nums">
+                Mondays &middot; Upperroom Experience (5:00 PM &ndash; 6:30 PM) &bull; Saturdays
+                &middot; 6:00 AM
               </p>
               <div className="space-y-1.5 text-xs sm:text-sm text-[#57534E] tabular-nums">
                 <p>

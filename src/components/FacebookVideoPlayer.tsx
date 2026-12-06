@@ -254,7 +254,7 @@ export function FacebookVideoPlayer({
             aria-hidden="true"
             className="absolute inset-0 flex items-center justify-center"
           >
-            <span className="w-16 h-16 rounded-full bg-white/95 text-[#162C4E] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+            <span className="w-16 h-16 rounded-full bg-white/95 text-[#162A4C] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
               <Play className="w-7 h-7 fill-current ml-0.5" />
             </span>
           </span>
@@ -320,7 +320,7 @@ export function FacebookVideoPlayer({
               aria-label={`Play video: ${video.title}`}
               className="absolute inset-0 flex items-center justify-center bg-black/25 hover:bg-black/35 transition-colors group"
             >
-              <span className="w-16 h-16 rounded-full bg-white/95 text-[#162C4E] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+              <span className="w-16 h-16 rounded-full bg-white/95 text-[#162A4C] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
                 <Play className="w-7 h-7 fill-current ml-0.5" />
               </span>
             </button>
@@ -374,7 +374,7 @@ export function FacebookVideoPlayer({
             href={video.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white text-[#162C4E] text-sm font-medium shadow-lg hover:bg-[#EFECE5]"
+            className="absolute inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white text-[#162A4C] text-sm font-medium shadow-lg hover:bg-[#F2EDE2]"
           >
             <span>Watch on Facebook</span>
             <ExternalLink className="w-4 h-4" aria-hidden="true" />

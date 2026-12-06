@@ -33,9 +33,9 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#EFECE5] text-[#57534E] p-6 text-center ${containerClassName}`}
+        className={`flex flex-col items-center justify-center bg-[#F2EDE2] text-[#57534E] p-6 text-center ${containerClassName}`}
       >
-        <Church className="w-8 h-8 text-[#162C4E]/60 mb-2" strokeWidth={1.5} aria-hidden="true" />
+        <Church className="w-8 h-8 text-[#162A4C]/60 mb-2" strokeWidth={1.5} aria-hidden="true" />
         {fallbackTitle && (
           <span className="font-serif text-sm text-[#171614]/80 max-w-[20ch]">
             {fallbackTitle}

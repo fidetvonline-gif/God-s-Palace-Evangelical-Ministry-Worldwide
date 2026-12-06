@@ -9,7 +9,8 @@ import type { ChurchActivityItem } from '../utils/churchLogic';
 
 export interface LeadershipMember {
   id: string;
-  name: string;
+  name?: string;
+  departmentTag?: string;
   role: string;
   isSeniorPastor?: boolean;
   photo?: string;
@@ -72,15 +73,20 @@ export interface InternationalPresenceItem {
 }
 
 export const CHURCH_MEDIA = {
-  heroSanctuary: '/src/assets/images/gpemww_gallery_3_BLX6KWWM.jpg',
+  logo: '/src/assets/images/gpemww_logo.png',
+  heroCross: '/src/assets/images/hero_white_cross_1796559511428.jpg',
+  heroSanctuary: '/src/assets/images/gpemww_hero_sanctuary_1795464580386.jpg',
   communityFellowship: '/src/assets/images/gpemww_fb_congregation.jpg',
   pastorPortrait: '/src/assets/images/gpemww_overseer_8j4chRxV.jpg',
   pastorMinistry: '/src/assets/images/gpemww_fb_hero_sanctuary.jpg',
+  pastorWithMembers: '/src/assets/images/gpemww_pastor_members.jpg',
   worshipChoir: '/src/assets/images/gpemww_fb_choir.jpg',
   worshipBand: '/src/assets/images/gpemww_fb_worship_band.jpg',
   sanctuaryPrayer: '/src/assets/images/gpemww_fb_scripture_prayer.jpg',
-  familyFirstHome: '/src/assets/images/gpemww_fb_family_first_home.jpg',
+  familyFirstHome: '/src/assets/images/gpemww_first_family.jpg',
   prayerKneeling: '/src/assets/images/gpemww_fb_prayer_kneeling.jpg',
+  charityWidows: '/src/assets/images/charity_widows_outreach_1796559524160.jpg',
+  charityOrphans: '/src/assets/images/charity_orphans_support_1796559511346.jpg',
 } as const;
 
 export const churchConfig = {
@@ -134,10 +140,25 @@ export const churchConfig = {
       "Driven by a divine mandate to raise purposeful, spiritually grounded, and impactful believers, Rev. Dr. Anthony Agbonmwanre Omorogieva established God's Palace Evangelical Ministry Worldwide (City of the Great King) in Ukana, Essien Udim Local Government Area, Akwa Ibom State.",
       'Located along the Federal Polytechnic Ukana Annex Campus Road in Ikot Anwa (Ukana Ikot Ntuen), the ministry continues to serve as a welcoming spiritual home for families, professionals, and the vibrant student community.',
     ],
+    akaName: 'City of the Great Kings',
     vision:
-      'To raise men, women, and young people grounded in God’s Word, walking in spiritual purpose, and shining the light of Christ across families and communities worldwide.',
+      'To reach out to our community and the world at large evangelically, operate co-education schools, operate a profitable business, and be an agent of growth and development.',
+    visionPoints: [
+      'To reach out to our community and the world at large evangelically.',
+      'To operate co-education schools.',
+      'To operate a profitable business.',
+      'To be an agent of growth and development.',
+    ],
     mission:
-      'To proclaim the gospel of Jesus Christ through evangelism, heartfelt worship, discipleship, and compassionate care for every soul who walks through our doors.',
+      'To reach out to the lost souls in the world, make disciples that follow the way of Christ, teach godly principles (Matt 28:19–20), restore the less privileged, and care for widows/widowers and orphans.',
+    missionPoints: [
+      'To reach out to the lost souls in the world.',
+      'To make disciples that will follow the way of Christ.',
+      'To teach the disciples godly principles. (Matt 28:19–20)',
+      'To restore the less privileged to their original position of destiny in life.',
+      'To care for the widows/widowers.',
+      'To care for the orphans.',
+    ],
     beliefs: [
       {
         title: 'The Holy Scriptures',
@@ -264,77 +285,83 @@ export const churchConfig = {
       email: 'gpemww@gmail.com',
     },
     {
-      id: 'assistant-pastor',
-      name: 'Associate Pastoral Team',
-      role: 'Associate Ministers · Word & Discipleship',
-      bio: 'Assists the General Overseer in weekly Bible teaching, new-convert follow-up, family counsel, and pastoral visitation across the congregation.',
+      id: 'assistant-pastors',
+      departmentTag: 'Pastoral Office',
+      role: 'Assistant Pastors',
+      bio: 'Assists the General Overseer in weekly Bible teaching, pastoral counsel, new-convert follow-up, and congregational visitation across our campuses.',
       email: 'gpemww@gmail.com',
     },
     {
-      id: 'choir-director',
-      name: 'Sanctuary Choir & Worship Ministry',
-      role: 'Choir & Instrumentalists',
-      bio: 'Leads congregational praise and sanctuary worship with vocals, keyboard, guitar, and percussion during Sunday celebrations and special programmes.',
+      id: 'associate-ministers',
+      departmentTag: 'Ministry & Evangelism',
+      role: 'Associate Ministers',
+      bio: 'Supports weekly worship gatherings, community evangelism, and discipleship care across families, professionals, and students.',
     },
     {
-      id: 'youth-leader',
-      name: 'Youth & Campus Outreach Team',
-      role: 'Youth & Student Fellowship',
+      id: 'choir-worship',
+      departmentTag: 'Sanctuary Worship',
+      role: 'Choir & Worship Ministry',
+      bio: 'Leads congregational praise and sanctuary worship with vocals, keyboard, guitar, and percussion during Service of Delight and special programmes.',
+    },
+    {
+      id: 'youth-campus',
+      departmentTag: 'Youth & Students',
+      role: 'Youth & Campus Outreach',
       bio: 'Mentors young adults and students around Federal Polytechnic Ukana through Scripture study, leadership seminars, and purposeful Christian living.',
     },
     {
-      id: 'prayer-lead',
-      name: 'Intercessory & Prayer Council',
-      role: 'Prayer & Spiritual Warfare Ministry',
-      bio: 'Leads corporate intercession sessions and upholds every confidential prayer request submitted by members, families, and visitors.',
+      id: 'prayer-intercession',
+      departmentTag: 'Intercession',
+      role: 'Prayer & Deliverance Ministry',
+      bio: 'Leads Monday Upperroom Experience, Saturday Deliverance & Prophetic prayer sessions, and upholds confidential prayer requests.',
     },
     {
-      id: 'hospitality-lead',
-      name: 'Ushering & Protocol Department',
-      role: 'Hospitality & Guest Reception',
-      bio: 'Welcomes first-time worshippers and visiting ministers warmly at the sanctuary entrance and ensures orderly, joyful gatherings.',
+      id: 'ushering-protocol',
+      departmentTag: 'Hospitality',
+      role: 'Ushering & Protocol Department',
+      bio: 'Welcomes first-time worshippers and visiting guests warmly at the sanctuary entrance and ensures orderly, reverent gatherings.',
     },
   ] as LeadershipMember[],
 
   services: [
     {
       id: 'sunday-worship',
-      name: 'Sunday Celebration & Word Service',
+      name: 'Service of Delight',
       day: 'Every Sunday',
-      time: 'Morning Worship · Confirm Time via Office',
+      time: '8:00 AM',
       venue: 'Main Sanctuary · Ikot Anwa, Ukana',
       description:
-        'Our weekly congregation gathering featuring vibrant sanctuary choir worship, heartfelt thanksgiving, fervent prayer, and purposeful biblical preaching.',
+        'Our weekly Sunday worship gathering featuring vibrant sanctuary choir praise, thanksgiving, fervent prayer, and purposeful biblical preaching.',
+      featuredOnHome: true,
+    },
+    {
+      id: 'upperroom-experience',
+      name: 'Upperroom Experience',
+      day: 'Every Monday',
+      time: '5:00 PM – 6:30 PM',
+      venue: 'Main Sanctuary · Ikot Anwa, Ukana',
+      description:
+        'A dedicated Monday evening gathering for earnest prayer, spiritual renewal, and standing together in intercession over households and petitions.',
       featuredOnHome: true,
     },
     {
       id: 'bible-study',
-      name: 'Midweek Bible Study',
-      day: 'Midweek Gathering',
-      time: 'Evening Teaching · Confirm Day via Office',
+      name: 'Bible Study',
+      day: 'Every Thursday',
+      time: '4:00 PM',
       venue: 'Main Sanctuary · Ikot Anwa, Ukana',
       description:
         'An interactive, verse-by-verse exploration of Scripture equipping believers for steadfast faith, family life, and practical Christian discipleship.',
       featuredOnHome: true,
     },
     {
-      id: 'prayer-service',
-      name: 'Prayer & Breakthrough Hour',
-      day: 'Weekly Intercession',
-      time: 'Evening Prayer · Confirm Time via Office',
+      id: 'deliverance-prophetic',
+      name: 'Deliverance and Prophetic Service',
+      day: 'Every Saturday',
+      time: '6:00 AM',
       venue: 'Main Sanctuary · Ikot Anwa, Ukana',
       description:
-        'A dedicated gathering for earnest intercession, testimony, and standing together in prayer over households and personal petitions.',
-      featuredOnHome: true,
-    },
-    {
-      id: 'youth-fellowship',
-      name: 'Youth & Student Fellowship',
-      day: 'Weekend Fellowship',
-      time: 'Afternoon Session · Confirm Time via Office',
-      venue: 'Church Hall · Near Federal Polytechnic Ukana',
-      description:
-        'Encouraging students and young professionals around Federal Polytechnic Ukana to walk in godly character, wisdom, and divine purpose.',
+        'Early-morning deliverance, prophetic ministration, and corporate prayer seeking breakthrough, spiritual strength, and divine guidance.',
       featuredOnHome: true,
     },
   ] as ServiceItem[],
@@ -359,7 +386,7 @@ export const churchConfig = {
       purpose: 'Welcoming guests warmly and maintaining order in the sanctuary.',
       description:
         'Receiving first-time visitors and members at the entrance, assisting with seating, and supporting smooth service flow.',
-      schedule: 'Sundays & Midweek Services',
+      schedule: 'Sundays 8:00 AM & Weekly Services',
       contactInfo: 'Connect with any usher at the sanctuary doors.',
       featured: false,
     },
@@ -370,7 +397,7 @@ export const churchConfig = {
       purpose: 'Equipping young people and students to live with purpose.',
       description:
         'Building godly character, biblical wisdom, and strong Christian fellowship among youths and polytechnic students.',
-      schedule: 'Confirm Meeting Day via Office',
+      schedule: 'Weekly Fellowship & Thursday Bible Study (4:00 PM)',
       contactInfo: 'Call or WhatsApp +234 813 695 8098',
       image: CHURCH_MEDIA.worshipBand,
       featured: true,
@@ -382,7 +409,7 @@ export const churchConfig = {
       purpose: 'Teaching children the love of Jesus in a nurturing environment.',
       description:
         'Bible stories, memory verses, songs, and joyful fellowship tailored for children during Sunday worship.',
-      schedule: 'Sundays during Worship Service',
+      schedule: 'Sundays · 8:00 AM during Service of Delight',
       contactInfo: 'Ask an usher for the Children’s Class.',
       featured: true,
     },
@@ -393,7 +420,7 @@ export const churchConfig = {
       purpose: 'Standing in the gap through faithful, confidential prayer.',
       description:
         'Dedicated intercessors praying over church programmes, the community of Ukana Ikot Ntuen, and submitted prayer requests.',
-      schedule: 'Weekly Prayer Gatherings',
+      schedule: 'Mondays 5:00 PM – 6:30 PM & Saturdays 6:00 AM',
       contactInfo: 'Submit a prayer request anytime on our Prayer page.',
       image: CHURCH_MEDIA.sanctuaryPrayer,
       featured: true,
@@ -416,7 +443,7 @@ export const churchConfig = {
       purpose: 'Sharing sermons and messages online and supporting sanctuary audio.',
       description:
         'Recording video messages and reels, managing church sound equipment, and maintaining online outreach on Facebook.',
-      schedule: 'Sundays & Special Services',
+      schedule: 'All Weekly Services',
       contactInfo: 'Inquire via gpemww@gmail.com',
       featured: false,
     },
@@ -468,11 +495,71 @@ export const churchConfig = {
 
   activities: [
     {
+      id: 'sunday-harvest-fellowship',
+      title: 'Sunday: Service of Delight',
+      category: 'Weekly Activity',
+      date: 'Every Sunday',
+      isoDate: '2026-12-06',
+      time: '8:00 AM',
+      venue: 'Main Sanctuary · Ikot Anwa, Ukana',
+      status: 'upcoming',
+      description:
+        'Our weekly Sunday worship gathering featuring vibrant sanctuary choir praise, thanksgiving, fervent prayer, and purposeful biblical preaching.',
+      image: CHURCH_MEDIA.communityFellowship,
+      registrationLabel: 'Plan Your Visit',
+      registrationHref: '/visit',
+    },
+    {
+      id: 'monday-upperroom-experience',
+      title: 'Monday: Upperroom Experience',
+      category: 'Weekly Activity',
+      date: 'Every Monday',
+      isoDate: '2026-12-07',
+      time: '5:00 PM – 6:30 PM',
+      venue: 'Main Sanctuary · Ikot Anwa, Ukana',
+      status: 'upcoming',
+      description:
+        'A dedicated Monday evening gathering for earnest prayer, spiritual renewal, and standing together in intercession over households and petitions.',
+      image: CHURCH_MEDIA.sanctuaryPrayer,
+      registrationLabel: 'Submit Prayer Request',
+      registrationHref: '/prayer',
+    },
+    {
+      id: 'thursday-bible-study',
+      title: 'Thursday: Bible Study',
+      category: 'Weekly Activity',
+      date: 'Every Thursday',
+      isoDate: '2026-12-10',
+      time: '4:00 PM',
+      venue: 'Main Sanctuary · Ikot Anwa, Ukana',
+      status: 'upcoming',
+      description:
+        'An interactive, verse-by-verse exploration of Scripture equipping believers for steadfast faith, family life, and practical Christian discipleship.',
+      image: CHURCH_MEDIA.worshipBand,
+      registrationLabel: 'Plan Your Visit',
+      registrationHref: '/visit',
+    },
+    {
+      id: 'saturday-deliverance-prophetic',
+      title: 'Saturday: Deliverance and Prophetic Service',
+      category: 'Weekly Activity',
+      date: 'Every Saturday',
+      isoDate: '2026-12-12',
+      time: '6:00 AM',
+      venue: 'Main Sanctuary · Ikot Anwa, Ukana',
+      status: 'upcoming',
+      description:
+        'Early-morning deliverance, prophetic ministration, and corporate prayer seeking breakthrough, spiritual strength, and divine guidance.',
+      image: CHURCH_MEDIA.prayerKneeling,
+      registrationLabel: 'Submit Prayer Request',
+      registrationHref: '/prayer',
+    },
+    {
       id: 'purpose-teaching-series',
       title: 'In the Journey of Life: Walking in Divine Purpose',
       category: 'Word & Message Series',
       date: 'Ongoing Word Series',
-      isoDate: '2026-12-06',
+      isoDate: '2026-12-15',
       time: 'Featured Ministry Message',
       venue: 'Main Sanctuary · Ukana Ikot Ntuen & Facebook Live',
       status: 'upcoming',
@@ -483,26 +570,11 @@ export const churchConfig = {
       registrationHref: '/videos?v=1507625324804658',
     },
     {
-      id: 'sunday-harvest-fellowship',
-      title: 'Sunday Worship & Guest Welcome Service',
-      category: 'Weekly Worship Gathering',
-      date: 'Every Sunday',
-      isoDate: '2026-11-29',
-      time: 'Morning Worship · Confirm Time via Office',
-      venue: 'Federal Polytechnic Ukana Annex Campus Road, Ikot Anwa',
-      status: 'upcoming',
-      description:
-        'Experience uplifting choir praise, warm congregation fellowship, and the preaching of God’s Word in a welcoming family atmosphere.',
-      image: CHURCH_MEDIA.communityFellowship,
-      registrationLabel: 'Plan Your Visit',
-      registrationHref: '/visit',
-    },
-    {
       id: 'evangelism-outreach-programme',
       title: 'Community Evangelism & Prayer Outreach',
       category: 'Evangelism Outreach',
       date: 'Scheduled Outreach',
-      isoDate: '2026-12-12',
+      isoDate: '2026-12-19',
       time: 'Confirm Schedule via Church Office',
       venue: 'Ukana Ikot Ntuen & Environs',
       status: 'upcoming',
@@ -568,6 +640,51 @@ export const churchConfig = {
     scriptureQuote:
       'Bring ye all the tithes into the storehouse, that there may be meat in mine house, and prove me now herewith, saith the LORD of hosts, if I will not open you the windows of heaven.',
     scriptureReference: 'Malachi 3:10 (KJV)',
+  },
+
+  charity: {
+    eyebrow: 'Compassion & Benevolence Mandate',
+    headline: 'Charity, Widows & Orphans Care',
+    intro:
+      "At God's Palace Evangelical Ministry Worldwide, the Gospel is demonstrated through active mercy. Guided by our mission mandate, our Welfare & Benevolence Outreach stands beside widows, widowers, orphans, and vulnerable households with food provisions, educational encouragement, and pastoral care.",
+    pillars: [
+      {
+        code: '01',
+        title: 'Restoring the Less Privileged',
+        detail:
+          'To restore the less privileged to their original position of destiny in life through practical upliftment and prayer.',
+      },
+      {
+        code: '02',
+        title: 'Caring for Widows & Widowers',
+        detail:
+          'To care for the widows/widowers with regular food provisions, household support, and loving sanctuary fellowship.',
+      },
+      {
+        code: '03',
+        title: 'Caring for Orphans & Children',
+        detail:
+          'To care for the orphans by nurturing children with school supplies, nourishing meals, and godly mentorship.',
+      },
+    ],
+    photos: [
+      {
+        id: 'widows-provisions',
+        src: '/src/assets/images/charity_widows_outreach_1796559524160.jpg',
+        alt: 'Church outreach volunteers joyfully presenting bags of rice and food provisions to widows in the church courtyard',
+        title: 'Food Staples & Widow Welfare Care',
+        caption:
+          'Sharing staples, rice provisions, and practical love with widows, widowers, and families in our community.',
+      },
+      {
+        id: 'orphans-care',
+        src: '/src/assets/images/charity_orphans_support_1796559511346.jpg',
+        alt: 'Welfare team distributing new school backpacks, notebooks, and warm meals to children in the church fellowship hall',
+        title: 'Orphan Education & Meal Outreach',
+        caption:
+          'Equipping orphans and children with school packs, learning books, and warm hospitality meals in Christ’s love.',
+      },
+    ],
   },
 
   international: {

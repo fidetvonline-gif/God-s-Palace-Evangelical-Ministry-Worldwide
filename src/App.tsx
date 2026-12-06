@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { ChurchPreloader } from './components/ChurchPreloader';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -7,6 +8,7 @@ import { LeadershipPage } from './pages/LeadershipPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { MinistriesPage } from './pages/MinistriesPage';
 import { ActivitiesPage } from './pages/ActivitiesPage';
+import { GalleryPage } from './pages/GalleryPage';
 import { VideosPage } from './pages/VideosPage';
 import { VisitPage } from './pages/VisitPage';
 import { RegisterPage } from './pages/RegisterPage';
@@ -25,6 +27,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <ChurchPreloader />
       {quotaExceeded && (
         <div
           role="alert"
@@ -54,6 +57,7 @@ export default function App() {
           <Route path="services" element={<ServicesPage />} />
           <Route path="ministries" element={<MinistriesPage />} />
           <Route path="activities" element={<ActivitiesPage />} />
+          <Route path="gallery" element={<GalleryPage />} />
           <Route path="videos" element={<VideosPage />} />
           <Route path="register" element={<RegisterPage />} />
           <Route path="give" element={<GivingPage />} />

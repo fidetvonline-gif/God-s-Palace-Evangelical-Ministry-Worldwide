@@ -279,7 +279,7 @@ export function SubmissionForm({
         ref={receiptRef}
         role="status"
         aria-live="polite"
-        className="scroll-mt-24 bg-white border border-[#E4DFD5] rounded-lg p-6 sm:p-8 space-y-6"
+        className="scroll-mt-24 sanctuary-card border-t-2 border-t-[#14532D] rounded-lg p-6 sm:p-8 space-y-6"
       >
         <div className="flex items-start gap-3.5">
           <CheckCircle2
@@ -287,7 +287,7 @@ export function SubmissionForm({
             aria-hidden="true"
           />
           <div>
-            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#846338] tabular-nums">
+            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#8A6520] tabular-nums">
               Reference &middot; {receipt.id}
             </p>
             <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#171614] mt-1">
@@ -308,8 +308,8 @@ export function SubmissionForm({
           </div>
         </div>
 
-        <div className="p-5 rounded-lg bg-[#F8F6F1] border border-[#E4DFD5] space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#846338]">
+        <div className="p-5 rounded-lg bg-[#FAF7F0] border border-[#E2DACB] space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8A6520]">
             Official Church Delivery Channels
           </p>
           <p className="text-xs sm:text-sm text-[#57534E]">
@@ -332,7 +332,7 @@ export function SubmissionForm({
             </a>
             <a
               href={receipt.mailtoHref}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#162C4E] bg-white border border-[#162C4E] rounded-md hover:bg-[#162C4E] hover:text-white transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#162A4C] bg-white border border-[#162A4C] rounded-md hover:bg-[#162A4C] hover:text-white transition-colors whitespace-nowrap"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
               <span>
@@ -348,7 +348,7 @@ export function SubmissionForm({
           <button
             type="button"
             onClick={resetForm}
-            className="inline-flex items-center px-4 py-2 text-sm font-medium text-[#57534E] border border-[#D6CFC3] rounded-md hover:bg-[#EFECE5] hover:text-[#171614] transition-colors whitespace-nowrap"
+            className="inline-flex items-center px-4 py-2 text-sm font-medium text-[#57534E] border border-[#D6CFC3] rounded-md hover:bg-[#F2EDE2] hover:text-[#171614] transition-colors whitespace-nowrap"
           >
             {mode === 'prayer'
               ? 'Submit Another Prayer Request'
@@ -364,10 +364,10 @@ export function SubmissionForm({
   }
 
   const inputBase =
-    'w-full px-3.5 py-2.5 text-sm text-[#171614] bg-white border rounded-md transition-colors placeholder:text-[#78716C] focus:outline-none focus:ring-2 focus:ring-[#162C4E]/20 focus:border-[#162C4E]';
+    'sanctuary-input';
 
   const fieldBorder = (name: string) =>
-    errors[name] ? 'border-[#991B1B]' : 'border-[#D6CFC3]';
+    errors[name] ? '!border-[#991B1B]' : '';
 
   const renderBranchSelector = (idPrefix: string) => (
     <div>
@@ -382,7 +382,7 @@ export function SubmissionForm({
         name="preferredBranch"
         value={preferredBranch}
         onChange={(e) => setPreferredBranch(e.target.value as PreferredBranch)}
-        className={`${inputBase} border-[#D6CFC3]`}
+        className={inputBase}
       >
         <option value="nigeria">
           Nigeria Headquarters &middot; Ikot Anwa, Ukana ({churchConfig.contact.phone})
@@ -399,7 +399,7 @@ export function SubmissionForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white border border-[#E4DFD5] rounded-lg p-6 sm:p-8 space-y-5"
+      className="sanctuary-card border-t-2 border-t-[#162A4C] rounded-lg p-6 sm:p-8 space-y-5"
     >
       {/* Hidden anti-spam honeypot field */}
       <div className="sr-only" aria-hidden="true">
@@ -574,7 +574,7 @@ export function SubmissionForm({
                   if (errors.consent) setErrors((prev) => ({ ...prev, consent: '' }));
                 }}
                 aria-invalid={Boolean(errors.consent)}
-                className="mt-1 h-4 w-4 rounded border-[#D6CFC3] text-[#162C4E] focus:ring-[#162C4E]"
+                className="mt-1 h-4 w-4 rounded border-[#D6CFC3] text-[#162A4C] focus:ring-[#162A4C]"
               />
               <span className="text-sm text-[#57534E] leading-snug">
                 I consent to {churchConfig.identity.name} contacting me to help welcome me for my
@@ -590,8 +590,8 @@ export function SubmissionForm({
 
       {mode === 'prayer' && (
         <>
-          <div className="flex items-start gap-2.5 p-3.5 rounded-md bg-[#EFECE5] text-sm text-[#57534E]">
-            <Lock className="w-4 h-4 text-[#162C4E] shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="flex items-start gap-2.5 p-3.5 rounded-md bg-[#F2EDE2] text-sm text-[#57534E]">
+            <Lock className="w-4 h-4 text-[#162A4C] shrink-0 mt-0.5" aria-hidden="true" />
             <span>
               Your request is treated with reverence and care. It is routed privately to{' '}
               <strong className="font-medium text-[#171614]">{churchConfig.contact.email}</strong>{' '}
@@ -681,8 +681,8 @@ export function SubmissionForm({
               <label
                 className={`flex items-start gap-2.5 p-3 rounded-md border cursor-pointer transition-colors ${
                   privacyPreference === 'prayer_team'
-                    ? 'border-[#162C4E] bg-[#F8FAFC]'
-                    : 'border-[#E4DFD5] hover:bg-[#F8F6F1]'
+                    ? 'border-[#162A4C] bg-[#F8FAFC]'
+                    : 'border-[#E2DACB] hover:bg-[#FAF7F0]'
                 }`}
               >
                 <input
@@ -691,7 +691,7 @@ export function SubmissionForm({
                   value="prayer_team"
                   checked={privacyPreference === 'prayer_team'}
                   onChange={() => setPrivacyPreference('prayer_team')}
-                  className="mt-1 text-[#162C4E]"
+                  className="mt-1 text-[#162A4C]"
                 />
                 <span className="text-sm">
                   <span className="block font-medium text-[#171614]">
@@ -706,8 +706,8 @@ export function SubmissionForm({
               <label
                 className={`flex items-start gap-2.5 p-3 rounded-md border cursor-pointer transition-colors ${
                   privacyPreference === 'senior_pastor_only'
-                    ? 'border-[#162C4E] bg-[#F8FAFC]'
-                    : 'border-[#E4DFD5] hover:bg-[#F8F6F1]'
+                    ? 'border-[#162A4C] bg-[#F8FAFC]'
+                    : 'border-[#E2DACB] hover:bg-[#FAF7F0]'
                 }`}
               >
                 <input
@@ -716,7 +716,7 @@ export function SubmissionForm({
                   value="senior_pastor_only"
                   checked={privacyPreference === 'senior_pastor_only'}
                   onChange={() => setPrivacyPreference('senior_pastor_only')}
-                  className="mt-1 text-[#162C4E]"
+                  className="mt-1 text-[#162A4C]"
                 />
                 <span className="text-sm">
                   <span className="block font-medium text-[#171614]">
@@ -741,7 +741,7 @@ export function SubmissionForm({
                   if (errors.consent) setErrors((prev) => ({ ...prev, consent: '' }));
                 }}
                 aria-invalid={Boolean(errors.consent)}
-                className="mt-1 h-4 w-4 rounded border-[#D6CFC3] text-[#162C4E] focus:ring-[#162C4E]"
+                className="mt-1 h-4 w-4 rounded border-[#D6CFC3] text-[#162A4C] focus:ring-[#162A4C]"
               />
               <span className="text-sm text-[#57534E] leading-snug">
                 I consent to {churchConfig.identity.name} receiving and praying over this request
@@ -926,7 +926,7 @@ export function SubmissionForm({
                   if (errors.consent) setErrors((prev) => ({ ...prev, consent: '' }));
                 }}
                 aria-invalid={Boolean(errors.consent)}
-                className="mt-1 h-4 w-4 rounded border-[#D6CFC3] text-[#162C4E] focus:ring-[#162C4E]"
+                className="mt-1 h-4 w-4 rounded border-[#D6CFC3] text-[#162A4C] focus:ring-[#162A4C]"
               />
               <span className="text-sm text-[#57534E] leading-snug">
                 I consent to {churchConfig.identity.name} recording my membership details for
@@ -1107,7 +1107,7 @@ export function SubmissionForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#162C4E] rounded-md hover:bg-[#0F203A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+          className="btn-sanctuary min-h-[44px] px-6 py-3 text-sm disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap"
         >
           {isSubmitting ? (
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -1127,7 +1127,7 @@ export function SubmissionForm({
           </span>
         </button>
 
-        <div className="pt-4 border-t border-[#E4DFD5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#57534E]">
+        <div className="pt-4 border-t border-[#E2DACB] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#57534E]">
           <span>
             Direct delivery to{' '}
             <strong className="font-medium text-[#171614]">{churchConfig.contact.email}</strong> or
@@ -1148,7 +1148,7 @@ export function SubmissionForm({
             </span>
             <a
               href={directEmailHref}
-              className="inline-flex items-center gap-1.5 font-medium text-[#162C4E] hover:underline underline-offset-4 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 font-medium text-[#162A4C] hover:underline underline-offset-4 whitespace-nowrap"
             >
               <Mail className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Email ({churchConfig.contact.email})</span>

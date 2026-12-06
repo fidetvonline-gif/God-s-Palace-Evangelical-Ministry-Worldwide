@@ -29,6 +29,17 @@ import {
   syncFacebookVideosNow,
 } from './src/services/facebookVideos.ts';
 import {
+  deduplicateAndSortGalleryPhotos,
+  type GallerySortMode,
+} from './src/utils/facebookGalleryLogic.ts';
+import {
+  getRankedFacebookGallery,
+  getSafeGalleryThumbFilePath,
+  startAutomaticFacebookGallerySync,
+  subscribeToFacebookGalleryUpdates,
+  syncFacebookGalleryNow,
+} from './src/services/facebookGallery.ts';
+import {
   buildTransferNarration,
   createGivingFingerprint,
   getDefaultGivingConfig,
@@ -380,13 +391,107 @@ async function startServer() {
   });
 
   app.post('/api/webhooks/facebook', (_req, res) => {
-    // Acknowledge Meta webhook promptly and trigger immediate background sync
+    // Acknowledge Meta webhook promptly and trigger immediate background sync for videos & photos
     res.status(200).json({ received: true });
     void syncFacebookVideosNow().catch(() => {});
+    void syncFacebookGalleryNow().catch(() => {});
   });
 
   app.get('/api/video-thumbs/:id', async (req, res) => {
     const filePath = getSafeThumbFilePath(req.params.id);
+    if (!filePath) {
+      res.status(400).end();
+      return;
+    }
+    try {
+      await fs.access(filePath);
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.sendFile(filePath);
+    } catch {
+      res.status(404).end();
+    }
+  });
+
+  // --- Facebook Photo Gallery Endpoints ---
+  app.get('/api/gallery', async (req, res) => {
+    const rawSort = typeof req.query.sort === 'string' ? req.query.sort : 'latest';
+    const sortMode: GallerySortMode = rawSort === 'popular' ? 'popular' : 'latest';
+    try {
+      const feed = await getRankedFacebookGallery(sortMode);
+      res.json({ ok: true, sortMode, supportsStream: true, ...feed });
+    } catch (err) {
+      console.error('Failed to serve Facebook gallery:', err);
+      res.status(500).json({ ok: false, error: 'Unable to load church gallery photos right now.' });
+    }
+  });
+
+  let lastManualGallerySyncMs = 0;
+  app.post('/api/gallery/sync', async (req, res) => {
+    const rawSort = typeof req.query.sort === 'string' ? req.query.sort : 'latest';
+    const sortMode: GallerySortMode = rawSort === 'popular' ? 'popular' : 'latest';
+    const nowMs = Date.now();
+    if (nowMs - lastManualGallerySyncMs < 5_000) {
+      const feed = await getRankedFacebookGallery(sortMode);
+      res.json({ ok: true, throttled: true, ...feed });
+      return;
+    }
+    lastManualGallerySyncMs = nowMs;
+    try {
+      const snapshot = await syncFacebookGalleryNow();
+      const feed = await getRankedFacebookGallery(sortMode);
+      res.json({
+        ok: true,
+        newPhotoIds: snapshot.newPhotoIds ?? [],
+        ...feed,
+      });
+    } catch (err) {
+      console.error('Failed to sync Facebook gallery:', err);
+      res.status(500).json({ ok: false, error: 'Unable to sync Facebook gallery right now.' });
+    }
+  });
+
+  app.get('/api/gallery/stream', (req, res) => {
+    const rawSort = typeof req.query.sort === 'string' ? req.query.sort : 'latest';
+    const sortMode: GallerySortMode = rawSort === 'popular' ? 'popular' : 'latest';
+
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders?.();
+
+    const sendEvent = (eventName: string, payload: unknown) => {
+      res.write(`event: ${eventName}\ndata: ${JSON.stringify(payload)}\n\n`);
+    };
+
+    sendEvent('connected', { ok: true, listenerIntervalSeconds: 60 });
+
+    const unsubscribe = subscribeToFacebookGalleryUpdates((snapshot) => {
+      sendEvent('gallery-updated', {
+        ok: true,
+        sortMode,
+        photos: deduplicateAndSortGalleryPhotos(snapshot.photos, sortMode),
+        lastSyncedAt: snapshot.lastSyncedAt,
+        syncSource: snapshot.syncSource,
+        facebookPageUrl: snapshot.facebookPageUrl,
+        facebookPhotosUrl: snapshot.facebookPhotosUrl,
+        newPhotoIds: snapshot.newPhotoIds ?? [],
+        listenerIntervalSeconds: snapshot.listenerIntervalSeconds ?? 60,
+      });
+    });
+
+    const keepaliveTimer = setInterval(() => {
+      res.write(': keepalive\n\n');
+    }, 25_000);
+
+    req.on('close', () => {
+      clearInterval(keepaliveTimer);
+      unsubscribe();
+      res.end();
+    });
+  });
+
+  app.get('/api/gallery-thumbs/:id', async (req, res) => {
+    const filePath = getSafeGalleryThumbFilePath(req.params.id);
     if (!filePath) {
       res.status(400).end();
       return;
@@ -649,6 +754,7 @@ async function startServer() {
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Church website running on http://localhost:${PORT}`);
     startAutomaticFacebookVideoSync();
+    startAutomaticFacebookGallerySync();
   });
 }
 

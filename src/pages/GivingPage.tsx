@@ -291,7 +291,7 @@ export function GivingPage() {
     : undefined;
 
   const inputBase =
-    'w-full px-3.5 py-2.5 text-sm text-[#171614] bg-white border rounded-lg transition-colors placeholder:text-[#78716C] focus:outline-none focus:ring-2 focus:ring-[#162C4E]/20 focus:border-[#162C4E]';
+    'w-full px-3.5 py-2.5 text-sm text-[#171614] bg-white border rounded-lg transition-colors placeholder:text-[#78716C] focus:outline-none focus:ring-2 focus:ring-[#162A4C]/20 focus:border-[#162A4C]';
 
   return (
     <div>
@@ -310,10 +310,10 @@ export function GivingPage() {
           aria-labelledby="popup-account-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs"
         >
-          <div className="bg-white border border-[#E4DFD5] rounded-lg max-w-lg w-full overflow-hidden shadow-2xl">
-            <div className="px-6 py-4 border-b border-[#E4DFD5] bg-[#F8F6F1] flex items-center justify-between gap-3">
+          <div className="bg-white border border-[#E2DACB] rounded-lg max-w-lg w-full overflow-hidden shadow-2xl">
+            <div className="px-6 py-4 border-b border-[#E2DACB] bg-[#FAF7F0] flex items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#846338]">
+                <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#8A6520]">
                   Transfer Destination · {selectedCategory.label}
                 </p>
                 <h2
@@ -327,16 +327,16 @@ export function GivingPage() {
                 type="button"
                 onClick={() => setShowAccountPopup(false)}
                 aria-label="Close account details popup"
-                className="w-9 h-9 rounded-lg border border-[#E4DFD5] bg-white text-[#57534E] hover:text-[#171614] hover:bg-[#EFECE5] inline-flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-lg border border-[#E2DACB] bg-white text-[#57534E] hover:text-[#171614] hover:bg-[#F2EDE2] inline-flex items-center justify-center transition-colors"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
             <div className="p-6 space-y-5">
-              <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#E4DFD5]">
+              <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#E2DACB]">
                 <span className="text-sm text-[#57534E]">Amount to Transfer</span>
-                <span className="font-mono text-xl font-semibold text-[#162C4E] tabular-nums">
+                <span className="font-mono text-xl font-semibold text-[#162A4C] tabular-nums">
                   {formatGivingAmount(parsedAmount, currency)}
                 </span>
               </div>
@@ -354,18 +354,18 @@ export function GivingPage() {
                 </div>
               </dl>
 
-              <div className="p-4 rounded-lg bg-[#F8F6F1] border border-[#E4DFD5]">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#846338]">
+              <div className="p-4 rounded-lg bg-[#FAF7F0] border border-[#E2DACB]">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#8A6520]">
                   Account Number
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
-                  <span className="font-mono text-xl sm:text-3xl font-semibold tracking-wider text-[#162C4E] tabular-nums">
+                  <span className="font-mono text-xl sm:text-3xl font-semibold tracking-wider text-[#162A4C] tabular-nums">
                     {primaryAcc.accountNumber}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleCopy('popup-acc-num', primaryAcc.accountNumber)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#162A4C] rounded-lg hover:bg-[#0F203A] transition-colors whitespace-nowrap shrink-0"
                   >
                     {copiedKey === 'popup-acc-num' ? (
                       <>
@@ -382,7 +382,7 @@ export function GivingPage() {
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-lg bg-[#EFECE5]/60 border border-[#E4DFD5] flex flex-wrap items-center justify-between gap-2">
+              <div className="p-3.5 rounded-lg bg-[#F2EDE2]/60 border border-[#E2DACB] flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-xs text-[#57534E]">Suggested Narration</p>
                   <p className="font-mono text-xs sm:text-sm font-semibold text-[#171614]">
@@ -392,7 +392,7 @@ export function GivingPage() {
                 <button
                   type="button"
                   onClick={() => handleCopy('popup-narration', narrationPreview)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5]"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#162A4C] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#F2EDE2]"
                 >
                   {copiedKey === 'popup-narration' ? 'Copied' : 'Copy'}
                 </button>
@@ -428,7 +428,7 @@ export function GivingPage() {
                     setTransferConfirmed(true);
                     void submitGivingConfirmation(true);
                   }}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] disabled:opacity-60 transition-colors whitespace-nowrap"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#162A4C] rounded-lg hover:bg-[#0F203A] disabled:opacity-60 transition-colors whitespace-nowrap"
                 >
                   {isSubmitting ? (
                     <>
@@ -445,7 +445,7 @@ export function GivingPage() {
                 <button
                   type="button"
                   onClick={() => setShowAccountPopup(false)}
-                  className="px-4 py-3 text-sm font-medium text-[#57534E] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5] transition-colors whitespace-nowrap"
+                  className="px-4 py-3 text-sm font-medium text-[#57534E] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#F2EDE2] transition-colors whitespace-nowrap"
                 >
                   Add Transfer Ref
                 </button>
@@ -460,29 +460,31 @@ export function GivingPage() {
           {/* LEFT COLUMN: Display Picture, Official Church Account & Finance Office */}
           <div className="lg:col-span-5 space-y-6">
             {/* Featured Display Picture */}
-            <figure className="bg-white border border-[#E4DFD5] rounded-lg overflow-hidden">
-              <div className="aspect-[4/3] overflow-hidden">
-                <ResilientImage
-                  src={churchConfig.giving.displayImage}
-                  alt={churchConfig.giving.displayCaption}
-                  className="w-full h-full object-cover object-center"
-                  containerClassName="w-full h-full"
-                  fallbackTitle={churchConfig.identity.name}
-                />
+            <figure>
+              <div className="gallery-mat">
+                <div className="aspect-[4/3] overflow-hidden rounded border border-[#E2DACB]">
+                  <ResilientImage
+                    src={churchConfig.giving.displayImage}
+                    alt={churchConfig.giving.displayCaption}
+                    className="w-full h-full object-cover object-center"
+                    containerClassName="w-full h-full"
+                    fallbackTitle={churchConfig.identity.name}
+                  />
+                </div>
               </div>
-              <figcaption className="px-5 py-3 text-xs font-serif italic text-[#57534E] border-t border-[#E4DFD5]">
-                Fig. · {churchConfig.giving.displayCaption}
+              <figcaption className="mt-3 text-xs font-serif italic text-[#57534E]">
+                Fig. &middot; {churchConfig.giving.displayCaption}
               </figcaption>
             </figure>
 
             {/* Official Church Bank Account Card */}
-            <div className="bg-white border border-[#E4DFD5] rounded-lg overflow-hidden">
-              <div className="px-6 py-5 border-b border-[#E4DFD5] bg-[#F8F6F1] flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#162C4E] text-white flex items-center justify-center shrink-0">
+            <div className="sanctuary-card border-t-2 border-t-[#162A4C] rounded-lg overflow-hidden">
+              <div className="px-6 py-5 border-b border-[#E2DACB] bg-[#FAF7F0] flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-[#162A4C] text-white flex items-center justify-center shrink-0">
                   <Landmark className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#846338]">
+                  <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#8A6520]">
                     Direct Bank Transfer
                   </p>
                   <h2 className="font-serif text-xl font-semibold text-[#171614]">
@@ -494,12 +496,12 @@ export function GivingPage() {
               <div className="p-6 space-y-5">
                 {loadingConfig ? (
                   <div className="py-4 text-sm text-[#57534E] flex items-center gap-2">
-                    <Loader2 className="w-4 h-4 animate-spin text-[#162C4E]" aria-hidden="true" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#162A4C]" aria-hidden="true" />
                     <span>Loading church account details...</span>
                   </div>
                 ) : (
                   <>
-                    <dl className="divide-y divide-[#E4DFD5] border-y border-[#E4DFD5] text-sm">
+                    <dl className="divide-y divide-[#E2DACB] border-y border-[#E2DACB] text-sm">
                       <div className="py-3 flex items-center justify-between gap-4">
                         <dt className="text-[#57534E]">Bank Name</dt>
                         <dd className="font-semibold text-[#171614] text-right">
@@ -522,21 +524,21 @@ export function GivingPage() {
                       )}
                     </dl>
 
-                    <div className="p-4 rounded-lg bg-[#F8F6F1] border border-[#E4DFD5]">
-                      <p className="text-xs font-medium uppercase tracking-wider text-[#846338]">
+                    <div className="p-4 rounded-lg bg-[#FAF7F0] border border-[#E2DACB]">
+                      <p className="text-xs font-medium uppercase tracking-wider text-[#8A6520]">
                         Account Number
                       </p>
                       <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
                         <span
                           data-testid="primary-account-number"
-                          className="font-mono text-xl sm:text-3xl font-semibold tracking-wider text-[#162C4E] tabular-nums"
+                          className="font-mono text-xl sm:text-3xl font-semibold tracking-wider text-[#162A4C] tabular-nums"
                         >
                           {primaryAcc.accountNumber}
                         </span>
                         <button
                           type="button"
                           onClick={() => handleCopy('primary-num', primaryAcc.accountNumber)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#162A4C] rounded-lg hover:bg-[#0F203A] transition-colors whitespace-nowrap shrink-0"
                         >
                           {copiedKey === 'primary-num' ? (
                             <>
@@ -556,7 +558,7 @@ export function GivingPage() {
                     <button
                       type="button"
                       onClick={() => handleCopy('full-details', fullCopyText)}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5] transition-colors whitespace-nowrap"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-medium text-[#162A4C] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#F2EDE2] transition-colors whitespace-nowrap"
                     >
                       {copiedKey === 'full-details' ? (
                         <>
@@ -572,11 +574,11 @@ export function GivingPage() {
                     </button>
 
                     {config.secondaryAccount && (
-                      <div className="pt-4 border-t border-[#E4DFD5] space-y-2.5">
-                        <p className="text-xs font-medium uppercase tracking-wider text-[#846338]">
+                      <div className="pt-4 border-t border-[#E2DACB] space-y-2.5">
+                        <p className="text-xs font-medium uppercase tracking-wider text-[#8A6520]">
                           {config.secondaryAccount.label}
                         </p>
-                        <div className="p-3.5 rounded-lg bg-[#F8F6F1] border border-[#E4DFD5] flex items-center justify-between gap-3">
+                        <div className="p-3.5 rounded-lg bg-[#FAF7F0] border border-[#E2DACB] flex items-center justify-between gap-3">
                           <div className="min-w-0">
                             <p className="text-xs text-[#57534E]">
                               {config.secondaryAccount.bankName} &middot;{' '}
@@ -591,7 +593,7 @@ export function GivingPage() {
                             onClick={() =>
                               handleCopy('sec-num', config.secondaryAccount?.accountNumber || '')
                             }
-                            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5] whitespace-nowrap shrink-0"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#162A4C] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#F2EDE2] whitespace-nowrap shrink-0"
                           >
                             {copiedKey === 'sec-num' ? (
                               <>
@@ -618,15 +620,15 @@ export function GivingPage() {
             </div>
 
             {/* Scripture, Email & WhatsApp Confirmation Card */}
-            <div className="p-6 rounded-lg border border-[#E4DFD5] bg-[#EFECE5]/60 space-y-4">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#846338]">
+            <div className="p-6 rounded-lg border border-[#E2DACB] bg-[#F2EDE2]/60 space-y-4">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8A6520]">
                 Word on Stewardship
               </p>
-              <blockquote className="py-3 border-y border-[#E4DFD5]">
+              <blockquote className="py-3 border-y border-[#E2DACB]">
                 <p className="font-serif italic text-base text-[#171614] leading-relaxed">
                   &ldquo;{churchConfig.giving.scriptureQuote}&rdquo;
                 </p>
-                <footer className="mt-1.5 text-xs font-medium text-[#846338]">
+                <footer className="mt-1.5 text-xs font-medium text-[#8A6520]">
                   {churchConfig.giving.scriptureReference}
                 </footer>
               </blockquote>
@@ -644,7 +646,7 @@ export function GivingPage() {
                   </a>
                   <a
                     href={`mailto:${churchConfig.contact.email}`}
-                    className="inline-flex items-center gap-1.5 font-medium text-[#162C4E] hover:underline"
+                    className="inline-flex items-center gap-1.5 font-medium text-[#162A4C] hover:underline"
                   >
                     <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Email: {churchConfig.contact.email}</span>
@@ -661,7 +663,7 @@ export function GivingPage() {
                 ref={receiptRef}
                 role="status"
                 aria-live="polite"
-                className="scroll-mt-24 bg-white border border-[#E4DFD5] rounded-lg p-6 sm:p-8 space-y-6"
+                className="scroll-mt-24 bg-white border border-[#E2DACB] rounded-lg p-6 sm:p-8 space-y-6"
               >
                 <div className="flex items-start gap-3.5">
                   <CheckCircle2
@@ -669,7 +671,7 @@ export function GivingPage() {
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#846338]">
+                    <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8A6520]">
                       Giving Confirmation Receipt
                     </p>
                     <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#171614] mt-1">
@@ -684,10 +686,10 @@ export function GivingPage() {
                   </div>
                 </div>
 
-                <dl className="divide-y divide-[#E4DFD5] border-y border-[#E4DFD5] text-sm">
+                <dl className="divide-y divide-[#E2DACB] border-y border-[#E2DACB] text-sm">
                   <div className="py-3 flex items-center justify-between gap-4">
                     <dt className="text-[#57534E]">Reference Number</dt>
-                    <dd className="font-mono font-semibold text-[#162C4E] tabular-nums">
+                    <dd className="font-mono font-semibold text-[#162A4C] tabular-nums">
                       {receipt.id}
                     </dd>
                   </div>
@@ -751,7 +753,7 @@ export function GivingPage() {
                     {receiptMailHref && (
                       <a
                         href={receiptMailHref}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#F8F6F1] transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#162A4C] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#FAF7F0] transition-colors whitespace-nowrap"
                       >
                         <Mail className="w-4 h-4" aria-hidden="true" />
                         <span>
@@ -768,7 +770,7 @@ export function GivingPage() {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#171614] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#171614] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#F2EDE2] transition-colors whitespace-nowrap"
                   >
                     <Printer className="w-4 h-4" aria-hidden="true" />
                     <span>Print Receipt</span>
@@ -776,23 +778,23 @@ export function GivingPage() {
                   <button
                     type="button"
                     onClick={resetGivingFlow}
-                    className="inline-flex items-center px-4 py-2.5 text-sm font-medium text-[#162C4E] hover:underline whitespace-nowrap"
+                    className="inline-flex items-center px-4 py-2.5 text-sm font-medium text-[#162A4C] hover:underline whitespace-nowrap"
                   >
                     Give Another Tithe or Offering
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="bg-white border border-[#E4DFD5] rounded-lg overflow-hidden">
+              <div className="sanctuary-card border-t-2 border-t-[#8A6520] rounded-lg overflow-hidden">
                 {/* Step Progress Bar */}
-                <div className="px-6 py-4 border-b border-[#E4DFD5] bg-[#F8F6F1] flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-1 p-1 bg-[#EFECE5] rounded-lg">
+                <div className="px-6 py-4 border-b border-[#E2DACB] bg-[#FAF7F0] flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-1 p-1 bg-[#F2EDE2] rounded-lg">
                     <button
                       type="button"
                       onClick={() => setStep(1)}
                       className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                         step === 1
-                          ? 'bg-white text-[#162C4E] shadow-sm'
+                          ? 'bg-white text-[#162A4C] shadow-sm'
                           : 'text-[#57534E] hover:text-[#171614]'
                       }`}
                     >
@@ -803,7 +805,7 @@ export function GivingPage() {
                       onClick={handleProceedToDonate}
                       className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                         step === 2
-                          ? 'bg-white text-[#162C4E] shadow-sm'
+                          ? 'bg-white text-[#162A4C] shadow-sm'
                           : 'text-[#57534E] hover:text-[#171614]'
                       }`}
                     >
@@ -842,7 +844,7 @@ export function GivingPage() {
                   {step === 1 && (
                     <div className="space-y-6">
                       <div>
-                        <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#846338]">
+                        <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8A6520]">
                           Step 1 · Tithe, Offering &amp; Donor Details
                         </p>
                         <h2 className="font-serif text-2xl font-semibold text-[#171614] mt-1">
@@ -869,8 +871,8 @@ export function GivingPage() {
                                 onClick={() => setCategory(item.id)}
                                 className={`text-left p-3.5 rounded-lg border transition-colors ${
                                   selected
-                                    ? 'border-[#162C4E] bg-[#F8FAFC] ring-1 ring-[#162C4E]'
-                                    : 'border-[#E4DFD5] bg-white hover:bg-[#F8F6F1]'
+                                    ? 'border-[#162A4C] bg-[#F8FAFC] ring-1 ring-[#162A4C]'
+                                    : 'border-[#E2DACB] bg-white hover:bg-[#FAF7F0]'
                                 }`}
                               >
                                 <div className="flex items-center justify-between gap-2">
@@ -879,7 +881,7 @@ export function GivingPage() {
                                   </span>
                                   {selected && (
                                     <Check
-                                      className="w-4 h-4 text-[#162C4E] shrink-0"
+                                      className="w-4 h-4 text-[#162A4C] shrink-0"
                                       aria-hidden="true"
                                     />
                                   )}
@@ -924,13 +926,13 @@ export function GivingPage() {
                           <span className="block text-sm font-medium text-[#171614] mb-1.5">
                             Frequency
                           </span>
-                          <div className="grid grid-cols-2 gap-1 p-1 bg-[#EFECE5] rounded-lg">
+                          <div className="grid grid-cols-2 gap-1 p-1 bg-[#F2EDE2] rounded-lg">
                             <button
                               type="button"
                               onClick={() => setFrequency('one_time')}
                               className={`py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                                 frequency === 'one_time'
-                                  ? 'bg-white text-[#162C4E] shadow-sm'
+                                  ? 'bg-white text-[#162A4C] shadow-sm'
                                   : 'text-[#57534E] hover:text-[#171614]'
                               }`}
                             >
@@ -941,7 +943,7 @@ export function GivingPage() {
                               onClick={() => setFrequency('monthly')}
                               className={`py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                                 frequency === 'monthly'
-                                  ? 'bg-white text-[#162C4E] shadow-sm'
+                                  ? 'bg-white text-[#162A4C] shadow-sm'
                                   : 'text-[#57534E] hover:text-[#171614]'
                               }`}
                             >
@@ -974,8 +976,8 @@ export function GivingPage() {
                                 }}
                                 className={`py-2 px-2 text-xs font-medium rounded-lg border tabular-nums transition-colors whitespace-nowrap ${
                                   active
-                                    ? 'bg-[#162C4E] text-white border-[#162C4E]'
-                                    : 'bg-[#F8F6F1] text-[#171614] border-[#E4DFD5] hover:bg-[#EFECE5]'
+                                    ? 'bg-[#162A4C] text-white border-[#162A4C]'
+                                    : 'bg-[#FAF7F0] text-[#171614] border-[#E2DACB] hover:bg-[#F2EDE2]'
                                 }`}
                               >
                                 {formatGivingAmount(preset, currency)}
@@ -1008,7 +1010,7 @@ export function GivingPage() {
                       </div>
 
                       {/* Real Name & Email */}
-                      <div className="pt-2 border-t border-[#E4DFD5] space-y-4">
+                      <div className="pt-2 border-t border-[#E2DACB] space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <h3 className="text-sm font-semibold text-[#171614]">
                             Your Name &amp; Contact Information
@@ -1025,7 +1027,7 @@ export function GivingPage() {
                                   email: '',
                                 }));
                               }}
-                              className="h-4 w-4 rounded border-[#D6CFC3] text-[#162C4E]"
+                              className="h-4 w-4 rounded border-[#D6CFC3] text-[#162A4C]"
                             />
                             <span>Give anonymously</span>
                           </label>
@@ -1151,7 +1153,7 @@ export function GivingPage() {
                         <button
                           type="button"
                           onClick={handleProceedToDonate}
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] transition-colors whitespace-nowrap"
+                          className="w-full sm:w-auto btn-sanctuary min-h-[44px] px-6 py-3 text-sm whitespace-nowrap"
                         >
                           <span>Donate &amp; View Account Details</span>
                           <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -1165,7 +1167,7 @@ export function GivingPage() {
                     <div className="space-y-6">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#846338]">
+                          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8A6520]">
                             Step 2 · Complete Bank Transfer
                           </p>
                           <h2 className="font-serif text-2xl font-semibold text-[#171614] mt-1">
@@ -1175,28 +1177,28 @@ export function GivingPage() {
                         <button
                           type="button"
                           onClick={() => setShowAccountPopup(true)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#162C4E] bg-[#F8F6F1] border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5] whitespace-nowrap"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#162A4C] bg-[#FAF7F0] border border-[#D6CFC3] rounded-lg hover:bg-[#F2EDE2] whitespace-nowrap"
                         >
                           <Landmark className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Pop Up Account Details</span>
                         </button>
                       </div>
 
-                      <div className="p-5 rounded-lg bg-[#F8F6F1] border border-[#E4DFD5] space-y-4">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#E4DFD5]">
+                      <div className="p-5 rounded-lg bg-[#FAF7F0] border border-[#E2DACB] space-y-4">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#E2DACB]">
                           <div>
                             <p className="text-xs text-[#57534E]">
                               {selectedCategory.label} &middot;{' '}
                               {frequency === 'monthly' ? 'Monthly Covenant' : 'One-Time'}
                             </p>
-                            <p className="font-mono text-2xl font-semibold text-[#162C4E] tabular-nums mt-0.5">
+                            <p className="font-mono text-2xl font-semibold text-[#162A4C] tabular-nums mt-0.5">
                               {formatGivingAmount(parsedAmount, currency)}
                             </p>
                           </div>
                           <button
                             type="button"
                             onClick={() => setStep(1)}
-                            className="text-xs font-medium text-[#162C4E] hover:underline"
+                            className="text-xs font-medium text-[#162A4C] hover:underline"
                           >
                             Edit Details
                           </button>
@@ -1205,7 +1207,7 @@ export function GivingPage() {
                         <div className="space-y-2.5 text-sm">
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-[#57534E] flex items-center gap-1.5">
-                              <Building2 className="w-4 h-4 text-[#162C4E]" aria-hidden="true" />
+                              <Building2 className="w-4 h-4 text-[#162A4C]" aria-hidden="true" />
                               <span>Bank Name:</span>
                             </span>
                             <span className="font-semibold text-[#171614]">
@@ -1221,13 +1223,13 @@ export function GivingPage() {
                           <div className="flex items-center justify-between gap-2 pt-1">
                             <span className="text-[#57534E]">Account Number:</span>
                             <span className="inline-flex items-center gap-2">
-                              <span className="font-mono text-base font-semibold text-[#162C4E] tabular-nums">
+                              <span className="font-mono text-base font-semibold text-[#162A4C] tabular-nums">
                                 {primaryAcc.accountNumber}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => handleCopy('step2-acc', primaryAcc.accountNumber)}
-                                className="px-2.5 py-1 text-xs font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#EFECE5]"
+                                className="px-2.5 py-1 text-xs font-medium text-[#162A4C] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#F2EDE2]"
                               >
                                 {copiedKey === 'step2-acc' ? 'Copied' : 'Copy'}
                               </button>
@@ -1235,7 +1237,7 @@ export function GivingPage() {
                           </div>
                         </div>
 
-                        <div className="pt-3 border-t border-[#E4DFD5] flex flex-wrap items-center justify-between gap-2">
+                        <div className="pt-3 border-t border-[#E2DACB] flex flex-wrap items-center justify-between gap-2">
                           <div>
                             <p className="text-xs text-[#57534E]">Recommended Bank Narration</p>
                             <p className="font-mono text-xs sm:text-sm font-semibold text-[#171614] mt-0.5">
@@ -1245,7 +1247,7 @@ export function GivingPage() {
                           <button
                             type="button"
                             onClick={() => handleCopy('narration', narrationPreview)}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#162C4E] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5] whitespace-nowrap"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#162A4C] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#F2EDE2] whitespace-nowrap"
                           >
                             {copiedKey === 'narration' ? (
                               <>
@@ -1315,7 +1317,7 @@ export function GivingPage() {
                               }
                             }}
                             aria-invalid={Boolean(formErrors.transferConfirmed)}
-                            className="mt-1 h-4 w-4 rounded border-[#D6CFC3] text-[#162C4E] focus:ring-[#162C4E]"
+                            className="mt-1 h-4 w-4 rounded border-[#D6CFC3] text-[#162A4C] focus:ring-[#162A4C]"
                           />
                           <span className="text-sm text-[#57534E] leading-snug">
                             I have completed this bank transfer for{' '}
@@ -1333,9 +1335,9 @@ export function GivingPage() {
                         )}
                       </div>
 
-                      <div className="p-3.5 rounded-lg bg-[#EFECE5]/60 flex items-start gap-2.5 text-xs text-[#57534E]">
+                      <div className="p-3.5 rounded-lg bg-[#F2EDE2]/60 flex items-start gap-2.5 text-xs text-[#57534E]">
                         <ShieldCheck
-                          className="w-4 h-4 text-[#162C4E] shrink-0 mt-0.5"
+                          className="w-4 h-4 text-[#162A4C] shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span>
@@ -1348,14 +1350,14 @@ export function GivingPage() {
                         <button
                           type="button"
                           onClick={() => setStep(1)}
-                          className="px-4 py-2.5 text-sm font-medium text-[#57534E] border border-[#D6CFC3] rounded-lg hover:bg-[#EFECE5] transition-colors whitespace-nowrap"
+                          className="px-4 py-2.5 text-sm font-medium text-[#57534E] border border-[#D6CFC3] rounded-lg hover:bg-[#F2EDE2] transition-colors whitespace-nowrap"
                         >
                           Back
                         </button>
                         <button
                           type="submit"
                           disabled={isSubmitting}
-                          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] disabled:opacity-60 transition-colors whitespace-nowrap"
+                          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#162A4C] rounded-lg hover:bg-[#0F203A] disabled:opacity-60 transition-colors whitespace-nowrap"
                         >
                           {isSubmitting && (
                             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />

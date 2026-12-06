@@ -88,7 +88,7 @@ export function VideosPage() {
       <section className="py-12 sm:py-16">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
           {/* Ranking Tabs & Sync Controls */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E4DFD5]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E2DACB]">
             <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Video ranking order">
               {SORT_OPTIONS.map((option) => (
                 <button
@@ -99,8 +99,8 @@ export function VideosPage() {
                   onClick={() => setSortMode(option.id)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                     sortMode === option.id
-                      ? 'bg-[#162C4E] text-white'
-                      : 'bg-white border border-[#E4DFD5] text-[#57534E] hover:bg-[#EFECE5]'
+                      ? 'bg-[#162A4C] text-white'
+                      : 'bg-white border border-[#E2DACB] text-[#57534E] hover:bg-[#F2EDE2]'
                   }`}
                 >
                   {option.label}
@@ -114,7 +114,7 @@ export function VideosPage() {
                 type="button"
                 onClick={() => void syncNow()}
                 disabled={syncing}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-[#162C4E] bg-white border border-[#D6CFC3] hover:bg-[#EFECE5] disabled:opacity-60 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-[#162A4C] bg-white border border-[#D6CFC3] hover:bg-[#F2EDE2] disabled:opacity-60 transition-colors whitespace-nowrap"
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`}
@@ -126,7 +126,7 @@ export function VideosPage() {
                 href={facebookVideosUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#162C4E] hover:underline whitespace-nowrap"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#162A4C] hover:underline whitespace-nowrap"
               >
                 <span>Open on Facebook</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -137,7 +137,7 @@ export function VideosPage() {
           {newVideoIds.length > 0 && (
             <div
               role="status"
-              className="p-4 rounded-lg border border-[#C6BEB0] bg-[#EFECE5] text-sm text-[#171614] flex flex-wrap items-center justify-between gap-3"
+              className="p-4 rounded-lg border border-[#C6BEB0] bg-[#F2EDE2] text-sm text-[#171614] flex flex-wrap items-center justify-between gap-3"
             >
               <span>
                 <strong>{newVideoIds.length}</strong> new church{' '}
@@ -151,7 +151,7 @@ export function VideosPage() {
                   setAutoPlayActive(true);
                   setSearchParams({ v: newVideoIds[0] });
                 }}
-                className="text-xs font-semibold text-[#162C4E] hover:underline whitespace-nowrap"
+                className="text-xs font-semibold text-[#162A4C] hover:underline whitespace-nowrap"
               >
                 Watch newest upload
               </button>
@@ -167,14 +167,14 @@ export function VideosPage() {
             </div>
           )}
 
-          {/* Featured Player for Selected / #1 Ranked Video */}
+          {/* Featured Cinema Player for Selected / #1 Ranked Video */}
           {loading ? (
-            <div className="bg-white border border-[#E4DFD5] rounded-lg p-10 text-center text-sm text-[#57534E]">
+            <div className="sanctuary-card rounded-lg p-10 text-center text-sm text-[#57534E]">
               Loading latest sermons and videos from God&rsquo;s Palace Evangelical Ministry Worldwide...
             </div>
           ) : activeVideo ? (
-            <div className="bg-white border border-[#E4DFD5] rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-7 bg-[#0B111C] flex items-center justify-center">
+            <div className="bg-[#151A25] text-[#FAF7F0] border border-[#252B3B] rounded-lg overflow-hidden shadow-[0_26px_64px_-24px_rgba(8,16,28,0.65)] grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-7 bg-[#060B13] flex items-center justify-center">
                 <div className="w-full">
                   <FacebookVideoPlayer
                     video={activeVideo}
@@ -185,11 +185,13 @@ export function VideosPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-white/10">
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#846338] tabular-nums">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#DFC284] tabular-nums">
                     <span>Rank #{activeRank}</span>
-                    <span aria-hidden="true">&middot;</span>
+                    <span aria-hidden="true" className="text-[#57534E]">
+                      &middot;
+                    </span>
                     <span>
                       {sortMode === 'latest'
                         ? 'Latest Message'
@@ -197,11 +199,13 @@ export function VideosPage() {
                           ? 'Top Viewed'
                           : 'Featured Length'}
                     </span>
-                    <span aria-hidden="true">&middot;</span>
+                    <span aria-hidden="true" className="text-[#57534E]">
+                      &middot;
+                    </span>
                     <span>{activeVideo.publishedText}</span>
                   </div>
 
-                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#171614] mt-2 leading-snug">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#FAF7F0] mt-2.5 leading-snug tracking-[0.005em]">
                     {activeVideo.title}
                   </h2>
 
@@ -210,40 +214,40 @@ export function VideosPage() {
                     !/^god'?s palace evangelical ministry worldwide'?s video$/i.test(
                       activeVideo.originalTitle,
                     ) && (
-                      <p className="mt-3 text-sm text-[#57534E] leading-relaxed line-clamp-3">
+                      <p className="mt-3 text-sm text-[#D6D3CD] leading-relaxed line-clamp-3">
                         {activeVideo.originalTitle}
                       </p>
                     )}
 
-                  <div className="mt-5 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[#57534E] tabular-nums">
+                  <div className="mt-5 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[#D6D3CD] tabular-nums">
                     <span className="inline-flex items-center gap-1.5">
-                      <Clock className="w-4 h-4 text-[#162C4E]" aria-hidden="true" />
+                      <Clock className="w-4 h-4 text-[#DFC284]" aria-hidden="true" />
                       {activeVideo.durationText}
                     </span>
                     {activeVideo.viewsCount > 0 && (
                       <span className="inline-flex items-center gap-1.5">
-                        <Eye className="w-4 h-4 text-[#162C4E]" aria-hidden="true" />
+                        <Eye className="w-4 h-4 text-[#DFC284]" aria-hidden="true" />
                         {activeVideo.viewsCount.toLocaleString()} views
                       </span>
                     )}
                     {activeVideo.reactionsCount > 0 && (
                       <span className="inline-flex items-center gap-1.5">
-                        <Heart className="w-4 h-4 text-[#846338]" aria-hidden="true" />
+                        <Heart className="w-4 h-4 text-[#DFC284]" aria-hidden="true" />
                         {activeVideo.reactionsCount.toLocaleString()} reactions
                       </span>
                     )}
                   </div>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-[#E4DFD5] flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs text-[#78716C]">
+                <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-xs text-[#A8A29E]">
                     Posted by {churchConfig.identity.shortName} on Facebook
                   </span>
                   <a
                     href={activeVideo.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#162C4E] rounded-lg hover:bg-[#0F203A] transition-colors whitespace-nowrap"
+                    className="btn-ivory px-4 py-2 text-xs whitespace-nowrap"
                   >
                     <span>Watch on Facebook</span>
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -258,7 +262,7 @@ export function VideosPage() {
             <div>
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
                 <div>
-                  <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#846338]">
+                  <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8A6520]">
                     Ranked Video Archive
                   </p>
                   <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#171614] mt-1">
@@ -281,10 +285,8 @@ export function VideosPage() {
                   return (
                     <article
                       key={video.id}
-                      className={`bg-white rounded-lg border overflow-hidden flex flex-col justify-between transition-colors ${
-                        isSelected
-                          ? 'border-[#162C4E] ring-1 ring-[#162C4E]'
-                          : 'border-[#E4DFD5] hover:border-[#C6BEB0]'
+                      className={`sanctuary-card rounded-lg overflow-hidden flex flex-col justify-between ${
+                        isSelected ? '!border-[#162A4C] ring-1 ring-[#162A4C]' : ''
                       }`}
                     >
                       <div>
@@ -303,24 +305,24 @@ export function VideosPage() {
                             src={video.thumbnailUrl || getBundledVideoThumbnail(video.id)}
                             fallbackSrc={getBundledVideoThumbnail(video.id)}
                             alt={video.title}
-                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                            className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                             containerClassName="w-full h-full"
                           />
                           <div
                             aria-hidden="true"
                             className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
                           />
-                          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#162C4E] text-white text-xs font-semibold tabular-nums">
+                          <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#10141D]/90 text-[#FAF7F0] text-xs font-mono font-semibold tabular-nums">
                             #{rank}
                           </span>
-                          <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-white text-xs font-medium tabular-nums">
+                          <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-white text-xs font-mono font-medium tabular-nums">
                             {video.durationText}
                           </span>
                           <span
                             aria-hidden="true"
                             className="absolute inset-0 flex items-center justify-center"
                           >
-                            <span className="w-11 h-11 rounded-full bg-white/90 text-[#162C4E] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                            <span className="w-12 h-12 rounded-full bg-white/95 text-[#162A4C] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
                               <Play className="w-5 h-5 fill-current ml-0.5" />
                             </span>
                           </span>
@@ -328,7 +330,7 @@ export function VideosPage() {
 
                         <div className="p-5">
                           <div className="flex flex-wrap items-center gap-2 text-xs text-[#78716C] tabular-nums">
-                            <span className="font-medium text-[#846338]">
+                            <span className="font-medium text-[#8A6520]">
                               {video.publishedText}
                             </span>
                             {video.viewsCount > 0 && (
@@ -351,7 +353,7 @@ export function VideosPage() {
                         </div>
                       </div>
 
-                      <div className="px-5 pb-4 pt-3 border-t border-[#E4DFD5] flex items-center justify-between gap-3">
+                      <div className="px-5 pb-4 pt-3 border-t border-[#E2DACB] flex items-center justify-between gap-3">
                         <button
                           type="button"
                           onClick={() => {
@@ -360,7 +362,7 @@ export function VideosPage() {
                             setSearchParams({ v: video.id });
                             window.scrollTo({ top: 180, behavior: 'smooth' });
                           }}
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#162C4E] hover:underline"
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#162A4C] hover:underline"
                         >
                           <Video className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>
@@ -375,7 +377,7 @@ export function VideosPage() {
                           href={video.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs text-[#57534E] hover:text-[#162C4E]"
+                          className="inline-flex items-center gap-1 text-xs text-[#57534E] hover:text-[#162A4C]"
                         >
                           <span>Facebook</span>
                           <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -389,9 +391,9 @@ export function VideosPage() {
           )}
 
           {/* Direct Facebook Page Timeline Embed */}
-          <div className="bg-white border border-[#E4DFD5] rounded-lg p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="sanctuary-card rounded-lg p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-xl">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#846338]">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8A6520]">
                 Official Facebook Connection
               </p>
               <h2 className="font-serif text-2xl font-semibold text-[#171614] mt-1">
@@ -406,7 +408,7 @@ export function VideosPage() {
                 <button
                   type="button"
                   onClick={() => setShowLiveFeedFrame((prev) => !prev)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#162C4E] bg-[#EFECE5] rounded-lg hover:bg-[#E7E2D8] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#162A4C] bg-[#F2EDE2] rounded-md hover:bg-[#E7E2D8] transition-colors"
                 >
                   <Flame className="w-4 h-4" aria-hidden="true" />
                   <span>{showLiveFeedFrame ? 'Hide Live Timeline' : 'Open Live Facebook Timeline'}</span>
@@ -415,7 +417,7 @@ export function VideosPage() {
                   href={facebookPageUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-[#171614] border border-[#D6CFC3] rounded-lg hover:bg-[#F8F6F1] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-[#171614] border border-[#D6CFC3] rounded-md hover:bg-[#FAF7F0] transition-colors"
                 >
                   <span>Visit Facebook Page</span>
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -424,7 +426,7 @@ export function VideosPage() {
             </div>
 
             {showLiveFeedFrame && (
-              <div className="w-full lg:w-[500px] shrink-0 overflow-hidden rounded-lg border border-[#E4DFD5] bg-[#F8F6F1]">
+              <div className="w-full lg:w-[500px] shrink-0 overflow-hidden rounded-lg border border-[#E2DACB] bg-[#FAF7F0]">
                 <iframe
                   src={pagePluginUrl}
                   title="God's Palace Evangelical Ministry Worldwide Facebook Timeline"

@@ -181,11 +181,10 @@ export function HomePage() {
               <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#8A6520]">
                 Tithes &amp; Offerings
               </p>
-              <p className="font-mono text-base font-semibold text-[#162A4C] mt-1 tabular-nums">
-                {givingConfig?.primaryAccount.bankName || churchConfig.giving.bankName} &middot;{' '}
-                {givingConfig?.primaryAccount.accountNumber || churchConfig.giving.accountNumber}
+              <p className="font-serif text-lg font-semibold text-[#171614] mt-1 group-hover:text-[#162A4C] transition-colors">
+                Kingdom Giving &amp; Partnership
               </p>
-              <p className="text-xs text-[#57534E] mt-0.5">Direct transfer &amp; confirmation</p>
+              <p className="text-xs text-[#57534E] mt-0.5">Click to view account details &amp; give</p>
             </Link>
 
             <Link
@@ -780,17 +779,7 @@ export function HomePage() {
                   Remit your tithes, offerings, thanksgiving, and sanctuary support directly
                   to the church account and confirm your transfer online.
                 </p>
-                {givingConfig?.isConfigured && (
-                  <div className="mt-4 pt-3 border-t border-[#E2DACB] text-xs space-y-0.5">
-                    <p className="font-medium text-[#57534E]">
-                      {givingConfig.primaryAccount.bankName} &middot;{' '}
-                      {givingConfig.primaryAccount.accountName}
-                    </p>
-                    <p className="font-mono text-base font-semibold text-[#162A4C] tabular-nums">
-                      {givingConfig.primaryAccount.accountNumber}
-                    </p>
-                  </div>
-                )}
+
               </div>
               <div className="mt-7">
                 <Link

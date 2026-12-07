@@ -358,51 +358,33 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-              <figure className="h-full flex flex-col">
-                <div className="gallery-mat flex-1 flex flex-col">
-                  <div className="flex-1 overflow-hidden rounded border border-[#E2DACB] aspect-[4/3] lg:aspect-auto min-h-[280px]">
-                    <ResilientImage
-                      src={CHURCH_MEDIA.worshipChoir}
-                      alt="God's Palace Evangelical Ministry Worldwide sanctuary choir leading worship in white and royal blue uniforms"
-                      className="w-full h-full object-cover object-top"
-                      containerClassName="w-full h-full"
-                    />
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {featuredMinistries.map((ministry) => (
+              <Link
+                key={ministry.id}
+                to="/ministries"
+                className="sanctuary-card rounded-lg p-6 hover:border-[#162A4C]/35 transition-colors flex items-start gap-4 group bg-white"
+              >
+                <div className="w-11 h-11 rounded-md bg-[#FAF7F0] border border-[#E2DACB] text-[#162A4C] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#162A4C]/35 transition-colors">
+                  <MinistryIcon icon={ministry.icon} className="w-5 h-5" />
                 </div>
-                <figcaption className="mt-3.5 font-serif italic text-sm text-[#57534E]">
-                  Fig. 3 &mdash; Sanctuary Choir &amp; Worship Band ministering during Sunday celebration.
-                </figcaption>
-              </figure>
-            </div>
-
-            <div className="lg:col-span-7 divide-y divide-[#E2DACB] border-y border-[#E2DACB]">
-              {featuredMinistries.map((ministry) => (
-                <Link
-                  key={ministry.id}
-                  to="/ministries"
-                  className="py-5 first:pt-4 last:pb-4 px-3 -mx-3 rounded-md hover:bg-white/80 transition-colors flex items-start gap-4 group"
-                >
-                  <div className="w-10 h-10 rounded-md bg-white border border-[#E2DACB] text-[#162A4C] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs group-hover:border-[#162A4C]/35 transition-colors">
-                    <MinistryIcon icon={ministry.icon} className="w-5 h-5" />
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-serif text-2xl font-semibold text-[#171614] group-hover:text-[#162A4C] transition-colors">
+                      {ministry.name}
+                    </h3>
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-serif text-2xl font-semibold text-[#171614] group-hover:text-[#162A4C] transition-colors">
-                        {ministry.name}
-                      </h3>
-                      {ministry.schedule && (
-                        <span className="text-xs text-[#78716C] tabular-nums">{ministry.schedule}</span>
-                      )}
-                    </div>
-                    <p className="mt-1.5 text-sm text-[#57534E] leading-relaxed">
-                      {ministry.description}
+                  {ministry.schedule && (
+                    <p className="text-xs text-[#8A6520] font-medium mt-1 tabular-nums">
+                      {ministry.schedule}
                     </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
+                  )}
+                  <p className="mt-2 text-sm text-[#57534E] leading-relaxed">
+                    {ministry.description}
+                  </p>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -648,7 +630,7 @@ export function HomePage() {
                 </div>
               </div>
               <figcaption className="mt-3.5 font-serif italic text-sm text-[#57534E]">
-                Fig. 6 &mdash; Worshippers and families gathered in the sanctuary along Federal Polytechnic Ukana Annex Campus Road.
+                Fig. 2 &mdash; Worshippers and families gathered in the sanctuary along Federal Polytechnic Ukana Annex Campus Road.
               </figcaption>
             </figure>
 

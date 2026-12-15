@@ -223,7 +223,9 @@ export function RegisterPage() {
                       <dd className="text-[#171614] font-medium">
                         {churchConfig.contact.fullAddress}
                       </dd>
-                      <dd className="text-[#57534E] tabular-nums">{churchConfig.contact.phone}</dd>
+                      <dd className="text-[#57534E] tabular-nums">
+                        {churchConfig.contact.phone} (Call &amp; WhatsApp)
+                      </dd>
                     </div>
                     <div className="py-3 space-y-0.5">
                       <dt className="text-[11px] font-semibold uppercase tracking-wider text-[#8A6520]">

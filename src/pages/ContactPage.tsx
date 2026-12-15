@@ -83,7 +83,7 @@ export function ContactPage() {
                       Nigeria Phone &amp; Official WhatsApp
                     </p>
                     <a
-                      href={`tel:${churchConfig.contact.phone.replace(/[^\d+]/g, '')}`}
+                      href={churchConfig.contact.phoneHref}
                       className="font-medium text-[#171614] hover:text-[#162A4C]"
                     >
                       {churchConfig.contact.phone}
@@ -97,10 +97,10 @@ export function ContactPage() {
                   href={whatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors whitespace-nowrap tabular-nums"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                  <span>Message on WhatsApp</span>
+                  <span>Message on WhatsApp ({churchConfig.contact.whatsappDisplay})</span>
                 </a>
               </div>
             </div>

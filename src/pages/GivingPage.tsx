@@ -1119,7 +1119,7 @@ export function GivingPage() {
                                   setFormErrors((prev) => ({ ...prev, phone: '' }));
                                 }
                               }}
-                              placeholder="+234 813 695 8098"
+                              placeholder="08136958098"
                               className={`${inputBase} ${
                                 formErrors.phone ? 'border-[#991B1B]' : 'border-[#D6CFC3]'
                               }`}

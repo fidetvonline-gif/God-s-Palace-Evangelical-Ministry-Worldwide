@@ -68,6 +68,7 @@ export interface InternationalPresenceItem {
   registeredDate?: string;
   address?: string;
   phone?: string;
+  phoneHref?: string;
   email: string;
   summary: string;
 }
@@ -111,7 +112,8 @@ export const churchConfig = {
     cityStateZip: 'Ikot Anwa (Ukana Ikot Ntuen), Essien Udim LGA, Akwa Ibom State, Nigeria',
     fullAddress:
       'Federal Polytechnic Ukana Annex Campus Road, Ikot Anwa (Ukana Ikot Ntuen), Essien Udim LGA, Akwa Ibom State, Nigeria',
-    phone: '+234 813 695 8098',
+    phone: '08136958098',
+    phoneHref: 'tel:+2348136958098',
     canadaAddressLine1: '15370 Danby Rd',
     canadaCityStateZip: 'Georgetown ON L7G 0N2, Canada',
     canadaAddress: '15370 Danby Rd, Georgetown ON L7G 0N2, Canada',
@@ -119,7 +121,7 @@ export const churchConfig = {
     email: 'gpemww@gmail.com',
     prayerEmail: 'gpemww@gmail.com',
     whatsappNumber: '+2348136958098',
-    whatsappDisplay: '+234 813 695 8098',
+    whatsappDisplay: '08136958098',
     whatsappPrefill:
       "Hello God's Palace Evangelical Ministry Worldwide (GPEMWW), I would like to connect with the church.",
     officeHours: 'Nigeria & Canada Offices · Call, Email, or WhatsApp',
@@ -398,7 +400,7 @@ export const churchConfig = {
       description:
         'Building godly character, biblical wisdom, and strong Christian fellowship among youths and polytechnic students.',
       schedule: 'Weekly Fellowship & Thursday Bible Study (4:00 PM)',
-      contactInfo: 'Call or WhatsApp +234 813 695 8098',
+      contactInfo: 'Call or WhatsApp 08136958098',
       image: CHURCH_MEDIA.worshipBand,
       featured: true,
     },
@@ -455,7 +457,7 @@ export const churchConfig = {
       description:
         'Supporting families during celebrations, bereavement, illness, and seasonal welfare distributions.',
       schedule: 'Ongoing Care Support',
-      contactInfo: 'Reach out confidentially via +234 813 695 8098.',
+      contactInfo: 'Reach out confidentially via Call or WhatsApp: 08136958098.',
       featured: false,
     },
     {
@@ -621,7 +623,7 @@ export const churchConfig = {
       {
         title: 'Need Directions?',
         detail:
-          'Call or WhatsApp +234 813 695 8098 before Sunday morning and our welcome team will gladly guide you to the sanctuary.',
+          'Call or WhatsApp 08136958098 before Sunday morning and our welcome team will gladly guide you to the sanctuary.',
       },
     ],
   },
@@ -701,10 +703,11 @@ export const churchConfig = {
         legalName: "God's Palace Evangelical Ministry Worldwide",
         address:
           'Federal Polytechnic Ukana Annex Campus Road, Ikot Anwa (Ukana Ikot Ntuen), Essien Udim LGA, Akwa Ibom State, Nigeria',
-        phone: '+234 813 695 8098',
+        phone: '08136958098',
+        phoneHref: 'tel:+2348136958098',
         email: 'gpemww@gmail.com',
         summary:
-          'Home sanctuary led by Founder & General Overseer Rev. Dr. Anthony Agbonmwanre Omorogieva, serving families, professionals, and students around Federal Polytechnic Ukana. Call or message on official WhatsApp anytime.',
+          'Home sanctuary led by Founder & General Overseer Rev. Dr. Anthony Agbonmwanre Omorogieva, serving families, professionals, and students around Federal Polytechnic Ukana. Call or message 08136958098 on WhatsApp anytime.',
       },
       {
         id: 'canada-registration',

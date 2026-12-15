@@ -157,7 +157,7 @@ export function getDefaultGivingConfig(): GivingConfig {
       routingOrSwift: '',
     },
     transferInstructions:
-      'Make your transfer to Zenith Bank (1015810561), include your name and giving purpose in the transfer narration, and contact us on WhatsApp (+234 813 695 8098) if you need quick confirmation.',
+      'Make your transfer to Zenith Bank (1015810561), include your name and giving purpose in the transfer narration, and contact us on WhatsApp (08136958098) if you need quick confirmation.',
     isConfigured: true,
     updatedAt: '2026-11-27T00:00:00.000Z',
     source: 'default',

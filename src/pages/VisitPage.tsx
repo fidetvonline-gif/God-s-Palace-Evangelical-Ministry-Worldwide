@@ -80,7 +80,7 @@ export function VisitPage() {
                   <p className="flex items-center gap-2.5 tabular-nums">
                     <Phone className="w-4 h-4 text-[#162A4C] shrink-0" aria-hidden="true" />
                     <a
-                      href={`tel:${churchConfig.contact.phone.replace(/[^\d+]/g, '')}`}
+                      href={churchConfig.contact.phoneHref}
                       className="hover:text-[#162A4C]"
                     >
                       {churchConfig.contact.phone} (Call &amp; WhatsApp)

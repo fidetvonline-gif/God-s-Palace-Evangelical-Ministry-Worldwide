@@ -15,6 +15,9 @@ import { RegisterPage } from './pages/RegisterPage';
 import { PrayerPage } from './pages/PrayerPage';
 import { ContactPage } from './pages/ContactPage';
 import { GivingPage } from './pages/GivingPage';
+import { ComingSoonPage } from './pages/ComingSoonPage';
+
+export const SITE_LOCKED_COMING_SOON = true;
 
 export default function App() {
   const [quotaExceeded, setQuotaExceeded] = useState(false);
@@ -24,6 +27,16 @@ export default function App() {
     window.addEventListener('gmp-quota-exceeded', handler);
     return () => window.removeEventListener('gmp-quota-exceeded', handler);
   }, []);
+
+  if (SITE_LOCKED_COMING_SOON) {
+    return (
+      <BrowserRouter>
+        <Routes>
+          <Route path="*" element={<ComingSoonPage />} />
+        </Routes>
+      </BrowserRouter>
+    );
+  }
 
   return (
     <BrowserRouter>

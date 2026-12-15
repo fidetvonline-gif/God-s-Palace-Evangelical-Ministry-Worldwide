@@ -120,7 +120,7 @@ export function InternationalPresenceSection({
                         </dt>
                         <dd className="tabular-nums sm:text-right">
                           <a
-                            href={`tel:${loc.phone.replace(/[^\d+]/g, '')}`}
+                            href={loc.phoneHref ?? `tel:${loc.phone.replace(/[^\d+]/g, '')}`}
                             className="font-medium text-[#162A4C] hover:underline"
                           >
                             {loc.phone}
@@ -162,7 +162,7 @@ export function InternationalPresenceSection({
                         className="inline-flex items-center gap-1.5 text-sm font-medium text-[#14532D] hover:underline underline-offset-4 whitespace-nowrap"
                       >
                         <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                        <span>WhatsApp Office</span>
+                        <span className="tabular-nums">WhatsApp ({contact.whatsappDisplay})</span>
                       </a>
                     </>
                   ) : (

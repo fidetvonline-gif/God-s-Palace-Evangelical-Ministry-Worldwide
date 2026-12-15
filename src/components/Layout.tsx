@@ -195,7 +195,7 @@ export function Layout() {
               <strong className="font-medium text-[#DFC284]">Nigeria HQ:</strong> Ukana, Akwa Ibom
               &middot;{' '}
               <a
-                href={`tel:${churchConfig.contact.phone.replace(/[^\d+]/g, '')}`}
+                href={churchConfig.contact.phoneHref}
                 className="hover:text-white transition-colors"
               >
                 {churchConfig.contact.phone}
@@ -230,9 +230,9 @@ export function Layout() {
               href={whatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#DFC284] hover:text-white font-medium transition-colors"
+              className="text-[#DFC284] hover:text-white font-medium transition-colors tabular-nums"
             >
-              Official WhatsApp
+              WhatsApp ({churchConfig.contact.whatsappDisplay})
             </a>
           </div>
         </div>
@@ -497,7 +497,8 @@ export function Layout() {
 
             <div className="pt-4 border-t border-[#E2DACB] space-y-2.5 text-xs text-[#57534E]">
               <p className="tabular-nums">
-                <strong className="text-[#171614]">Nigeria HQ:</strong> {churchConfig.contact.phone}
+                <strong className="text-[#171614]">Nigeria HQ (Call &amp; WhatsApp):</strong>{' '}
+                {churchConfig.contact.phone}
               </p>
               <p className="tabular-nums">
                 <strong className="text-[#171614]">Canada Office:</strong>{' '}
@@ -562,7 +563,7 @@ export function Layout() {
                     rel="noopener noreferrer"
                     className="text-[#FAF7F0] hover:text-[#DFC284] transition-colors tabular-nums"
                   >
-                    WhatsApp Office ({churchConfig.contact.phone})
+                    WhatsApp Office ({churchConfig.contact.whatsappDisplay})
                   </a>
                 </p>
               </div>
@@ -592,11 +593,8 @@ export function Layout() {
                   </p>
                   <p className="flex items-center gap-2 tabular-nums text-[#FAF7F0]">
                     <Phone className="w-3.5 h-3.5 text-[#DFC284] shrink-0" aria-hidden="true" />
-                    <a
-                      href={`tel:${churchConfig.contact.phone.replace(/[^\d+]/g, '')}`}
-                      className="hover:text-[#DFC284]"
-                    >
-                      {churchConfig.contact.phone}
+                    <a href={churchConfig.contact.phoneHref} className="hover:text-[#DFC284]">
+                      {churchConfig.contact.phone} (Call &amp; WhatsApp)
                     </a>
                   </p>
                 </div>

@@ -71,7 +71,9 @@ export function ServicesPage() {
                       Nigeria Headquarters
                     </p>
                     <p className="mt-0.5 font-medium">{churchConfig.contact.fullAddress}</p>
-                    <p className="text-[#57534E] tabular-nums">{churchConfig.contact.phone}</p>
+                    <p className="text-[#57534E] tabular-nums">
+                      {churchConfig.contact.phone} (Call &amp; WhatsApp)
+                    </p>
                   </div>
                   <div className="pt-2 border-t border-[#E2DACB]">
                     <p className="font-semibold uppercase tracking-[0.12em] text-[#8A6520] text-[10px]">

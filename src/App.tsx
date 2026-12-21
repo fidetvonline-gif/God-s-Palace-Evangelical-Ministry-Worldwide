@@ -15,6 +15,7 @@ import { RegisterPage } from './pages/RegisterPage';
 import { PrayerPage } from './pages/PrayerPage';
 import { ContactPage } from './pages/ContactPage';
 import { GivingPage } from './pages/GivingPage';
+import { DownloadPage } from './pages/DownloadPage';
 import { ComingSoonPage } from './pages/ComingSoonPage';
 
 export const SITE_LOCKED_COMING_SOON = false;
@@ -79,6 +80,7 @@ export default function App() {
           <Route path="visit" element={<VisitPage />} />
           <Route path="prayer" element={<PrayerPage />} />
           <Route path="contact" element={<ContactPage />} />
+          <Route path="download" element={<DownloadPage />} />
           <Route path="*" element={<HomePage />} />
         </Route>
       </Routes>

@@ -76,6 +76,7 @@ export interface InternationalPresenceItem {
 export const CHURCH_MEDIA = {
   logo: '/src/assets/images/gpemww_logo.png',
   heroCross: '/src/assets/images/hero_white_cross_1796559511428.jpg',
+  heroChurchExterior: '/src/assets/images/gpemww_hero_church_exterior.jpg',
   heroSanctuary: '/src/assets/images/gpemww_hero_sanctuary_1795464580386.jpg',
   communityFellowship: '/src/assets/images/gpemww_fb_congregation.jpg',
   pastorPortrait: '/src/assets/images/gpemww_overseer_8j4chRxV.jpg',
@@ -638,7 +639,7 @@ export const churchConfig = {
       "Worshippers gathered inside God's Palace Evangelical Ministry Worldwide (City of the Great King), Ikot Anwa.",
     bankName: 'Zenith Bank',
     accountName: "God's Palace Evangelical Ministry Worldwide",
-    accountNumber: '1015810561',
+    accountNumber: '1015633917',
     scriptureQuote:
       'Bring ye all the tithes into the storehouse, that there may be meat in mine house, and prove me now herewith, saith the LORD of hosts, if I will not open you the windows of heaven.',
     scriptureReference: 'Malachi 3:10 (KJV)',

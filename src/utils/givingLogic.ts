@@ -145,7 +145,7 @@ function cleanText(value: unknown, maxLen: number): string {
 export const DEFAULT_CHURCH_BANK_ACCOUNT = {
   bankName: 'Zenith Bank',
   accountName: "God's Palace Evangelical Ministry Worldwide",
-  accountNumber: '1015810561',
+  accountNumber: '1015633917',
 } as const;
 
 export function getDefaultGivingConfig(): GivingConfig {
@@ -157,7 +157,7 @@ export function getDefaultGivingConfig(): GivingConfig {
       routingOrSwift: '',
     },
     transferInstructions:
-      'Make your transfer to Zenith Bank (1015810561), include your name and giving purpose in the transfer narration, and contact us on WhatsApp (08136958098) if you need quick confirmation.',
+      'Make your transfer to Zenith Bank (1015633917), include your name and giving purpose in the transfer narration, and contact us on WhatsApp (08136958098) if you need quick confirmation.',
     isConfigured: true,
     updatedAt: '2026-11-27T00:00:00.000Z',
     source: 'default',

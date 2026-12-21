@@ -17,7 +17,7 @@ import { ContactPage } from './pages/ContactPage';
 import { GivingPage } from './pages/GivingPage';
 import { ComingSoonPage } from './pages/ComingSoonPage';
 
-export const SITE_LOCKED_COMING_SOON = true;
+export const SITE_LOCKED_COMING_SOON = false;
 
 export default function App() {
   const [quotaExceeded, setQuotaExceeded] = useState(false);

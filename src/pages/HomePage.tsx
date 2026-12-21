@@ -12,6 +12,7 @@ import { ResilientImage } from '../components/ResilientImage';
 import { MinistryIcon } from '../components/MinistryIcon';
 import { ChurchDirectionsMap } from '../components/ChurchDirectionsMap';
 import { InternationalPresenceSection } from '../components/InternationalPresenceSection';
+import heroChurchExteriorImg from '../assets/images/gpemww_hero_church_exterior.jpg';
 
 export function HomePage() {
   const { videos: rankedVideos } = useFacebookVideos('latest');
@@ -45,54 +46,55 @@ export function HomePage() {
 
   return (
     <div>
-      {/* 1. Immersive Expansive Cathedral Hero with Blended Luminous Cross */}
-      <section className="relative bg-[#10141D] border-b border-[#252B3B] overflow-hidden min-h-[620px] lg:min-h-[680px] flex items-center">
-        {/* Expansive Prominent Background Shining Cross Atmosphere */}
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute inset-0 bg-[#10141D] z-10 opacity-20" />
+      {/* 1. Seamless Full-Bleed Church Exterior Hero */}
+      <section className="relative bg-[#10141D] border-b border-[#252B3B] overflow-hidden">
+        {/* Unobstructed Full-Bleed Church Exterior Photo */}
+        <div className="relative w-full h-[260px] sm:h-[400px] lg:h-[520px] xl:h-[560px] overflow-hidden bg-[#10141D]">
           <ResilientImage
-            src={CHURCH_MEDIA.heroCross}
-            alt="Majestic shining white cross radiating golden cathedral light in the background atmosphere"
+            src={heroChurchExteriorImg}
+            fallbackSrc={CHURCH_MEDIA.heroSanctuary}
+            alt="God's Palace Evangelical Ministry church exterior under blue skies with palm trees and A House of Prayer, Worship and Divine Encounter signage"
             loading="eager"
-            className="w-full h-full object-cover object-center opacity-85 scale-105 filter brightness-115 contrast-120"
-            containerClassName="absolute inset-0 w-full h-full"
+            className="w-full h-full object-cover object-[center_22%]"
+            containerClassName="w-full h-full"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#10141D] via-[#10141D]/60 to-[#10141D]/15 z-20" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#10141D] via-[#10141D]/30 to-[#10141D]/70 z-20" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_50%,rgba(223,194,132,0.35),transparent_75%)] z-20" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-28 sm:h-36 lg:h-44 bg-gradient-to-t from-[#10141D] via-[#10141D]/55 to-transparent pointer-events-none"
+          />
         </div>
 
-        <div className="relative z-30 max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 lg:py-24 w-full">
-          <div className="max-w-2xl">
+        <div className="relative z-20 max-w-6xl mx-auto px-5 sm:px-8 -mt-10 sm:-mt-14 lg:-mt-16 pb-14 sm:pb-16 lg:pb-20 w-full">
+          <div className="max-w-3xl">
             <div className="w-12 h-[1.5px] bg-[#DFC284] mb-4" aria-hidden="true" />
             <p className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#DFC284]">
               City of the Great Kings &middot; {churchConfig.identity.shortName}
             </p>
-            <h1 className="font-serif text-[2.75rem] sm:text-[3.75rem] lg:text-[4.5rem] font-semibold leading-[1.05] tracking-[-0.015em] text-[#FAF7F0] mt-3.5">
+            <h1 className="font-serif text-[2.25rem] sm:text-[3.25rem] lg:text-[4rem] font-semibold leading-[1.06] tracking-[-0.015em] text-[#FAF7F0] mt-3">
               {churchConfig.identity.welcomeHeadline}
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-[#DED8CC] tracking-[0.005em] leading-relaxed max-w-xl">
+            <p className="mt-4 text-base sm:text-lg text-[#DED8CC] tracking-[0.005em] leading-relaxed max-w-2xl">
               {churchConfig.identity.welcomeSubtext}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-6">
+            <div className="mt-7 flex flex-wrap items-center gap-4 sm:gap-6">
               <Link
                 to="/visit"
-                className="btn-ivory px-7 py-4 text-sm whitespace-nowrap shrink-0 shadow-lg"
+                className="btn-ivory px-7 py-3.5 text-sm whitespace-nowrap shrink-0 shadow-lg"
               >
                 <span>Plan Your Visit</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/videos"
-                className="inline-flex items-center gap-2 py-3 text-sm font-medium text-[#FAF7F0] hover:text-[#DFC284] underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 py-2.5 text-sm font-medium text-[#FAF7F0] hover:text-[#DFC284] underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
               >
                 <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                 <span>Watch Latest Sermons</span>
               </Link>
               <Link
                 to="/prayer"
-                className="inline-flex items-center py-3 text-sm font-medium text-[#DED8CC] hover:text-white underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center py-2.5 text-sm font-medium text-[#DED8CC] hover:text-white underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
               >
                 Prayer Request
               </Link>
@@ -100,7 +102,7 @@ export function HomePage() {
           </div>
 
           {/* Interactive 4-Day Sanctuary Rhythm Strip */}
-          <div className="mt-16 pt-8 border-t border-white/20 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl">
+          <div className="mt-12 pt-7 border-t border-white/20 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl">
             <Link to="/services" className="group block">
               <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#DFC284]">
                 Sunday Delight

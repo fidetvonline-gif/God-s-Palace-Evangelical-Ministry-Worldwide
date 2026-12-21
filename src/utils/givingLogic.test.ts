@@ -13,7 +13,7 @@ test('getDefaultGivingConfig includes the official Zenith Bank account details',
   const def = getDefaultGivingConfig();
   assert.equal(def.isConfigured, true);
   assert.equal(def.primaryAccount.bankName, 'Zenith Bank');
-  assert.equal(def.primaryAccount.accountNumber, '1015810561');
+  assert.equal(def.primaryAccount.accountNumber, '1015633917');
   assert.equal(def.primaryAccount.accountName, "God's Palace Evangelical Ministry Worldwide");
 });
 

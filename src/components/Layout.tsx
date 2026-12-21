@@ -742,6 +742,10 @@ export function Layout() {
                 Nigeria &amp; Canada Offices
               </Link>
               <span aria-hidden="true">&middot;</span>
+              <Link to="/download" className="hover:text-white transition-colors">
+                Download
+              </Link>
+              <span aria-hidden="true">&middot;</span>
               <button
                 type="button"
                 onClick={scrollToTop}

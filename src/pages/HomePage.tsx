@@ -46,92 +46,132 @@ export function HomePage() {
 
   return (
     <div>
-      {/* 1. Seamless Full-Bleed Church Exterior Hero */}
+      {/* 1. Pure Full-Bleed Church Exterior Hero */}
       <section className="relative bg-[#10141D] border-b border-[#252B3B] overflow-hidden">
-        {/* Unobstructed Full-Bleed Church Exterior Photo */}
-        <div className="relative w-full h-[260px] sm:h-[400px] lg:h-[520px] xl:h-[560px] overflow-hidden bg-[#10141D]">
+        <div className="relative w-full aspect-[1279/762] sm:aspect-auto sm:h-[460px] md:h-[540px] lg:h-[calc(100svh-110px)] lg:min-h-[600px] lg:max-h-[820px]">
           <ResilientImage
             src={heroChurchExteriorImg}
             fallbackSrc={CHURCH_MEDIA.heroSanctuary}
             alt="God's Palace Evangelical Ministry church exterior under blue skies with palm trees and A House of Prayer, Worship and Divine Encounter signage"
             loading="eager"
-            className="w-full h-full object-cover object-[center_22%]"
+            className="w-full h-full object-cover object-[center_20%]"
             containerClassName="w-full h-full"
           />
+
+          {/* Clean bottom gradient scrim confined to the courtyard so the church building & signage stay 100% clear */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-28 sm:h-36 lg:h-44 bg-gradient-to-t from-[#10141D] via-[#10141D]/55 to-transparent pointer-events-none"
+            className="hidden sm:block absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-[#10141D]/95 via-[#10141D]/62 to-transparent pointer-events-none"
           />
-        </div>
 
-        <div className="relative z-20 max-w-6xl mx-auto px-5 sm:px-8 -mt-10 sm:-mt-14 lg:-mt-16 pb-14 sm:pb-16 lg:pb-20 w-full">
-          <div className="max-w-3xl">
-            <div className="w-12 h-[1.5px] bg-[#DFC284] mb-4" aria-hidden="true" />
-            <p className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#DFC284]">
-              City of the Great Kings &middot; {churchConfig.identity.shortName}
-            </p>
-            <h1 className="font-serif text-[2.25rem] sm:text-[3.25rem] lg:text-[4rem] font-semibold leading-[1.06] tracking-[-0.015em] text-[#FAF7F0] mt-3">
-              {churchConfig.identity.welcomeHeadline}
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-[#DED8CC] tracking-[0.005em] leading-relaxed max-w-2xl">
-              {churchConfig.identity.welcomeSubtext}
-            </p>
+          {/* Desktop/Tablet Overlay Copy anchored cleanly at the bottom over the courtyard */}
+          <div className="hidden sm:flex absolute inset-x-0 bottom-0 z-10 max-w-6xl mx-auto px-5 sm:px-8 pb-8 lg:pb-11 flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-3 mb-2">
+                <span className="w-8 h-[1.5px] bg-[#DFC284]" aria-hidden="true" />
+                <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#DFC284]">
+                  City of the Great Kings &middot; {churchConfig.identity.shortName}
+                </p>
+              </div>
+              <h1 className="font-serif text-[2rem] md:text-[2.65rem] lg:text-[3.25rem] font-semibold leading-[1.06] tracking-[-0.015em] text-[#FAF7F0] drop-shadow-sm">
+                {churchConfig.identity.welcomeHeadline}
+              </h1>
+              <p className="mt-2 text-sm md:text-base text-[#E7E2D8] max-w-xl">
+                Headquartered in Ikot Anwa, Ukana, Nigeria &middot; Canada Church Office in
+                Georgetown, ON.
+              </p>
+            </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-4 sm:gap-6">
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
               <Link
                 to="/visit"
-                className="btn-ivory px-7 py-3.5 text-sm whitespace-nowrap shrink-0 shadow-lg"
+                className="btn-ivory px-6 py-3 text-sm whitespace-nowrap shrink-0 shadow-lg"
               >
                 <span>Plan Your Visit</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/videos"
-                className="inline-flex items-center gap-2 py-2.5 text-sm font-medium text-[#FAF7F0] hover:text-[#DFC284] underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 py-2 text-sm font-medium text-[#FAF7F0] hover:text-[#DFC284] underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
               >
                 <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                <span>Watch Latest Sermons</span>
+                <span>Latest Sermons</span>
               </Link>
               <Link
                 to="/prayer"
-                className="inline-flex items-center py-2.5 text-sm font-medium text-[#DED8CC] hover:text-white underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center py-2 text-sm font-medium text-[#E7E2D8] hover:text-white underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
               >
                 Prayer Request
               </Link>
             </div>
           </div>
+        </div>
 
-          {/* Interactive 4-Day Sanctuary Rhythm Strip */}
-          <div className="mt-12 pt-7 border-t border-white/20 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl">
-            <Link to="/services" className="group block">
+        {/* Mobile Copy Block cleanly below the uncropped photo */}
+        <div className="sm:hidden px-5 pt-6 pb-7 bg-[#10141D]">
+          <div className="flex items-center gap-3 mb-2">
+            <span className="w-8 h-[1.5px] bg-[#DFC284]" aria-hidden="true" />
+            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#DFC284]">
+              City of the Great Kings &middot; {churchConfig.identity.shortName}
+            </p>
+          </div>
+          <h1 className="font-serif text-[2rem] font-semibold leading-[1.08] tracking-[-0.015em] text-[#FAF7F0]">
+            {churchConfig.identity.welcomeHeadline}
+          </h1>
+          <p className="mt-2.5 text-sm text-[#DED8CC] leading-relaxed">
+            Headquartered in Ikot Anwa, Ukana, Nigeria &middot; Canada Church Office in Georgetown,
+            ON.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-4">
+            <Link
+              to="/visit"
+              className="btn-ivory px-6 py-3 text-sm whitespace-nowrap shrink-0 shadow-lg"
+            >
+              <span>Plan Your Visit</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/videos"
+              className="inline-flex items-center gap-2 py-2 text-sm font-medium text-[#FAF7F0] hover:text-[#DFC284] underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
+            >
+              <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+              <span>Latest Sermons</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Sleek Full-Width Weekly Service Schedule Strip */}
+        <div className="bg-[#10141D] border-t border-white/10">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 py-4 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+            <Link to="/services" className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
               <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#DFC284]">
                 Sunday Delight
               </p>
-              <p className="font-serif text-lg font-medium text-[#FAF7F0] group-hover:text-[#DFC284] transition-colors mt-0.5 tabular-nums">
+              <p className="font-serif text-base font-medium text-[#FAF7F0] group-hover:text-[#DFC284] transition-colors tabular-nums">
                 8:00 AM
               </p>
             </Link>
-            <Link to="/activities" className="group block">
+            <Link to="/activities" className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
               <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#DFC284]">
                 Mon Upperroom
               </p>
-              <p className="font-serif text-lg font-medium text-[#FAF7F0] group-hover:text-[#DFC284] transition-colors mt-0.5 tabular-nums">
+              <p className="font-serif text-base font-medium text-[#FAF7F0] group-hover:text-[#DFC284] transition-colors tabular-nums">
                 5:00 &ndash; 6:30 PM
               </p>
             </Link>
-            <Link to="/activities" className="group block">
+            <Link to="/activities" className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
               <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#DFC284]">
                 Thu Bible Study
               </p>
-              <p className="font-serif text-lg font-medium text-[#FAF7F0] group-hover:text-[#DFC284] transition-colors mt-0.5 tabular-nums">
+              <p className="font-serif text-base font-medium text-[#FAF7F0] group-hover:text-[#DFC284] transition-colors tabular-nums">
                 4:00 PM
               </p>
             </Link>
-            <Link to="/services" className="group block">
+            <Link to="/services" className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
               <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#DFC284]">
                 Sat Deliverance
               </p>
-              <p className="font-serif text-lg font-medium text-[#FAF7F0] group-hover:text-[#DFC284] transition-colors mt-0.5 tabular-nums">
+              <p className="font-serif text-base font-medium text-[#FAF7F0] group-hover:text-[#DFC284] transition-colors tabular-nums">
                 6:00 AM
               </p>
             </Link>

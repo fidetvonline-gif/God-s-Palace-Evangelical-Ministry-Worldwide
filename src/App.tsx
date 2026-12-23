@@ -14,6 +14,7 @@ import { RegisterPage } from './pages/RegisterPage';
 import { PrayerPage } from './pages/PrayerPage';
 import { ContactPage } from './pages/ContactPage';
 import { GivingPage } from './pages/GivingPage';
+import { CharityPage } from './pages/CharityPage';
 import { DownloadPage } from './pages/DownloadPage';
 import { ComingSoonPage } from './pages/ComingSoonPage';
 
@@ -78,6 +79,7 @@ export default function App() {
           <Route path="visit" element={<VisitPage />} />
           <Route path="prayer" element={<PrayerPage />} />
           <Route path="contact" element={<ContactPage />} />
+          <Route path="charity" element={<CharityPage />} />
           <Route path="download" element={<DownloadPage />} />
           <Route path="*" element={<HomePage />} />
         </Route>

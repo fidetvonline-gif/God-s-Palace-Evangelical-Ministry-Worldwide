@@ -7,7 +7,6 @@ import { AboutPage } from './pages/AboutPage';
 import { LeadershipPage } from './pages/LeadershipPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { MinistriesPage } from './pages/MinistriesPage';
-import { ActivitiesPage } from './pages/ActivitiesPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { VideosPage } from './pages/VideosPage';
 import { VisitPage } from './pages/VisitPage';
@@ -70,7 +69,6 @@ export default function App() {
           <Route path="general-overseer" element={<LeadershipPage />} />
           <Route path="services" element={<ServicesPage />} />
           <Route path="ministries" element={<MinistriesPage />} />
-          <Route path="activities" element={<ActivitiesPage />} />
           <Route path="gallery" element={<GalleryPage />} />
           <Route path="videos" element={<VideosPage />} />
           <Route path="register" element={<RegisterPage />} />

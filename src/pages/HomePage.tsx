@@ -319,10 +319,10 @@ export function HomePage() {
           >
             <div className="aspect-[16/10] md:aspect-auto md:min-h-[300px] overflow-hidden bg-[#F2EDE2]">
               <ResilientImage
-                src={CHURCH_MEDIA.charityWidows}
+                src={CHURCH_MEDIA.charityPresentation}
                 alt={churchConfig.charity.photos[0].alt}
                 loading="lazy"
-                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                className="w-full h-full object-cover object-[center_30%] transition-transform duration-500 group-hover:scale-[1.03]"
                 containerClassName="w-full h-full"
               />
             </div>

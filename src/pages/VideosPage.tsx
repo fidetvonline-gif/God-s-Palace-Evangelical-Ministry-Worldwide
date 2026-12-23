@@ -29,6 +29,7 @@ export function VideosPage() {
   const {
     videos,
     lastSyncedAt,
+    syncSource,
     facebookPageUrl,
     facebookVideosUrl,
     newVideoIds,
@@ -109,7 +110,11 @@ export function VideosPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 text-xs text-[#57534E]">
-              <span className="tabular-nums">Listening &amp; synced from Facebook &middot; {formattedSyncTime}</span>
+              <span className="tabular-nums">
+                {syncSource === 'cached'
+                  ? `Saved copy from ${formattedSyncTime} · live sync unavailable`
+                  : `Synced from Facebook · ${formattedSyncTime}`}
+              </span>
               <button
                 type="button"
                 onClick={() => void syncNow()}
@@ -155,6 +160,17 @@ export function VideosPage() {
               >
                 Watch newest upload
               </button>
+            </div>
+          )}
+
+          {syncSource === 'cached' && !loading && (
+            <div
+              role="status"
+              className="p-4 rounded-lg border border-[#E2DACB] bg-[#FAF7F0] text-sm text-[#57534E]"
+            >
+              Live Facebook sync is unavailable right now, so you are seeing a saved copy of
+              church videos from {formattedSyncTime}. New posts will appear here automatically
+              once sync reconnects — or tap Sync New Videos to check again.
             </div>
           )}
 

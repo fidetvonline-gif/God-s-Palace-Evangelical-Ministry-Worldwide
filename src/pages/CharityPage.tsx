@@ -1,30 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, HeartHandshake, Phone, X } from 'lucide-react';
+import { ArrowRight, HeartHandshake, MessageCircle, Phone, X } from 'lucide-react';
 import { churchConfig } from '@/src/data/churchConfig';
 import { PageHeader } from '../components/PageHeader';
 import { ResilientImage } from '../components/ResilientImage';
+import { buildWhatsAppUrl } from '../utils/churchLogic';
+import { CharityFacebookUpdates } from '../components/CharityFacebookUpdates';
 
 const CHARITY_VIDEO_ID = 'FQecp4P3raY';
 
 export function CharityPage() {
   const { charity } = churchConfig;
   const [lightbox, setLightbox] = useState<(typeof charity.photos)[number] | null>(null);
-
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = 'Charity, Widows & Orphans Care | God\'s Palace Evangelical Ministry Worldwide';
-    const meta = document.querySelector('meta[name="description"]');
-    const prevDesc = meta?.getAttribute('content') || '';
-    meta?.setAttribute(
-      'content',
-      'Charity and welfare outreach of God\'s Palace Evangelical Ministry Worldwide: care for widows, widowers, orphans and the less privileged in Ukana, Akwa Ibom, Nigeria.',
-    );
-    return () => {
-      document.title = prevTitle;
-      if (meta && prevDesc) meta.setAttribute('content', prevDesc);
-    };
-  }, []);
 
   useEffect(() => {
     if (!lightbox) return;
@@ -185,6 +172,9 @@ export function CharityPage() {
         </div>
       )}
 
+      {/* Auto-pulled charity posts from Facebook (hidden when none) */}
+      <CharityFacebookUpdates />
+
       {/* Support / refer CTA */}
       <section className="py-14 sm:py-20 bg-[#FAF7F0]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
@@ -213,6 +203,18 @@ export function CharityPage() {
                 <span>Support Charity &amp; Welfare</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
+              <a
+                href={buildWhatsAppUrl(
+                  churchConfig.contact.whatsappNumber,
+                  'Hello God\'s Palace Evangelical Ministry Worldwide, I would like to support the Charity & Welfare outreach.',
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-[#14532D] border border-[#BBF7D0] bg-[#F0FDF4] rounded-md hover:bg-[#DCFCE7] transition-colors whitespace-nowrap"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>WhatsApp the Welfare Desk</span>
+              </a>
               <Link
                 to="/contact?subject=Charity%20%26%20Welfare%20Support"
                 className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-[#162A4C] border border-[#D6CFC3] bg-[#FAF7F0] rounded-md hover:bg-[#F2EDE2] transition-colors whitespace-nowrap"

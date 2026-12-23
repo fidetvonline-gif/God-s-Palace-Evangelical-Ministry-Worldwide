@@ -1,4 +1,4 @@
-import { buildFacebookVideoEmbedUrl, isSafeFacebookUrl } from './facebookVideoLogic';
+import { buildFacebookVideoEmbedUrl, isSafeFacebookUrl } from './facebookVideoLogic.js';
 
 export interface ResolvedFacebookStream {
   ok: boolean;

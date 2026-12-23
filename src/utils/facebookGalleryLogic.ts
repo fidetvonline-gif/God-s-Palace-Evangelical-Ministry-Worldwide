@@ -4,7 +4,7 @@ import {
   normalizeFacebookText,
   parseMetricCount,
   parseRelativeAgeMinutes,
-} from './facebookVideoLogic.ts';
+} from './facebookVideoLogic.js';
 
 export type GalleryCategory =
   | 'Services & Worship'

@@ -1,6 +1,6 @@
-import { getQueryStringParam, sendJson, type ServerlessRequest, type ServerlessResponse } from '../_vercelTypes';
-import { getServerlessFacebookFeed } from '../_facebookSync';
-import type { VideoSortMode } from '../../src/utils/facebookVideoLogic';
+import { getQueryStringParam, sendJson, type ServerlessRequest, type ServerlessResponse } from '../_vercelTypes.js';
+import { getServerlessFacebookFeed } from '../_facebookSync.js';
+import type { VideoSortMode } from '../../src/utils/facebookVideoLogic.js';
 
 export default async function handler(req: ServerlessRequest, res: ServerlessResponse) {
   if (req.method && req.method !== 'POST') {

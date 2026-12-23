@@ -5,7 +5,12 @@ import { ResilientImage } from '../components/ResilientImage';
 
 export function LeadershipPage() {
   const go = churchConfig.generalOverseer;
-  const otherLeaders = churchConfig.leadership.filter((member) => !member.isSeniorPastor);
+  const namedLeaders = churchConfig.leadership.filter(
+    (member) => !member.isSeniorPastor && member.name,
+  );
+  const otherLeaders = churchConfig.leadership.filter(
+    (member) => !member.isSeniorPastor && !member.name,
+  );
 
   return (
     <div>
@@ -209,7 +214,56 @@ export function LeadershipPage() {
         </div>
       </section>
 
-      {/* 5. Ministerial Departments & Council */}
+      {/* 5. Named Church Leadership */}
+      <section className="py-16 sm:py-20 border-b border-[#E2DACB] bg-white">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="mb-10">
+            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#8A6520]">
+              Church Administration
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#171614] mt-1">
+              Our Leadership
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {namedLeaders.map((leader) => (
+              <article
+                key={leader.id}
+                className="sanctuary-card rounded-lg overflow-hidden flex flex-col"
+              >
+                {leader.photo && (
+                  <div className="aspect-[4/5] overflow-hidden border-b border-[#E2DACB] bg-[#F2EDE2]">
+                    <ResilientImage
+                      src={leader.photo}
+                      alt={leader.photoAlt || `${leader.name}, ${leader.role}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                      containerClassName="w-full h-full"
+                      fallbackTitle={leader.name}
+                      objectPosition={leader.photoPosition}
+                    />
+                  </div>
+                )}
+                <div className="p-6 sm:p-7">
+                  {leader.departmentTag && (
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#8A6520]">
+                      {leader.departmentTag}
+                    </p>
+                  )}
+                  <h3 className="font-serif text-2xl font-semibold text-[#171614] mt-1 leading-snug">
+                    {leader.name}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-[#162A4C]">{leader.role}</p>
+                  <p className="mt-3 text-sm text-[#57534E] leading-relaxed">{leader.bio}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Ministerial Departments & Council */}
       <section className="py-16 sm:py-20 border-b border-[#E2DACB] bg-[#FAF7F0]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="mb-10">
@@ -284,7 +338,7 @@ export function LeadershipPage() {
         </div>
       </section>
 
-      {/* 6. Plan Your Visit Location Callout */}
+      {/* 7. Plan Your Visit Location Callout */}
       <section className="py-14 bg-white">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>

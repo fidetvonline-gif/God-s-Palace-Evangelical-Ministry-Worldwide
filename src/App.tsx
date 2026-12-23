@@ -1,24 +1,64 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ChurchPreloader } from './components/ChurchPreloader';
 import { Layout } from './components/Layout';
+import { PageMeta } from './components/PageMeta';
 import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { LeadershipPage } from './pages/LeadershipPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { MinistriesPage } from './pages/MinistriesPage';
-import { GalleryPage } from './pages/GalleryPage';
-import { VideosPage } from './pages/VideosPage';
-import { VisitPage } from './pages/VisitPage';
-import { RegisterPage } from './pages/RegisterPage';
-import { PrayerPage } from './pages/PrayerPage';
-import { ContactPage } from './pages/ContactPage';
-import { GivingPage } from './pages/GivingPage';
-import { CharityPage } from './pages/CharityPage';
-import { DownloadPage } from './pages/DownloadPage';
-import { ComingSoonPage } from './pages/ComingSoonPage';
+
+// Route-level code splitting: each page loads on demand instead of one
+// large bundle. Home stays eager for a fast first paint.
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
+);
+const LeadershipPage = lazy(() =>
+  import('./pages/LeadershipPage').then((m) => ({ default: m.LeadershipPage })),
+);
+const ServicesPage = lazy(() =>
+  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })),
+);
+const MinistriesPage = lazy(() =>
+  import('./pages/MinistriesPage').then((m) => ({ default: m.MinistriesPage })),
+);
+const GalleryPage = lazy(() =>
+  import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage })),
+);
+const VideosPage = lazy(() =>
+  import('./pages/VideosPage').then((m) => ({ default: m.VideosPage })),
+);
+const VisitPage = lazy(() =>
+  import('./pages/VisitPage').then((m) => ({ default: m.VisitPage })),
+);
+const RegisterPage = lazy(() =>
+  import('./pages/RegisterPage').then((m) => ({ default: m.RegisterPage })),
+);
+const PrayerPage = lazy(() =>
+  import('./pages/PrayerPage').then((m) => ({ default: m.PrayerPage })),
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })),
+);
+const GivingPage = lazy(() =>
+  import('./pages/GivingPage').then((m) => ({ default: m.GivingPage })),
+);
+const CharityPage = lazy(() =>
+  import('./pages/CharityPage').then((m) => ({ default: m.CharityPage })),
+);
+const DownloadPage = lazy(() =>
+  import('./pages/DownloadPage').then((m) => ({ default: m.DownloadPage })),
+);
+const ComingSoonPage = lazy(() =>
+  import('./pages/ComingSoonPage').then((m) => ({ default: m.ComingSoonPage })),
+);
 
 export const SITE_LOCKED_COMING_SOON = false;
+
+function PageLoading() {
+  return (
+    <div className="py-20 text-center text-sm text-[#57534E]" role="status">
+      Loading…
+    </div>
+  );
+}
 
 export default function App() {
   const [quotaExceeded, setQuotaExceeded] = useState(false);
@@ -32,15 +72,18 @@ export default function App() {
   if (SITE_LOCKED_COMING_SOON) {
     return (
       <BrowserRouter>
-        <Routes>
-          <Route path="*" element={<ComingSoonPage />} />
-        </Routes>
+        <Suspense fallback={<PageLoading />}>
+          <Routes>
+            <Route path="*" element={<ComingSoonPage />} />
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     );
   }
 
   return (
     <BrowserRouter>
+      <PageMeta />
       <ChurchPreloader />
       {quotaExceeded && (
         <div
@@ -62,28 +105,30 @@ export default function App() {
           </a>
         </div>
       )}
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="about" element={<AboutPage />} />
-          <Route path="leadership" element={<LeadershipPage />} />
-          <Route path="general-overseer" element={<LeadershipPage />} />
-          <Route path="services" element={<ServicesPage />} />
-          <Route path="ministries" element={<MinistriesPage />} />
-          <Route path="gallery" element={<GalleryPage />} />
-          <Route path="videos" element={<VideosPage />} />
-          <Route path="register" element={<RegisterPage />} />
-          <Route path="give" element={<GivingPage />} />
-          <Route path="giving" element={<GivingPage />} />
-          <Route path="tithes" element={<GivingPage />} />
-          <Route path="visit" element={<VisitPage />} />
-          <Route path="prayer" element={<PrayerPage />} />
-          <Route path="contact" element={<ContactPage />} />
-          <Route path="charity" element={<CharityPage />} />
-          <Route path="download" element={<DownloadPage />} />
-          <Route path="*" element={<HomePage />} />
-        </Route>
-      </Routes>
+      <Suspense fallback={<PageLoading />}>
+        <Routes>
+          <Route path="/" element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="about" element={<AboutPage />} />
+            <Route path="leadership" element={<LeadershipPage />} />
+            <Route path="general-overseer" element={<LeadershipPage />} />
+            <Route path="services" element={<ServicesPage />} />
+            <Route path="ministries" element={<MinistriesPage />} />
+            <Route path="gallery" element={<GalleryPage />} />
+            <Route path="videos" element={<VideosPage />} />
+            <Route path="register" element={<RegisterPage />} />
+            <Route path="give" element={<GivingPage />} />
+            <Route path="giving" element={<GivingPage />} />
+            <Route path="tithes" element={<GivingPage />} />
+            <Route path="visit" element={<VisitPage />} />
+            <Route path="prayer" element={<PrayerPage />} />
+            <Route path="contact" element={<ContactPage />} />
+            <Route path="charity" element={<CharityPage />} />
+            <Route path="download" element={<DownloadPage />} />
+            <Route path="*" element={<HomePage />} />
+          </Route>
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

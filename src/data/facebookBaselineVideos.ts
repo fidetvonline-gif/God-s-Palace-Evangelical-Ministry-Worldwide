@@ -1,10 +1,11 @@
 import {
   buildFacebookVideoEmbedUrl,
+  formatRelativeAgeLabel,
   generateCleanVideoTitle,
   rankFacebookVideos,
   type FacebookVideoItem,
   type VideoSortMode,
-} from '../utils/facebookVideoLogic';
+} from '../utils/facebookVideoLogic.js';
 
 export const FACEBOOK_PAGE_ID = '100080364799775';
 export const FACEBOOK_PAGE_URL =
@@ -32,8 +33,17 @@ export function getBundledVideoThumbnail(videoId: string): string {
     : '/src/assets/images/gpemww_ministry_worship.jpg';
 }
 
+/**
+ * Saved snapshot of the church Facebook videos, captured 1 December 2026.
+ * This is ONLY a fallback for when live Facebook sync is unavailable.
+ * Publish dates below are the real Facebook publish times (verified
+ * 24 December 2026) — never recompute them relative to "now", or old
+ * videos will falsely look newly posted.
+ */
+export const BASELINE_SNAPSHOT_ISO = '2026-12-01T00:00:00+01:00';
+
 export function getVerifiedBaselineVideos(nowMs: number = Date.now()): FacebookVideoItem[] {
-  return [
+  const snapshot: FacebookVideoItem[] = [
     {
       id: '1658017122449347',
       title: 'A reminder of our Morning Dew Service tomorrow 1st of December.',
@@ -44,9 +54,9 @@ export function getVerifiedBaselineVideos(nowMs: number = Date.now()): FacebookV
       thumbnailUrl: '/src/assets/images/video-thumbs/1658017122449347.jpg',
       durationText: '0:33',
       durationSeconds: 33,
-      publishedText: 'a day ago',
-      publishedAtMs: nowMs - 24 * 3600_000,
-      relativeAgeMinutes: 1440,
+      publishedText: '',
+      publishedAtMs: Date.parse('2026-11-30T20:09:22Z'),
+      relativeAgeMinutes: 0,
       viewsCount: 32,
       reactionsCount: 2,
       feedOrder: 0,
@@ -62,9 +72,9 @@ export function getVerifiedBaselineVideos(nowMs: number = Date.now()): FacebookV
       thumbnailUrl: '/src/assets/images/video-thumbs/2342673233249775.jpg',
       durationText: '15:16',
       durationSeconds: 916,
-      publishedText: '2 days ago',
-      publishedAtMs: nowMs - 2 * 86400_000,
-      relativeAgeMinutes: 2880,
+      publishedText: '',
+      publishedAtMs: Date.parse('2026-11-29T18:39:46Z'),
+      relativeAgeMinutes: 0,
       viewsCount: 370,
       reactionsCount: 6,
       feedOrder: 1,
@@ -79,9 +89,9 @@ export function getVerifiedBaselineVideos(nowMs: number = Date.now()): FacebookV
       thumbnailUrl: '/src/assets/images/video-thumbs/1180169531364889.jpg',
       durationText: '1:06:26',
       durationSeconds: 3986,
-      publishedText: '4 days ago',
-      publishedAtMs: nowMs - 4 * 86400_000,
-      relativeAgeMinutes: 5760,
+      publishedText: '',
+      publishedAtMs: Date.parse('2026-11-28T09:40:24Z'),
+      relativeAgeMinutes: 0,
       viewsCount: 202,
       reactionsCount: 18,
       feedOrder: 2,
@@ -96,9 +106,9 @@ export function getVerifiedBaselineVideos(nowMs: number = Date.now()): FacebookV
       thumbnailUrl: '/src/assets/images/video-thumbs/2385541262216066.jpg',
       durationText: '14:29',
       durationSeconds: 869,
-      publishedText: 'a week ago',
-      publishedAtMs: nowMs - 7 * 86400_000,
-      relativeAgeMinutes: 10080,
+      publishedText: '',
+      publishedAtMs: Date.parse('2026-11-24T08:13:17Z'),
+      relativeAgeMinutes: 0,
       viewsCount: 183,
       reactionsCount: 17,
       feedOrder: 3,
@@ -114,9 +124,9 @@ export function getVerifiedBaselineVideos(nowMs: number = Date.now()): FacebookV
       thumbnailUrl: '/src/assets/images/video-thumbs/1507625324804658.jpg',
       durationText: '13:44',
       durationSeconds: 824,
-      publishedText: 'a week ago',
-      publishedAtMs: nowMs - 8 * 86400_000,
-      relativeAgeMinutes: 11520,
+      publishedText: '',
+      publishedAtMs: Date.parse('2026-11-23T14:06:45Z'),
+      relativeAgeMinutes: 0,
       viewsCount: 150,
       reactionsCount: 9,
       feedOrder: 4,
@@ -132,9 +142,9 @@ export function getVerifiedBaselineVideos(nowMs: number = Date.now()): FacebookV
       thumbnailUrl: '/src/assets/images/video-thumbs/1419297407070155.jpg',
       durationText: '12:42',
       durationSeconds: 762,
-      publishedText: 'a week ago',
-      publishedAtMs: nowMs - 9 * 86400_000,
-      relativeAgeMinutes: 12960,
+      publishedText: '',
+      publishedAtMs: Date.parse('2026-11-22T18:06:44Z'),
+      relativeAgeMinutes: 0,
       viewsCount: 121,
       reactionsCount: 8,
       feedOrder: 5,
@@ -149,9 +159,9 @@ export function getVerifiedBaselineVideos(nowMs: number = Date.now()): FacebookV
       thumbnailUrl: '/src/assets/images/video-thumbs/1626817355327228.jpg',
       durationText: '4:56',
       durationSeconds: 296,
-      publishedText: 'a week ago',
-      publishedAtMs: nowMs - 10 * 86400_000,
-      relativeAgeMinutes: 13500,
+      publishedText: '',
+      publishedAtMs: Date.parse('2026-11-22T13:13:29Z'),
+      relativeAgeMinutes: 0,
       viewsCount: 111,
       reactionsCount: 15,
       feedOrder: 6,
@@ -166,9 +176,9 @@ export function getVerifiedBaselineVideos(nowMs: number = Date.now()): FacebookV
       thumbnailUrl: '/src/assets/images/video-thumbs/1448918506760884.jpg',
       durationText: '6:34',
       durationSeconds: 394,
-      publishedText: '2 weeks ago',
-      publishedAtMs: nowMs - 14 * 86400_000,
-      relativeAgeMinutes: 20160,
+      publishedText: '',
+      publishedAtMs: Date.parse('2026-11-17T16:19:47Z'),
+      relativeAgeMinutes: 0,
       viewsCount: 147,
       reactionsCount: 6,
       feedOrder: 7,
@@ -183,14 +193,26 @@ export function getVerifiedBaselineVideos(nowMs: number = Date.now()): FacebookV
       thumbnailUrl: '/src/assets/images/video-thumbs/1163942933300568.jpg',
       durationText: '2:14',
       durationSeconds: 134,
-      publishedText: '2 weeks ago',
-      publishedAtMs: nowMs - 16 * 86400_000,
-      relativeAgeMinutes: 23040,
+      publishedText: '',
+      publishedAtMs: Date.parse('2026-11-15T19:45:53Z'),
+      relativeAgeMinutes: 0,
       viewsCount: 185,
       reactionsCount: 11,
       feedOrder: 8,
     },
   ];
+
+  return snapshot.map((video) => {
+    const relativeAgeMinutes = Math.max(
+      0,
+      Math.round((nowMs - video.publishedAtMs) / 60_000),
+    );
+    return {
+      ...video,
+      relativeAgeMinutes,
+      publishedText: formatRelativeAgeLabel(relativeAgeMinutes, video.publishedAtMs),
+    };
+  });
 }
 
 export function buildBaselineVideoFeed(sortMode: VideoSortMode = 'latest') {
@@ -203,7 +225,7 @@ export function buildBaselineVideoFeed(sortMode: VideoSortMode = 'latest') {
 
   return {
     videos: rankFacebookVideos(cleaned, sortMode),
-    lastSyncedAt: new Date().toISOString(),
+    lastSyncedAt: BASELINE_SNAPSHOT_ISO,
     syncSource: 'cached' as const,
     facebookPageUrl: FACEBOOK_PAGE_URL,
     facebookVideosUrl: FACEBOOK_VIDEOS_URL,

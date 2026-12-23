@@ -89,6 +89,8 @@ export const CHURCH_MEDIA = {
   sanctuaryPrayer: '/src/assets/images/gpemww_fb_scripture_prayer.jpg',
   familyFirstHome: '/src/assets/images/gpemww_first_family.jpg',
   prayerKneeling: '/src/assets/images/gpemww_fb_prayer_kneeling.jpg',
+  charityPresentation:
+    '/src/assets/images/charity_presentation_children_families_1.jpg',
   charityWidows: '/src/assets/images/charity_widows_outreach_1796559524160.jpg',
   charityOrphans: '/src/assets/images/charity_orphans_support_1796559511346.jpg',
   leadershipMummyGo: '/src/assets/images/leadership_mummy_go.jpg',

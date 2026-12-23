@@ -2,8 +2,8 @@ import {
   deduplicateAndSortGalleryPhotos,
   type FacebookPhotoItem,
   type GallerySortMode,
-} from '../utils/facebookGalleryLogic';
-import { FACEBOOK_PAGE_ID, FACEBOOK_PAGE_URL } from './facebookBaselineVideos';
+} from '../utils/facebookGalleryLogic.js';
+import { FACEBOOK_PAGE_ID, FACEBOOK_PAGE_URL } from './facebookBaselineVideos.js';
 
 export const FACEBOOK_PHOTOS_URL =
   'https://www.facebook.com/profile.php?id=100080364799775&sk=photos';

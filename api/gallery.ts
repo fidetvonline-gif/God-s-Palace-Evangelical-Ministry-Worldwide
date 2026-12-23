@@ -3,9 +3,9 @@ import {
   sendJson,
   type ServerlessRequest,
   type ServerlessResponse,
-} from './_vercelTypes';
-import { getServerlessFacebookGalleryFeed } from './_facebookGallerySync';
-import type { GallerySortMode } from '../src/utils/facebookGalleryLogic';
+} from './_vercelTypes.js';
+import { getServerlessFacebookGalleryFeed } from './_facebookGallerySync.js';
+import type { GallerySortMode } from '../src/utils/facebookGalleryLogic.js';
 
 export default async function handler(req: ServerlessRequest, res: ServerlessResponse) {
   if (req.method && req.method !== 'GET') {

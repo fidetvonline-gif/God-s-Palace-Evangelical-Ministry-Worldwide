@@ -5,7 +5,7 @@ import {
   FACEBOOK_VIDEOS_FALLBACK_URL,
   FACEBOOK_VIDEOS_URL,
   getBundledVideoThumbnail,
-} from '../src/data/facebookBaselineVideos';
+} from '../src/data/facebookBaselineVideos.js';
 import {
   buildFacebookVideoEmbedUrl,
   extractFacebookVideosFromHtml,
@@ -17,8 +17,8 @@ import {
   rankFacebookVideos,
   type FacebookVideoItem,
   type VideoSortMode,
-} from '../src/utils/facebookVideoLogic';
-import { resolveFacebookPlayableStream } from '../src/utils/facebookStreamExtractor';
+} from '../src/utils/facebookVideoLogic.js';
+import { resolveFacebookPlayableStream } from '../src/utils/facebookStreamExtractor.js';
 
 const PUBLIC_FETCH_HEADERS = {
   'User-Agent':

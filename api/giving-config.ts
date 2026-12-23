@@ -1,9 +1,9 @@
-import { sendJson, type ServerlessRequest, type ServerlessResponse } from './_vercelTypes';
+import { sendJson, type ServerlessRequest, type ServerlessResponse } from './_vercelTypes.js';
 import {
   getDefaultGivingConfig,
   isValidAccountNumber,
   normalizeAccountNumber,
-} from '../src/utils/givingLogic';
+} from '../src/utils/givingLogic.js';
 
 export default async function handler(_req: ServerlessRequest, res: ServerlessResponse) {
   const envBank = (process.env.CHURCH_BANK_NAME || '').trim();

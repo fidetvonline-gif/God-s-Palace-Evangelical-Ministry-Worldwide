@@ -2,8 +2,8 @@ import {
   buildBaselineGalleryFeed,
   FACEBOOK_PHOTOS_FALLBACK_URL,
   FACEBOOK_PHOTOS_URL,
-} from '../src/data/facebookBaselineGallery';
-import { FACEBOOK_PAGE_ID, FACEBOOK_PAGE_URL } from '../src/data/facebookBaselineVideos';
+} from '../src/data/facebookBaselineGallery.js';
+import { FACEBOOK_PAGE_ID, FACEBOOK_PAGE_URL } from '../src/data/facebookBaselineVideos.js';
 import {
   classifyGalleryCategory,
   cleanFacebookPhotoCaption,
@@ -12,8 +12,8 @@ import {
   isSafeGalleryImageUrl,
   type FacebookPhotoItem,
   type GallerySortMode,
-} from '../src/utils/facebookGalleryLogic';
-import { isSafeFacebookUrl } from '../src/utils/facebookVideoLogic';
+} from '../src/utils/facebookGalleryLogic.js';
+import { isSafeFacebookUrl } from '../src/utils/facebookVideoLogic.js';
 
 const PUBLIC_FETCH_HEADERS = {
   'User-Agent':

@@ -1,6 +1,6 @@
-import { getQueryStringParam, sendJson, type ServerlessRequest, type ServerlessResponse } from './_vercelTypes';
-import { isSafeFacebookUrl } from '../src/utils/facebookVideoLogic';
-import { resolveFacebookPlayableStream } from '../src/utils/facebookStreamExtractor';
+import { getQueryStringParam, sendJson, type ServerlessRequest, type ServerlessResponse } from './_vercelTypes.js';
+import { isSafeFacebookUrl } from '../src/utils/facebookVideoLogic.js';
+import { resolveFacebookPlayableStream } from '../src/utils/facebookStreamExtractor.js';
 
 export default async function handler(req: ServerlessRequest, res: ServerlessResponse) {
   if (req.method && req.method !== 'GET') {

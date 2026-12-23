@@ -1,4 +1,4 @@
-import { sendJson, type ServerlessRequest, type ServerlessResponse } from './_vercelTypes';
+import { sendJson, type ServerlessRequest, type ServerlessResponse } from './_vercelTypes.js';
 
 export default async function handler(_req: ServerlessRequest, res: ServerlessResponse) {
   const apiKey = (

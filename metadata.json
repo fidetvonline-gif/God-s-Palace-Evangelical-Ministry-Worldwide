@@ -1,5 +1,5 @@
 {
-  "name": "Grace Harbor Church",
+  "name": "God's Palace Evangelical Ministry Worldwide",
   "description": "A welcoming church website featuring service schedules, leadership, ministries, activities, visitor connection, prayer requests, and contact forms.",
   "requestFramePermissions": ["geolocation"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://godspalaceevangelicalministryworldwide.org/sitemap.xml

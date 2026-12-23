@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calendar, Clock, ExternalLink, MapPin, Play } from 'lucide-react';
+import { ArrowRight, Clock, ExternalLink, MapPin, Play } from 'lucide-react';
 import { CHURCH_MEDIA, churchConfig } from '@/src/data/churchConfig';
 import { getBundledVideoThumbnail } from '@/src/data/facebookBaselineVideos';
 import { useFacebookVideos } from '../hooks/useFacebookVideos';
-import { filterActivities } from '../utils/churchLogic';
 import type { GivingConfig } from '../utils/givingLogic';
 import { safeReadJsonResponse } from '../utils/httpJson';
 import { FacebookVideoPlayer } from '../components/FacebookVideoPlayer';
@@ -41,7 +40,6 @@ export function HomePage() {
 
   const featuredServices = churchConfig.services.filter((s) => s.featuredOnHome);
   const featuredMinistries = churchConfig.ministries.filter((m) => m.featured).slice(0, 4);
-  const upcomingActivities = filterActivities(churchConfig.activities, 'upcoming').slice(0, 6);
   const seniorPastor = churchConfig.leadership.find((m) => m.isSeniorPastor);
 
   return (
@@ -151,7 +149,7 @@ export function HomePage() {
                 8:00 AM
               </p>
             </Link>
-            <Link to="/activities" className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
+            <Link to="/services" className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
               <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#DFC284]">
                 Mon Upperroom
               </p>
@@ -159,7 +157,7 @@ export function HomePage() {
                 5:00 &ndash; 6:30 PM
               </p>
             </Link>
-            <Link to="/activities" className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
+            <Link to="/services" className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
               <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#DFC284]">
                 Thu Bible Study
               </p>
@@ -637,90 +635,6 @@ export function HomePage() {
           </div>
         </section>
       )}
-
-      {/* 6. Upcoming Church Activities & Congregation Fellowship */}
-      <section className="py-16 sm:py-24 bg-white border-b border-[#E2DACB]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E2DACB] mb-10">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#8A6520]">
-                Life of the Church
-              </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#171614] mt-1">
-                Weekly Activities &amp; Programmes
-              </h2>
-            </div>
-            <Link
-              to="/activities"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#162A4C] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
-            >
-              <span>See full calendar</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <figure className="lg:col-span-5">
-              <div className="gallery-mat">
-                <div className="aspect-[4/3] overflow-hidden rounded border border-[#E2DACB]">
-                  <ResilientImage
-                    src={CHURCH_MEDIA.communityFellowship}
-                    alt="Multi-generational church family seated together with Bibles during worship at God's Palace Evangelical Ministry Worldwide"
-                    className="w-full h-full object-cover object-center"
-                    containerClassName="w-full h-full"
-                  />
-                </div>
-              </div>
-              <figcaption className="mt-3.5 font-serif italic text-sm text-[#57534E]">
-                Fig. 2 &mdash; Worshippers and families gathered in the sanctuary along Federal Polytechnic Ukana Annex Campus Road.
-              </figcaption>
-            </figure>
-
-            <div className="lg:col-span-7 divide-y divide-[#E2DACB] border-y border-[#E2DACB]">
-              {upcomingActivities.map((activity) => (
-                <article
-                  key={activity.id}
-                  className="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4"
-                >
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#78716C] tabular-nums">
-                      <span className="font-semibold text-[#14532D] uppercase tracking-wider">
-                        {activity.status}
-                      </span>
-                      <span aria-hidden="true">&middot;</span>
-                      <span>{activity.category}</span>
-                      <span aria-hidden="true">&middot;</span>
-                      <span className="inline-flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                        {activity.date}
-                      </span>
-                    </div>
-                    <h3 className="font-serif text-2xl font-semibold text-[#171614]">
-                      {activity.title}
-                    </h3>
-                    <p className="text-sm text-[#57534E] leading-relaxed max-w-xl">
-                      {activity.description}
-                    </p>
-                    <p className="text-xs text-[#78716C] pt-1 tabular-nums">
-                      {activity.time} &middot; {activity.venue}
-                    </p>
-                  </div>
-
-                  {activity.registrationHref && (
-                    <Link
-                      to={activity.registrationHref}
-                      className="inline-flex items-center gap-1 text-sm font-medium text-[#162A4C] hover:underline underline-offset-4 whitespace-nowrap shrink-0 mt-1"
-                    >
-                      <span>{activity.registrationLabel || 'Learn more'}</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </Link>
-                  )}
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 7. International Presence & Canada Registration */}
       <InternationalPresenceSection compact className="bg-[#FAF7F0]" />

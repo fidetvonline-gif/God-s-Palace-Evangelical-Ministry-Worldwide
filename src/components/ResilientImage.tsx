@@ -9,6 +9,7 @@ interface ResilientImageProps {
   containerClassName?: string;
   fallbackTitle?: string;
   loading?: 'eager' | 'lazy';
+  objectPosition?: string;
 }
 
 export function ResilientImage({
@@ -19,6 +20,7 @@ export function ResilientImage({
   containerClassName = '',
   fallbackTitle,
   loading = 'eager',
+  objectPosition,
 }: ResilientImageProps) {
   const [activeSrc, setActiveSrc] = useState<string | undefined>(src || fallbackSrc);
   const [hasError, setHasError] = useState(false);
@@ -59,6 +61,7 @@ export function ResilientImage({
         setHasError(true);
       }}
       className={className}
+      style={objectPosition ? { objectPosition } : undefined}
     />
   );
 }

@@ -27,7 +27,7 @@ interface NavSubItem {
 const DROPDOWN_MENUS: Record<DropdownKey, { label: string; routes: string[]; items: NavSubItem[] }> = {
   ministry: {
     label: 'Ministry',
-    routes: ['/about', '/leadership'],
+    routes: ['/about', '/leadership', '/charity'],
     items: [
       {
         to: '/about',
@@ -38,6 +38,11 @@ const DROPDOWN_MENUS: Record<DropdownKey, { label: string; routes: string[]; ite
         to: '/leadership',
         label: 'Founder & Leadership',
         description: 'Rev. Dr. Anthony Omorogieva & ministry council',
+      },
+      {
+        to: '/charity',
+        label: 'Charity & Welfare Outreach',
+        description: 'Care for widows, widowers, orphans & the less privileged',
       },
       {
         to: '/about#international',
@@ -112,6 +117,7 @@ const MOBILE_NAV_GROUPS = [
   {
     heading: 'Stewardship & Connect',
     links: [
+      { to: '/charity', label: 'Charity & Welfare Outreach' },
       { to: '/give', label: 'Tithes & Offerings' },
       { to: '/register', label: 'Member Registration' },
       { to: '/prayer', label: 'Prayer Request' },
@@ -668,6 +674,11 @@ export function Layout() {
                     Care &amp; Action
                   </h2>
                   <ul className="space-y-2 text-sm text-[#D6D3CD]">
+                    <li>
+                      <Link to="/charity" className="hover:text-white transition-colors">
+                        Charity &amp; Welfare Outreach
+                      </Link>
+                    </li>
                     <li>
                       <Link to="/visit" className="hover:text-white transition-colors">
                         Plan Your Visit

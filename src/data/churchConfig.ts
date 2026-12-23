@@ -14,6 +14,8 @@ export interface LeadershipMember {
   role: string;
   isSeniorPastor?: boolean;
   photo?: string;
+  photoAlt?: string;
+  photoPosition?: string;
   bio: string;
   email?: string;
 }
@@ -89,6 +91,9 @@ export const CHURCH_MEDIA = {
   prayerKneeling: '/src/assets/images/gpemww_fb_prayer_kneeling.jpg',
   charityWidows: '/src/assets/images/charity_widows_outreach_1796559524160.jpg',
   charityOrphans: '/src/assets/images/charity_orphans_support_1796559511346.jpg',
+  leadershipMummyGo: '/src/assets/images/leadership_mummy_go.jpg',
+  leadershipSamuelBako: '/src/assets/images/leadership_samuel_bako.jpg',
+  leadershipMonarchGbakeji: '/src/assets/images/leadership_monarch_gbakeji.jpg',
 } as const;
 
 export const churchConfig = {
@@ -286,6 +291,36 @@ export const churchConfig = {
       photo: CHURCH_MEDIA.pastorPortrait,
       bio: 'Affectionately known as "Daddy G.O.," Rev. Dr. Omorogieva is a dynamic preacher of the Gospel, mentor to youths and students, Management lecturer, and Acting Director of Academic Planning at Federal Polytechnic Ukana.',
       email: 'gpemww@gmail.com',
+    },
+    {
+      id: 'church-administrator',
+      name: 'Rev. (Mrs) Evangelistal Omorogieva (Mummy G.O)',
+      departmentTag: 'Church Administration',
+      role: 'Church Administrator',
+      photo: CHURCH_MEDIA.leadershipMummyGo,
+      photoAlt: 'Rev. (Mrs) Evangelistal Omorogieva (Mummy G.O), Church Administrator of God\'s Palace Evangelical Ministry Worldwide',
+      photoPosition: 'center 18%',
+      bio: 'Serves as Church Administrator of God\'s Palace Evangelical Ministry Worldwide.',
+    },
+    {
+      id: 'assistant-church-admin',
+      name: 'Pst. Samuel Kenneth Bako',
+      departmentTag: 'Church Administration',
+      role: 'Assistant Church Admin',
+      photo: CHURCH_MEDIA.leadershipSamuelBako,
+      photoAlt: 'Pst. Samuel Kenneth Bako, Assistant Church Admin, pictured with his wife Sis Seno Kenneth',
+      photoPosition: 'center 22%',
+      bio: 'Serves as Assistant Church Admin. Happily married to Sis Seno Kenneth.',
+    },
+    {
+      id: 'second-assistant-church-admin',
+      name: 'Pst. Monarch Oghenemehga Gbakeji',
+      departmentTag: 'Church Administration & Youth',
+      role: 'Second Assistant Church Admin / Youth Pastor',
+      photo: CHURCH_MEDIA.leadershipMonarchGbakeji,
+      photoAlt: 'Pst. Monarch Oghenemehga Gbakeji, Second Assistant Church Admin and Youth Pastor',
+      photoPosition: 'center 12%',
+      bio: 'Serves as Second Assistant Church Admin and Youth Pastor.',
     },
     {
       id: 'assistant-pastors',
@@ -670,7 +705,24 @@ export const churchConfig = {
           'To care for the orphans by nurturing children with school supplies, nourishing meals, and godly mentorship.',
       },
     ],
+    // Gallery: add new charity photos here (copy file into src/assets/images/ first).
     photos: [
+      {
+        id: 'charity-presentation-1',
+        src: '/src/assets/images/charity_presentation_children_families_1.jpg',
+        alt: 'Charity presentation to children and families at God\'s Palace Evangelical Ministry Worldwide',
+        title: 'Charity Presentation to Children & Families',
+        caption:
+          'Sharing practical love and support with children and families through our charity outreach.',
+      },
+      {
+        id: 'charity-presentation-2',
+        src: '/src/assets/images/charity_presentation_children_families_2.jpg',
+        alt: 'Charity presentation to children and families at God\'s Palace Evangelical Ministry Worldwide',
+        title: 'Caring for Children & Families',
+        caption:
+          'Our Welfare & Benevolence Outreach standing beside children and families in our community.',
+      },
       {
         id: 'widows-provisions',
         src: '/src/assets/images/charity_widows_outreach_1796559524160.jpg',

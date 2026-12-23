@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
-import { generateCleanVideoTitle, type FacebookVideoItem } from '../utils/facebookVideoLogic.ts';
+import { generateCleanVideoTitle, type FacebookVideoItem } from '../utils/facebookVideoLogic.js';
 
 interface CachedTitleEntry {
   title: string;

@@ -1,10 +1,10 @@
 import nodemailer from 'nodemailer';
-import { formatBranchLabel, type SubmissionPayload } from '../utils/churchLogic';
+import { formatBranchLabel, type SubmissionPayload } from '../utils/churchLogic.js';
 import {
   formatGivingAmount,
   getGivingCategory,
   type GivingSubmissionInput,
-} from '../utils/givingLogic';
+} from '../utils/givingLogic.js';
 
 export interface EmailDispatchResult {
   delivered: boolean;

@@ -12,16 +12,16 @@ import {
   type FacebookPhotoItem,
   type GallerySortMode,
   type RawFacebookPhotoCard,
-} from '../utils/facebookGalleryLogic.ts';
-import { isSafeFacebookUrl } from '../utils/facebookVideoLogic.ts';
+} from '../utils/facebookGalleryLogic.js';
+import { isSafeFacebookUrl } from '../utils/facebookVideoLogic.js';
 import {
   FACEBOOK_PHOTOS_FALLBACK_URL,
   FACEBOOK_PHOTOS_URL,
   getBundledGalleryFallback,
   getVerifiedBaselineGalleryPhotos,
-} from '../data/facebookBaselineGallery.ts';
-import { FACEBOOK_PAGE_ID, FACEBOOK_PAGE_URL } from '../data/facebookBaselineVideos.ts';
-import { enrichMissingPhotoCaptions } from './galleryCaptioner.ts';
+} from '../data/facebookBaselineGallery.js';
+import { FACEBOOK_PAGE_ID, FACEBOOK_PAGE_URL } from '../data/facebookBaselineVideos.js';
+import { enrichMissingPhotoCaptions } from './galleryCaptioner.js';
 
 export { FACEBOOK_PAGE_ID, FACEBOOK_PAGE_URL, FACEBOOK_PHOTOS_URL };
 

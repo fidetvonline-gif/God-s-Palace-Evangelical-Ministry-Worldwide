@@ -16,15 +16,16 @@ import {
   type FacebookVideoItem,
   type RawFacebookCard,
   type VideoSortMode,
-} from '../utils/facebookVideoLogic.ts';
-import { applyAutomaticVideoTitles } from './videoAutoTitler.ts';
-import { resolveFacebookPlayableStream } from '../utils/facebookStreamExtractor.ts';
+} from '../utils/facebookVideoLogic.js';
+import { applyAutomaticVideoTitles } from './videoAutoTitler.js';
+import { resolveFacebookPlayableStream } from '../utils/facebookStreamExtractor.js';
 import {
+  BASELINE_SNAPSHOT_ISO,
   FACEBOOK_PAGE_ID,
   FACEBOOK_PAGE_URL,
   FACEBOOK_VIDEOS_URL,
   getVerifiedBaselineVideos,
-} from '../data/facebookBaselineVideos.ts';
+} from '../data/facebookBaselineVideos.js';
 
 export { FACEBOOK_PAGE_ID, FACEBOOK_PAGE_URL, FACEBOOK_VIDEOS_URL };
 
@@ -488,7 +489,7 @@ export async function syncFacebookVideosNow(): Promise<VideoFeedSnapshot> {
 
     const fallback: VideoFeedSnapshot = {
       videos: cleanedBaseline,
-      lastSyncedAt: attemptIso,
+      lastSyncedAt: BASELINE_SNAPSHOT_ISO,
       lastAttemptAt: attemptIso,
       syncSource: 'cached',
       facebookPageUrl: FACEBOOK_PAGE_URL,
@@ -539,7 +540,7 @@ export async function getRankedFacebookVideos(sortMode: VideoSortMode = 'latest'
           title: generateCleanVideoTitle(v.title, v.durationSeconds),
           titleSource: 'auto' as const,
         })),
-        lastSyncedAt: new Date().toISOString(),
+        lastSyncedAt: BASELINE_SNAPSHOT_ISO,
         lastAttemptAt: new Date().toISOString(),
         syncSource: 'cached',
         facebookPageUrl: FACEBOOK_PAGE_URL,

@@ -5,7 +5,7 @@ import {
   classifyGalleryCategory,
   type FacebookPhotoItem,
   type GalleryCategory,
-} from '../utils/facebookGalleryLogic.ts';
+} from '../utils/facebookGalleryLogic.js';
 
 interface CachedPhotoCaptionEntry {
   caption: string;

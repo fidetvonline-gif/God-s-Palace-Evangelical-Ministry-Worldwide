@@ -48,7 +48,7 @@ const DROPDOWN_MENUS: Record<DropdownKey, { label: string; routes: string[]; ite
   },
   worship: {
     label: 'Worship',
-    routes: ['/services', '/ministries', '/activities'],
+    routes: ['/services', '/ministries'],
     items: [
       {
         to: '/services',
@@ -59,11 +59,6 @@ const DROPDOWN_MENUS: Record<DropdownKey, { label: string; routes: string[]; ite
         to: '/ministries',
         label: 'Ministries & Departments',
         description: 'Choir, ushering, youth, children, prayer & missions',
-      },
-      {
-        to: '/activities',
-        label: 'Activities & Calendar',
-        description: 'Days of activities, programmes & special ministry events',
       },
       {
         to: '/gallery',
@@ -110,7 +105,6 @@ const MOBILE_NAV_GROUPS = [
     links: [
       { to: '/services', label: 'Service Schedule' },
       { to: '/ministries', label: 'Ministries & Departments' },
-      { to: '/activities', label: 'Activities & Calendar' },
       { to: '/gallery', label: 'Photo Gallery' },
       { to: '/videos', label: 'Sermons & Videos' },
     ],
@@ -687,11 +681,6 @@ export function Layout() {
                     <li>
                       <Link to="/register" className="hover:text-white transition-colors">
                         Member Register
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/activities" className="hover:text-white transition-colors">
-                        Activities &amp; Calendar
                       </Link>
                     </li>
                     <li>

@@ -54,10 +54,41 @@ export function HomePage() {
               <h1 className="font-serif text-[2rem] md:text-[2.65rem] lg:text-[3.25rem] font-semibold leading-[1.06] tracking-[-0.015em] text-[#FAF7F0] drop-shadow-sm">
                 {churchConfig.identity.welcomeHeadline}
               </h1>
-              <p className="mt-2 text-sm md:text-base text-[#E7E2D8] max-w-xl">
-                Headquartered in Ikot Anwa, Ukana, Nigeria &middot; Canada Church Office in
-                Georgetown, ON.
-              </p>
+              <div className="mt-2.5 space-y-1 text-[13px] leading-relaxed text-[#E7E2D8] max-w-2xl">
+                <p>
+                  <strong className="font-semibold text-[#DFC284]">Nigeria HQ:</strong>{' '}
+                  {churchConfig.contact.fullAddress}
+                </p>
+                <p>
+                  <strong className="font-semibold text-[#DFC284]">Canada Office:</strong>{' '}
+                  {churchConfig.contact.canadaAddress} &middot;{' '}
+                  <a
+                    href={`tel:${churchConfig.contact.canadaPhone.replace(/[^+\d]/g, '')}`}
+                    className="underline-offset-4 hover:text-white hover:underline"
+                  >
+                    {churchConfig.contact.canadaPhone}
+                  </a>
+                </p>
+                <p>
+                  <strong className="font-semibold text-[#DFC284]">
+                    For Counseling/Prayer Contact:
+                  </strong>{' '}
+                  Tel/WhatsApp{' '}
+                  <a
+                    href={churchConfig.contact.phoneHref}
+                    className="underline-offset-4 hover:text-white hover:underline"
+                  >
+                    {churchConfig.contact.phone}
+                  </a>{' '}
+                  &middot;{' '}
+                  <a
+                    href={`mailto:${churchConfig.contact.email}`}
+                    className="underline-offset-4 hover:text-white hover:underline"
+                  >
+                    {churchConfig.contact.email}
+                  </a>
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 shrink-0">
@@ -96,10 +127,41 @@ export function HomePage() {
           <h1 className="font-serif text-[2rem] font-semibold leading-[1.08] tracking-[-0.015em] text-[#FAF7F0]">
             {churchConfig.identity.welcomeHeadline}
           </h1>
-          <p className="mt-2.5 text-sm text-[#DED8CC] leading-relaxed">
-            Headquartered in Ikot Anwa, Ukana, Nigeria &middot; Canada Church Office in Georgetown,
-            ON.
-          </p>
+          <div className="mt-3 space-y-1.5 text-[13px] leading-relaxed text-[#DED8CC]">
+            <p>
+              <strong className="font-semibold text-[#DFC284]">Nigeria HQ:</strong>{' '}
+              {churchConfig.contact.fullAddress}
+            </p>
+            <p>
+              <strong className="font-semibold text-[#DFC284]">Canada Office:</strong>{' '}
+              {churchConfig.contact.canadaAddress} &middot;{' '}
+              <a
+                href={`tel:${churchConfig.contact.canadaPhone.replace(/[^+\d]/g, '')}`}
+                className="underline-offset-4 hover:text-white hover:underline"
+              >
+                {churchConfig.contact.canadaPhone}
+              </a>
+            </p>
+            <p>
+              <strong className="font-semibold text-[#DFC284]">
+                For Counseling/Prayer Contact:
+              </strong>{' '}
+              Tel/WhatsApp{' '}
+              <a
+                href={churchConfig.contact.phoneHref}
+                className="underline-offset-4 hover:text-white hover:underline"
+              >
+                {churchConfig.contact.phone}
+              </a>{' '}
+              &middot;{' '}
+              <a
+                href={`mailto:${churchConfig.contact.email}`}
+                className="underline-offset-4 hover:text-white hover:underline"
+              >
+                {churchConfig.contact.email}
+              </a>
+            </p>
+          </div>
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <Link
               to="/visit"

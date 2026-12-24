@@ -99,7 +99,6 @@ const MOBILE_NAV_GROUPS = [
   {
     heading: 'Ministry',
     links: [
-      { to: '/', label: 'Home' },
       { to: '/about', label: 'About Us & Beliefs' },
       { to: '/leadership', label: 'Founder & Leadership' },
       { to: '/about#international', label: 'Nigeria & Canada Offices' },
@@ -196,7 +195,7 @@ export function Layout() {
               &middot;{' '}
               <a
                 href={churchConfig.contact.phoneHref}
-                className="hover:text-white transition-colors"
+                className="inline-flex items-center min-h-[44px] hover:text-white transition-colors"
               >
                 {churchConfig.contact.phone}
               </a>
@@ -209,7 +208,7 @@ export function Layout() {
               ON &middot;{' '}
               <a
                 href={`tel:${churchConfig.contact.canadaPhone.replace(/[^\d+]/g, '')}`}
-                className="hover:text-white transition-colors"
+                className="inline-flex items-center min-h-[44px] hover:text-white transition-colors"
               >
                 {churchConfig.contact.canadaPhone}
               </a>
@@ -219,7 +218,7 @@ export function Layout() {
           <div className="flex items-center gap-4 shrink-0">
             <a
               href={`mailto:${churchConfig.contact.email}`}
-              className="hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[44px] hover:text-white transition-colors"
             >
               {churchConfig.contact.email}
             </a>
@@ -261,6 +260,20 @@ export function Layout() {
             aria-label="Primary"
             className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#57534E]"
           >
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) =>
+                `inline-flex items-center min-h-[44px] border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                  isActive
+                    ? 'text-[#162A4C] border-[#162A4C]'
+                    : 'border-transparent hover:text-[#171614]'
+                }`
+              }
+            >
+              Home
+            </NavLink>
+
             {(['ministry', 'worship'] as DropdownKey[]).map((key) => {
               const group = DROPDOWN_MENUS[key];
               const active = isGroupActive(group.routes);
@@ -277,7 +290,7 @@ export function Layout() {
                     aria-expanded={isOpen}
                     aria-haspopup="true"
                     onClick={() => setOpenDropdown((prev) => (prev === key ? null : key))}
-                    className={`inline-flex items-center gap-1 py-2 border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                    className={`inline-flex items-center gap-1 min-h-[44px] border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 ${
                       active || isOpen
                         ? 'text-[#162A4C] border-[#162A4C]'
                         : 'border-transparent hover:text-[#171614]'
@@ -331,7 +344,7 @@ export function Layout() {
             <NavLink
               to="/gallery"
               className={({ isActive }) =>
-                `py-2 border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                `inline-flex items-center min-h-[44px] border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'text-[#162A4C] border-[#162A4C]'
                     : 'border-transparent hover:text-[#171614]'
@@ -344,7 +357,7 @@ export function Layout() {
             <NavLink
               to="/videos"
               className={({ isActive }) =>
-                `py-2 border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                `inline-flex items-center min-h-[44px] border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'text-[#162A4C] border-[#162A4C]'
                     : 'border-transparent hover:text-[#171614]'
@@ -357,7 +370,7 @@ export function Layout() {
             <NavLink
               to="/give"
               className={({ isActive }) =>
-                `py-2 border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                `inline-flex items-center min-h-[44px] border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'text-[#162A4C] border-[#162A4C]'
                     : 'border-transparent hover:text-[#171614]'
@@ -383,7 +396,7 @@ export function Layout() {
                     aria-expanded={isOpen}
                     aria-haspopup="true"
                     onClick={() => setOpenDropdown((prev) => (prev === key ? null : key))}
-                    className={`inline-flex items-center gap-1 py-2 border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                    className={`inline-flex items-center gap-1 min-h-[44px] border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 ${
                       active || isOpen
                         ? 'text-[#162A4C] border-[#162A4C]'
                         : 'border-transparent hover:text-[#171614]'
@@ -439,7 +452,7 @@ export function Layout() {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               to="/visit"
-              className="hidden sm:inline-flex items-center px-4 py-2 text-xs sm:text-sm btn-sanctuary whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center min-h-[44px] px-4 py-2 text-xs sm:text-sm btn-sanctuary whitespace-nowrap shrink-0"
             >
               Plan Your Visit
             </Link>
@@ -468,6 +481,18 @@ export function Layout() {
             aria-label="Mobile Navigation"
             className="lg:hidden border-t border-[#E2DACB] bg-white px-5 py-6 space-y-5 max-h-[82vh] overflow-y-auto shadow-xl"
           >
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) =>
+                `flex items-center justify-between px-3 min-h-[48px] rounded-md text-base font-semibold transition-colors ${
+                  isActive ? 'bg-[#162A4C] text-white' : 'bg-[#F2EDE2] text-[#162A4C]'
+                }`
+              }
+            >
+              <span>Home</span>
+              <ArrowRight className="w-4 h-4 opacity-70" aria-hidden="true" />
+            </NavLink>
             {MOBILE_NAV_GROUPS.map((group) => (
               <div key={group.heading} className="space-y-1">
                 <p className="px-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#8A6520]">
@@ -532,7 +557,7 @@ export function Layout() {
 
       {/* Flagship Institutional Sanctuary Footer */}
       <footer className="border-t-2 border-[#8A6520]/55 bg-[#10141D] text-[#D6D3CD]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-28 lg:pb-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-10">
             {/* Column 1: Identity & Core Channels */}
             <div className="md:col-span-4 space-y-5">
@@ -550,7 +575,7 @@ export function Layout() {
                   <Mail className="w-4 h-4 text-[#DFC284] shrink-0" aria-hidden="true" />
                   <a
                     href={`mailto:${churchConfig.contact.email}`}
-                    className="text-[#FAF7F0] hover:text-[#DFC284] transition-colors"
+                    className="inline-flex items-center min-h-[44px] text-[#FAF7F0] hover:text-[#DFC284] transition-colors break-all"
                   >
                     {churchConfig.contact.email}
                   </a>
@@ -561,7 +586,7 @@ export function Layout() {
                     href={whatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#FAF7F0] hover:text-[#DFC284] transition-colors tabular-nums"
+                    className="inline-flex items-center min-h-[44px] text-[#FAF7F0] hover:text-[#DFC284] transition-colors tabular-nums"
                   >
                     WhatsApp Office ({churchConfig.contact.whatsappDisplay})
                   </a>
@@ -593,7 +618,7 @@ export function Layout() {
                   </p>
                   <p className="flex items-center gap-2 tabular-nums text-[#FAF7F0]">
                     <Phone className="w-3.5 h-3.5 text-[#DFC284] shrink-0" aria-hidden="true" />
-                    <a href={churchConfig.contact.phoneHref} className="hover:text-[#DFC284]">
+                    <a href={churchConfig.contact.phoneHref} className="inline-flex items-center min-h-[44px] hover:text-[#DFC284]">
                       {churchConfig.contact.phone} (Call &amp; WhatsApp)
                     </a>
                   </p>
@@ -619,7 +644,7 @@ export function Layout() {
                     <Phone className="w-3.5 h-3.5 text-[#DFC284] shrink-0" aria-hidden="true" />
                     <a
                       href={`tel:${churchConfig.contact.canadaPhone.replace(/[^\d+]/g, '')}`}
-                      className="hover:text-[#DFC284]"
+                      className="inline-flex items-center min-h-[44px] hover:text-[#DFC284]"
                     >
                       {churchConfig.contact.canadaPhone}
                     </a>
@@ -637,32 +662,32 @@ export function Layout() {
                   </h2>
                   <ul className="space-y-2 text-sm text-[#D6D3CD]">
                     <li>
-                      <Link to="/about" className="hover:text-white transition-colors">
+                      <Link to="/about" className="inline-flex items-center min-h-[44px] hover:text-white transition-colors">
                         About Us
                       </Link>
                     </li>
                     <li>
-                      <Link to="/leadership" className="hover:text-white transition-colors">
+                      <Link to="/leadership" className="inline-flex items-center min-h-[44px] hover:text-white transition-colors">
                         General Overseer
                       </Link>
                     </li>
                     <li>
-                      <Link to="/services" className="hover:text-white transition-colors">
+                      <Link to="/services" className="inline-flex items-center min-h-[44px] hover:text-white transition-colors">
                         Service Times
                       </Link>
                     </li>
                     <li>
-                      <Link to="/ministries" className="hover:text-white transition-colors">
+                      <Link to="/ministries" className="inline-flex items-center min-h-[44px] hover:text-white transition-colors">
                         Ministries
                       </Link>
                     </li>
                     <li>
-                      <Link to="/gallery" className="hover:text-white transition-colors">
+                      <Link to="/gallery" className="inline-flex items-center min-h-[44px] hover:text-white transition-colors">
                         Photo Gallery
                       </Link>
                     </li>
                     <li>
-                      <Link to="/videos" className="hover:text-white transition-colors">
+                      <Link to="/videos" className="inline-flex items-center min-h-[44px] hover:text-white transition-colors">
                         Sermon Archive
                       </Link>
                     </li>
@@ -675,27 +700,27 @@ export function Layout() {
                   </h2>
                   <ul className="space-y-2 text-sm text-[#D6D3CD]">
                     <li>
-                      <Link to="/charity" className="hover:text-white transition-colors">
+                      <Link to="/charity" className="inline-flex items-center min-h-[44px] hover:text-white transition-colors">
                         Charity &amp; Welfare Outreach
                       </Link>
                     </li>
                     <li>
-                      <Link to="/visit" className="hover:text-white transition-colors">
+                      <Link to="/visit" className="inline-flex items-center min-h-[44px] hover:text-white transition-colors">
                         Plan Your Visit
                       </Link>
                     </li>
                     <li>
-                      <Link to="/prayer" className="hover:text-white transition-colors">
+                      <Link to="/prayer" className="inline-flex items-center min-h-[44px] hover:text-white transition-colors">
                         Prayer Request
                       </Link>
                     </li>
                     <li>
-                      <Link to="/register" className="hover:text-white transition-colors">
+                      <Link to="/register" className="inline-flex items-center min-h-[44px] hover:text-white transition-colors">
                         Member Register
                       </Link>
                     </li>
                     <li>
-                      <Link to="/contact" className="hover:text-white transition-colors">
+                      <Link to="/contact" className="inline-flex items-center min-h-[44px] hover:text-white transition-colors">
                         Contact &amp; Maps
                       </Link>
                     </li>
@@ -728,28 +753,28 @@ export function Layout() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="inline-flex items-center min-h-[44px] hover:text-white transition-colors"
                 >
                   {social.label}
                 </a>
               ))}
               <span aria-hidden="true">&middot;</span>
-              <Link to="/prayer" className="hover:text-white transition-colors">
+              <Link to="/prayer" className="inline-flex items-center min-h-[44px] hover:text-white transition-colors">
                 Confidential Prayer
               </Link>
               <span aria-hidden="true">&middot;</span>
-              <Link to="/contact" className="hover:text-white transition-colors">
+              <Link to="/contact" className="inline-flex items-center min-h-[44px] hover:text-white transition-colors">
                 Nigeria &amp; Canada Offices
               </Link>
               <span aria-hidden="true">&middot;</span>
-              <Link to="/download" className="hover:text-white transition-colors">
+              <Link to="/download" className="inline-flex items-center min-h-[44px] hover:text-white transition-colors">
                 Download
               </Link>
               <span aria-hidden="true">&middot;</span>
               <button
                 type="button"
                 onClick={scrollToTop}
-                className="inline-flex items-center gap-1 text-[#DFC284] hover:text-white transition-colors"
+                className="inline-flex items-center min-h-[44px] gap-1 text-[#DFC284] hover:text-white transition-colors"
               >
                 <span>Back to top</span>
                 <ArrowUp className="w-3 h-3" aria-hidden="true" />
@@ -758,6 +783,27 @@ export function Layout() {
           </div>
         </div>
       </footer>
+      {/* Sticky mobile action bar (small screens only) */}
+      {!mobileMenuOpen && (
+        <div
+          className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#DED8CC] bg-[#FAF7F0]/97 backdrop-blur-md px-4 pt-2.5"
+          style={{ paddingBottom: 'max(0.625rem, env(safe-area-inset-bottom))' }}
+        >
+          <div className="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+            <Link to="/visit" className="btn-sanctuary min-h-[48px] px-3 text-sm text-center">
+              Plan Your Visit
+            </Link>
+            <a
+              href={whatsAppHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center min-h-[48px] px-3 text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors"
+            >
+              WhatsApp Us
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

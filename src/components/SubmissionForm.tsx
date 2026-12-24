@@ -145,53 +145,6 @@ export function SubmissionForm({
     };
   };
 
-  const buildDraftPayload = (): SubmissionPayload => {
-    if (mode === 'prayer') {
-      return {
-        type: 'prayer',
-        fullName: fullName.trim() || undefined,
-        contactInfo: contactInfo.trim() || undefined,
-        prayerRequest: prayerRequest.trim() || 'Please stand with me in prayer.',
-        privacyPreference,
-        consent: true,
-      };
-    }
-    if (mode === 'visitor') {
-      return {
-        type: 'visitor',
-        fullName: fullName.trim() || 'Guest',
-        phone: phone.trim() || 'Not provided',
-        email: email.trim() || undefined,
-        visitDate: visitDate || undefined,
-        preferredBranch,
-        message: message.trim() || undefined,
-        consent: true,
-      };
-    }
-    if (mode === 'member') {
-      return {
-        type: 'member',
-        fullName: fullName.trim() || 'New Member',
-        phone: phone.trim() || 'Not provided',
-        email: email.trim() || 'Not provided',
-        preferredBranch,
-        address: address.trim() || undefined,
-        departmentInterest: departmentInterest.trim() || undefined,
-        message: message.trim() || undefined,
-        consent: true,
-      };
-    }
-    return {
-      type: 'contact',
-      fullName: fullName.trim() || 'Enquirer',
-      email: email.trim() || 'Not provided',
-      phone: phone.trim() || undefined,
-      preferredBranch,
-      subject: subject.trim() || 'Church Office Enquiry',
-      message: message.trim() || 'Hello God’s Palace Evangelical Ministry Worldwide.',
-    };
-  };
-
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -266,12 +219,37 @@ export function SubmissionForm({
     }
   };
 
-  const draftPayload = buildDraftPayload();
-  const directEmailHref = buildSubmissionEmailHref(churchConfig.contact.email, draftPayload);
-  const directWhatsAppHref = buildSubmissionWhatsAppUrl(
-    churchConfig.contact.whatsappNumber,
-    draftPayload,
-  );
+  // Direct send: validate required fields first, then open WhatsApp or the
+  // visitor's mail app with every filled field pre-filled (URL-encoded).
+  const handleDirectSend = (channel: 'whatsapp' | 'email') => {
+    setSubmitError(null);
+    const check = validateSubmission(buildPayload());
+    if (!check.valid || !check.sanitized) {
+      setErrors(check.errors);
+      setSubmitError(
+        check.errors.form ||
+          'Please complete the highlighted fields first, then choose WhatsApp or Email.',
+      );
+      requestAnimationFrame(() => {
+        document
+          .querySelector<HTMLElement>('[aria-invalid="true"]')
+          ?.focus({ preventScroll: false });
+      });
+      return;
+    }
+    setErrors({});
+    if (channel === 'whatsapp') {
+      window.open(
+        buildSubmissionWhatsAppUrl(churchConfig.contact.whatsappNumber, check.sanitized),
+        '_blank',
+        'noopener,noreferrer',
+      );
+    } else {
+      const recipient =
+        mode === 'prayer' ? churchConfig.contact.prayerEmail : churchConfig.contact.email;
+      window.location.href = buildSubmissionEmailHref(recipient, check.sanitized);
+    }
+  };
 
   if (receipt) {
     return (
@@ -325,20 +303,20 @@ export function SubmissionForm({
               href={receipt.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors whitespace-nowrap"
+              className="inline-flex min-h-[48px] flex-1 sm:flex-none items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>Send via WhatsApp ({churchConfig.contact.phone})</span>
             </a>
             <a
               href={receipt.mailtoHref}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#162A4C] bg-white border border-[#162A4C] rounded-md hover:bg-[#162A4C] hover:text-white transition-colors whitespace-nowrap"
+              className="inline-flex min-h-[48px] flex-1 sm:flex-none items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-[#162A4C] bg-white border border-[#162A4C] rounded-md hover:bg-[#162A4C] hover:text-white transition-colors whitespace-nowrap"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
               <span>
                 {receipt.emailDelivered
-                  ? `Email Copy (${receipt.notificationEmail})`
-                  : `Send to ${receipt.notificationEmail}`}
+                  ? `Send Email Copy (${receipt.notificationEmail})`
+                  : `Send via Email (${receipt.notificationEmail})`}
               </span>
             </a>
           </div>
@@ -1127,32 +1105,32 @@ export function SubmissionForm({
           </span>
         </button>
 
-        <div className="pt-4 border-t border-[#E2DACB] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#57534E]">
-          <span>
-            Direct delivery to{' '}
-            <strong className="font-medium text-[#171614]">{churchConfig.contact.email}</strong> or
-            official WhatsApp:
-          </span>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <a
-              href={directWhatsAppHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-medium text-[#14532D] hover:underline underline-offset-4 whitespace-nowrap"
+        <div className="pt-4 border-t border-[#E2DACB] space-y-3">
+          <p className="text-sm text-[#57534E]">
+            Prefer to send it yourself? Fill the form, then choose one — your details open
+            pre-filled, ready to send:
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => handleDirectSend('whatsapp')}
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors whitespace-nowrap"
             >
-              <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>WhatsApp ({churchConfig.contact.phone})</span>
-            </a>
-            <span aria-hidden="true" className="text-[#C6BEB0]">
-              &middot;
-            </span>
-            <a
-              href={directEmailHref}
-              className="inline-flex items-center gap-1.5 font-medium text-[#162A4C] hover:underline underline-offset-4 whitespace-nowrap"
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Send via WhatsApp ({churchConfig.contact.phone})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleDirectSend('email')}
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[#162A4C] bg-white border border-[#162A4C] rounded-md hover:bg-[#162A4C] hover:text-white transition-colors whitespace-nowrap"
             >
-              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Email ({churchConfig.contact.email})</span>
-            </a>
+              <Mail className="w-4 h-4" aria-hidden="true" />
+              <span>
+                Send via Email (
+                {mode === 'prayer' ? churchConfig.contact.prayerEmail : churchConfig.contact.email}
+                )
+              </span>
+            </button>
           </div>
         </div>
       </div>

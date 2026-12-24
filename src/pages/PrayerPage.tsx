@@ -9,7 +9,7 @@ export function PrayerPage() {
     churchConfig.contact.whatsappNumber,
     "Hello God's Palace Evangelical Ministry Worldwide (GPEMWW), I would like to share a confidential prayer request:",
   );
-  const prayerEmailHref = `mailto:${encodeURIComponent(churchConfig.contact.prayerEmail)}?subject=${encodeURIComponent(
+  const prayerEmailHref = `mailto:${churchConfig.contact.prayerEmail}?subject=${encodeURIComponent(
     '[GPEMWW Prayer Request] Confidential Petition',
   )}`;
 

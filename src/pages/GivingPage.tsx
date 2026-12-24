@@ -272,23 +272,47 @@ export function GivingPage() {
     `Narration: ${narrationPreview}`,
   ].join('\n');
 
-  const whatsAppConfirmHref = receipt
-    ? buildWhatsAppUrl(
-        churchConfig.contact.whatsappNumber,
-        `Hello God's Palace Evangelical Ministry Worldwide (GPEMWW), I have just transferred my ${getGivingCategory(receipt.category).label} of ${formatGivingAmount(receipt.amount, receipt.currency)} to ${primaryAcc.bankName} (${primaryAcc.accountNumber}). Name: ${receipt.giverName || 'Anonymous'}. Reference: ${receipt.id}.`,
-      )
-    : buildWhatsAppUrl(
-        churchConfig.contact.whatsappNumber,
-        `Hello God's Palace Evangelical Ministry Worldwide (GPEMWW), I have just sent my ${selectedCategory.label} of ${formatGivingAmount(parsedAmount, currency)} to ${primaryAcc.bankName} (${primaryAcc.accountNumber}). Name: ${isAnonymous ? 'Anonymous' : giverName || 'Member'}.`,
-      );
+  const givingSummaryText = [
+    `Giving Confirmation — God's Palace Evangelical Ministry Worldwide (GPEMWW)`,
+    receipt ? `Reference: ${receipt.id}` : '',
+    `Giving Purpose: ${getGivingCategory(receipt?.category ?? category).label}`,
+    `Amount: ${formatGivingAmount(receipt?.amount ?? parsedAmount, receipt?.currency ?? currency)}`,
+    `Frequency: ${(receipt?.frequency ?? frequency) === 'monthly' ? 'Monthly Covenant' : 'One-Time'}`,
+    `Donor: ${receipt ? receipt.giverName || 'Anonymous' : isAnonymous ? 'Anonymous' : giverName || 'Not provided'}`,
+    `Email: ${(receipt ? receipt.giverEmail : email) || 'Not provided'}`,
+    `Phone: ${phone || 'Not provided'}`,
+    `Bank: ${primaryAcc.bankName} (${primaryAcc.accountNumber})`,
+    `Transfer Narration: ${receipt?.narration || narrationPreview}`,
+    transferReference ? `Transfer Reference: ${transferReference}` : '',
+    prayerNote ? `Prayer Note:\n${prayerNote}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
 
-  const receiptMailHref = receipt
-    ? `mailto:${encodeURIComponent(receipt.notificationEmail || churchConfig.contact.email)}?subject=${encodeURIComponent(
-        `[Giving Confirmation] ${getGivingCategory(receipt.category).label} · ${formatGivingAmount(receipt.amount, receipt.currency)} (${receipt.id})`,
-      )}&body=${encodeURIComponent(
-        `Giving Purpose: ${getGivingCategory(receipt.category).label}\nAmount: ${formatGivingAmount(receipt.amount, receipt.currency)}\nDonor: ${receipt.giverName || 'Anonymous'}\nEmail: ${receipt.giverEmail || 'Not provided'}\nReference: ${receipt.id}\nTransfer Narration: ${receipt.narration}\nBank: ${primaryAcc.bankName} (${primaryAcc.accountNumber})`,
-      )}`
-    : undefined;
+  const whatsAppConfirmHref = buildWhatsAppUrl(
+    churchConfig.contact.whatsappNumber,
+    givingSummaryText,
+  );
+  const emailConfirmHref = `mailto:${receipt?.notificationEmail || churchConfig.contact.email}?subject=${encodeURIComponent(
+    `[Giving Confirmation] ${getGivingCategory(receipt?.category ?? category).label} · ${formatGivingAmount(receipt?.amount ?? parsedAmount, receipt?.currency ?? currency)}${receipt ? ` (${receipt.id})` : ''}`,
+  )}&body=${encodeURIComponent(givingSummaryText)}`;
+
+  // Direct send from the filled giving form: validate first, then open
+  // WhatsApp or the visitor's mail app with all fields pre-filled.
+  const handleDirectGivingSend = (channel: 'whatsapp' | 'email') => {
+    if (!validateDonorStepOne()) {
+      setStep(1);
+      setShowAccountPopup(false);
+      setSubmitError('Please complete the highlighted fields first, then choose WhatsApp or Email.');
+      return;
+    }
+    setSubmitError(null);
+    if (channel === 'whatsapp') {
+      window.open(whatsAppConfirmHref, '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.href = emailConfirmHref;
+    }
+  };
 
   const inputBase =
     'w-full px-3.5 py-2.5 text-sm text-[#171614] bg-white border rounded-lg transition-colors placeholder:text-[#78716C] focus:outline-none focus:ring-2 focus:ring-[#162A4C]/20 focus:border-[#162A4C]';
@@ -400,7 +424,7 @@ export function GivingPage() {
 
               <div className="p-4 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#14532D]">
-                  After Sending Money · Confirm via WhatsApp
+                  After Sending Money · Confirm via WhatsApp or Email
                 </p>
                 <p className="text-xs text-[#57534E] leading-relaxed">
                   Once your transfer is sent, message our church office on WhatsApp at{' '}
@@ -409,15 +433,24 @@ export function GivingPage() {
                   </strong>{' '}
                   or click confirm below so we can acknowledge your gift.
                 </p>
-                <a
-                  href={whatsAppConfirmHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#14532D] hover:underline"
-                >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                  <span>Chat on WhatsApp ({churchConfig.contact.phone})</span>
-                </a>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => handleDirectGivingSend('whatsapp')}
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    <span>Send via WhatsApp</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDirectGivingSend('email')}
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-[#162A4C] bg-white border border-[#162A4C] rounded-md hover:bg-[#162A4C] hover:text-white transition-colors whitespace-nowrap"
+                  >
+                    <Mail className="w-4 h-4" aria-hidden="true" />
+                    <span>Send via Email</span>
+                  </button>
+                </div>
               </div>
 
               <div className="pt-1 flex flex-col sm:flex-row gap-3">
@@ -745,24 +778,22 @@ export function GivingPage() {
                       href={whatsAppConfirmHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors whitespace-nowrap"
+                      className="inline-flex min-h-[48px] flex-1 sm:flex-none items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors whitespace-nowrap"
                     >
                       <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                      <span>Message {churchConfig.contact.phone} on WhatsApp</span>
+                      <span>Send via WhatsApp ({churchConfig.contact.phone})</span>
                     </a>
-                    {receiptMailHref && (
-                      <a
-                        href={receiptMailHref}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#162A4C] bg-white border border-[#D6CFC3] rounded-md hover:bg-[#FAF7F0] transition-colors whitespace-nowrap"
-                      >
-                        <Mail className="w-4 h-4" aria-hidden="true" />
-                        <span>
-                          {receipt.emailDelivered
-                            ? `Send Email Copy (${churchConfig.contact.email})`
-                            : `Email ${churchConfig.contact.email}`}
-                        </span>
-                      </a>
-                    )}
+                    <a
+                      href={emailConfirmHref}
+                      className="inline-flex min-h-[48px] flex-1 sm:flex-none items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-[#162A4C] bg-white border border-[#162A4C] rounded-md hover:bg-[#162A4C] hover:text-white transition-colors whitespace-nowrap"
+                    >
+                      <Mail className="w-4 h-4" aria-hidden="true" />
+                      <span>
+                        {receipt.emailDelivered
+                          ? `Send Email Copy (${churchConfig.contact.email})`
+                          : `Send via Email (${churchConfig.contact.email})`}
+                      </span>
+                    </a>
                   </div>
                 </div>
 
@@ -1275,15 +1306,24 @@ export function GivingPage() {
                             on WhatsApp.
                           </p>
                         </div>
-                        <a
-                          href={whatsAppConfirmHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#14532D] rounded-lg hover:bg-[#0F3F22] whitespace-nowrap"
-                        >
-                          <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>WhatsApp Office</span>
-                        </a>
+                        <div className="flex flex-wrap gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => handleDirectGivingSend('whatsapp')}
+                            className="inline-flex min-h-[48px] items-center justify-center gap-1.5 px-4 py-3 text-sm font-medium text-white bg-[#14532D] rounded-lg hover:bg-[#0F3F22] whitespace-nowrap"
+                          >
+                            <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                            <span>Send via WhatsApp</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDirectGivingSend('email')}
+                            className="inline-flex min-h-[48px] items-center justify-center gap-1.5 px-4 py-3 text-sm font-medium text-[#162A4C] bg-white border border-[#162A4C] rounded-lg hover:bg-[#162A4C] hover:text-white whitespace-nowrap"
+                          >
+                            <Mail className="w-4 h-4" aria-hidden="true" />
+                            <span>Send via Email</span>
+                          </button>
+                        </div>
                       </div>
 
                       <div>

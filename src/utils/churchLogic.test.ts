@@ -234,6 +234,32 @@ test('buildSubmissionWhatsAppUrl and buildSubmissionEmailHref prefill details fo
   assert.match(decodeURIComponent(wa), /Pray for divine direction/);
 
   const mail = buildSubmissionEmailHref('gpemww@gmail.com', prayerPayload, 'GH-PRY123');
-  assert.ok(mail.startsWith('mailto:gpemww%40gmail.com?subject='));
+  assert.ok(mail.startsWith('mailto:gpemww@gmail.com?subject='));
   assert.match(decodeURIComponent(mail), /GPEMWW Prayer Request/);
+});
+
+test('submission WhatsApp/email URLs encode &, ?, # and newlines and round-trip', () => {
+  const payload = {
+    type: 'prayer' as const,
+    fullName: 'Ada & Grace #1',
+    contactInfo: 'ada@example.com?ref=1&x=2',
+    prayerRequest: 'Healing & favour? Yes #amen\nSecond line & more?',
+    privacyPreference: 'senior_pastor_only' as const,
+    consent: true,
+  };
+  const wa = buildSubmissionWhatsAppUrl('+2348136958098', payload);
+  assert.ok(wa.startsWith('https://wa.me/2348136958098?text='));
+  assert.equal(wa.split('?').length, 2, 'no unencoded ? in query');
+  assert.ok(!wa.includes('#'), 'no unencoded # fragment');
+  const waText = decodeURIComponent(wa.split('?text=')[1]);
+  assert.match(waText, /Ada & Grace #1/);
+  assert.match(waText, /Healing & favour\? Yes #amen\nSecond line & more\?/);
+
+  const mail = buildSubmissionEmailHref('gpemww@gmail.com', payload);
+  assert.ok(mail.startsWith('mailto:gpemww@gmail.com?subject='));
+  assert.ok(!mail.includes('#'), 'no unencoded # in mailto');
+  const params = new URLSearchParams(mail.split('?')[1]);
+  assert.match(params.get('subject') || '', /Prayer Request/);
+  assert.match(params.get('body') || '', /Ada & Grace #1/);
+  assert.match(params.get('body') || '', /Second line & more\?/);
 });

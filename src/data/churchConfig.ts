@@ -91,8 +91,6 @@ export const CHURCH_MEDIA = {
   prayerKneeling: '/src/assets/images/gpemww_fb_prayer_kneeling.jpg',
   charityPresentation:
     '/src/assets/images/charity_presentation_children_families_1.jpg',
-  charityWidows: '/src/assets/images/charity_widows_outreach_1796559524160.jpg',
-  charityOrphans: '/src/assets/images/charity_orphans_support_1796559511346.jpg',
   leadershipMummyGo: '/src/assets/images/leadership_mummy_go.jpg',
   leadershipSamuelBako: '/src/assets/images/leadership_samuel_bako.jpg',
   leadershipMonarchGbakeji: '/src/assets/images/leadership_monarch_gbakeji.jpg',
@@ -724,22 +722,6 @@ export const churchConfig = {
         title: 'Caring for Children & Families',
         caption:
           'Our Welfare & Benevolence Outreach standing beside children and families in our community.',
-      },
-      {
-        id: 'widows-provisions',
-        src: '/src/assets/images/charity_widows_outreach_1796559524160.jpg',
-        alt: 'Church outreach volunteers joyfully presenting bags of rice and food provisions to widows in the church courtyard',
-        title: 'Food Staples & Widow Welfare Care',
-        caption:
-          'Sharing staples, rice provisions, and practical love with widows, widowers, and families in our community.',
-      },
-      {
-        id: 'orphans-care',
-        src: '/src/assets/images/charity_orphans_support_1796559511346.jpg',
-        alt: 'Welfare team distributing new school backpacks, notebooks, and warm meals to children in the church fellowship hall',
-        title: 'Orphan Education & Meal Outreach',
-        caption:
-          'Equipping orphans and children with school packs, learning books, and warm hospitality meals in Christ’s love.',
       },
     ],
   },

@@ -417,7 +417,7 @@ export function buildSubmissionEmailHref(
 ): string {
   const cleanRecipient = recipientEmail.replace(/[\r\n<>]/g, '').trim() || 'gpemww@gmail.com';
   const { subject, body } = buildSubmissionSummaryText(payload, referenceId);
-  return `mailto:${encodeURIComponent(cleanRecipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${cleanRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function buildGoogleMapsUrl(address: string): string {

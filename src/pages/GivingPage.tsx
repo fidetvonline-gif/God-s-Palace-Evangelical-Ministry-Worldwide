@@ -310,7 +310,7 @@ export function GivingPage() {
           aria-labelledby="popup-account-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs"
         >
-          <div className="bg-white border border-[#E2DACB] rounded-lg max-w-lg w-full overflow-hidden shadow-2xl">
+          <div className="bg-white border border-[#E2DACB] rounded-lg max-w-lg w-full max-h-[92dvh] overflow-y-auto shadow-2xl">
             <div className="px-6 py-4 border-b border-[#E2DACB] bg-[#FAF7F0] flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#8A6520]">
@@ -327,7 +327,7 @@ export function GivingPage() {
                 type="button"
                 onClick={() => setShowAccountPopup(false)}
                 aria-label="Close account details popup"
-                className="w-9 h-9 rounded-lg border border-[#E2DACB] bg-white text-[#57534E] hover:text-[#171614] hover:bg-[#F2EDE2] inline-flex items-center justify-center transition-colors"
+                className="w-11 h-11 shrink-0 rounded-lg border border-[#E2DACB] bg-white text-[#57534E] hover:text-[#171614] hover:bg-[#F2EDE2] inline-flex items-center justify-center transition-colors"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>

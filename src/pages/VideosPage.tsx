@@ -98,7 +98,7 @@ export function VideosPage() {
                   role="tab"
                   aria-selected={sortMode === option.id}
                   onClick={() => setSortMode(option.id)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+                  className={`px-4 py-2 min-h-[44px] rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                     sortMode === option.id
                       ? 'bg-[#162A4C] text-white'
                       : 'bg-white border border-[#E2DACB] text-[#57534E] hover:bg-[#F2EDE2]'
@@ -119,7 +119,7 @@ export function VideosPage() {
                 type="button"
                 onClick={() => void syncNow()}
                 disabled={syncing}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-[#162A4C] bg-white border border-[#D6CFC3] hover:bg-[#F2EDE2] disabled:opacity-60 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-medium text-[#162A4C] bg-white border border-[#D6CFC3] hover:bg-[#F2EDE2] disabled:opacity-60 transition-colors whitespace-nowrap"
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`}

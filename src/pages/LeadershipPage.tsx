@@ -1,4 +1,4 @@
-import { ArrowRight, Award, BookOpen, GraduationCap, Heart, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, GraduationCap, Heart, Mail, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CHURCH_MEDIA, churchConfig } from '@/src/data/churchConfig';
 import { ResilientImage } from '../components/ResilientImage';
@@ -7,9 +7,6 @@ export function LeadershipPage() {
   const go = churchConfig.generalOverseer;
   const namedLeaders = churchConfig.leadership.filter(
     (member) => !member.isSeniorPastor && member.name,
-  );
-  const otherLeaders = churchConfig.leadership.filter(
-    (member) => !member.isSeniorPastor && !member.name,
   );
 
   return (
@@ -275,7 +272,7 @@ export function LeadershipPage() {
             </h2>
           </div>
 
-          <figure className="mb-10">
+          <figure className="mb-2">
             <div className="gallery-mat">
               <div className="aspect-[1008/477] overflow-hidden rounded border border-[#E2DACB] bg-[#F2EDE2]">
                 <ResilientImage
@@ -296,45 +293,6 @@ export function LeadershipPage() {
             </figcaption>
           </figure>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {otherLeaders.map((leader) => (
-              <article
-                key={leader.id}
-                className="sanctuary-card rounded-lg p-6 sm:p-7 flex flex-col justify-between"
-              >
-                <div>
-                  <div
-                    aria-hidden="true"
-                    className="w-11 h-11 rounded-md bg-[#F2EDE2] border border-[#E2DACB] text-[#162A4C] flex items-center justify-center mb-4"
-                  >
-                    <ShieldCheck className="w-5 h-5" />
-                  </div>
-
-                  {leader.departmentTag && (
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#8A6520]">
-                      {leader.departmentTag}
-                    </p>
-                  )}
-                  <h3 className="font-serif text-2xl font-semibold text-[#171614] mt-1">
-                    {leader.role}
-                  </h3>
-                  <p className="mt-3 text-sm text-[#57534E] leading-relaxed">
-                    {leader.bio}
-                  </p>
-                </div>
-
-                {leader.email && (
-                  <a
-                    href={`mailto:${leader.email}`}
-                    className="mt-5 pt-4 border-t border-[#E2DACB] inline-flex items-center gap-2 text-xs font-medium text-[#162A4C] hover:underline"
-                  >
-                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{leader.email}</span>
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 

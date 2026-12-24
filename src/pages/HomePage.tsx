@@ -8,8 +8,16 @@ import { MinistryIcon } from '../components/MinistryIcon';
 import heroChurchExteriorImg from '../assets/images/gpemww_hero_church_exterior.jpg';
 
 export function HomePage() {
-  const { videos: rankedVideos } = useFacebookVideos('latest');
-  const topThreeVideos = rankedVideos.slice(0, 3);
+  const { videos: rankedVideos, loading: videosLoading, syncSource } =
+    useFacebookVideos('latest');
+  // Only present specific videos as "latest" once the live Facebook feed
+  // has answered. The hook's initial state is an old saved snapshot, so
+  // rendering it during loading (or when live sync is unavailable) would
+  // present a stale video as the newest sermon.
+  const hasLiveVideos = !videosLoading && syncSource !== 'cached';
+  const topThreeVideos = hasLiveVideos
+    ? [...rankedVideos].sort((a, b) => b.publishedAtMs - a.publishedAtMs).slice(0, 3)
+    : [];
   const featuredServices = churchConfig.services.filter((s) => s.featuredOnHome);
   const featuredMinistries = churchConfig.ministries.filter((m) => m.featured).slice(0, 4);
   const seniorPastor = churchConfig.leadership.find((m) => m.isSeniorPastor);
@@ -349,7 +357,7 @@ export function HomePage() {
       </section>
 
       {/* 6. Sermons teaser — full archive/player on /videos */}
-      {topThreeVideos.length > 0 && (
+      {(videosLoading || topThreeVideos.length > 0 || !hasLiveVideos) && (
         <section className="py-12 sm:py-16 bg-[#151A25] text-[#FAF7F0] border-b border-[#252B3B]">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -369,6 +377,42 @@ export function HomePage() {
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
+            {videosLoading ? (
+              <div
+                className="grid grid-cols-1 sm:grid-cols-3 gap-6"
+                role="status"
+                aria-label="Loading the latest sermons"
+              >
+                {[0, 1, 2].map((slot) => (
+                  <div key={slot} aria-hidden="true">
+                    <div className="aspect-video rounded-lg bg-white/5 border border-white/10 animate-pulse" />
+                    <div className="mt-3 h-3 w-24 rounded bg-white/10 animate-pulse" />
+                    <div className="mt-2 h-5 w-4/5 rounded bg-white/10 animate-pulse" />
+                  </div>
+                ))}
+              </div>
+            ) : topThreeVideos.length === 0 ? (
+              <Link
+                to="/videos"
+                className="group flex flex-col sm:flex-row sm:items-center gap-5 rounded-lg border border-white/10 bg-white/5 p-6 hover:border-[#DFC284]/50 transition-colors"
+              >
+                <span className="w-12 h-12 rounded-full bg-[#DFC284] text-[#10141D] flex items-center justify-center shrink-0">
+                  <Play className="w-5 h-5 fill-current ml-0.5" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="font-serif text-xl font-semibold text-[#FAF7F0] group-hover:text-[#DFC284] transition-colors block">
+                    Watch the latest messages from God&rsquo;s Palace
+                  </span>
+                  <span className="text-sm text-[#DED8CC] mt-1 block">
+                    Open the sermon archive for the newest broadcasts from our Facebook page.
+                  </span>
+                </span>
+                <ArrowRight
+                  className="w-5 h-5 text-[#DFC284] shrink-0 sm:ml-auto transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            ) : (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {topThreeVideos.map((video) => (
                 <Link
@@ -408,6 +452,7 @@ export function HomePage() {
                 </Link>
               ))}
             </div>
+            )}
           </div>
         </section>
       )}

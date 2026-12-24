@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Camera,
   ChevronLeft,
@@ -52,6 +52,7 @@ export function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState<GalleryFilterCategory>('All');
   const [lightboxPhotoId, setLightboxPhotoId] = useState<string | null>(null);
   const [showLiveTimeline, setShowLiveTimeline] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   const visiblePhotos = useMemo(
     () => filterGalleryPhotosByCategory(photos, activeCategory),
@@ -83,7 +84,12 @@ export function GalleryPage() {
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [activeLightboxPhoto, activeLightboxIndex, visiblePhotos]);
 
   const formattedSyncTime = lastSyncedAt
@@ -124,7 +130,7 @@ export function GalleryPage() {
                   role="tab"
                   aria-selected={activeCategory === option.id}
                   onClick={() => setActiveCategory(option.id)}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+                  className={`px-3.5 py-2 min-h-[44px] rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                     activeCategory === option.id
                       ? 'bg-[#162A4C] text-white'
                       : 'bg-white border border-[#E2DACB] text-[#57534E] hover:bg-[#F2EDE2]'
@@ -142,7 +148,7 @@ export function GalleryPage() {
                     key={opt.id}
                     type="button"
                     onClick={() => setSortMode(opt.id)}
-                    className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
+                    className={`px-3 py-2 min-h-[44px] rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
                       sortMode === opt.id
                         ? 'bg-[#F2EDE2] text-[#162A4C]'
                         : 'text-[#57534E] hover:text-[#171614]'
@@ -161,7 +167,7 @@ export function GalleryPage() {
                 type="button"
                 onClick={() => void syncNow()}
                 disabled={syncing}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-[#162A4C] bg-white border border-[#D6CFC3] hover:bg-[#F2EDE2] disabled:opacity-60 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-medium text-[#162A4C] bg-white border border-[#D6CFC3] hover:bg-[#F2EDE2] disabled:opacity-60 transition-colors whitespace-nowrap"
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`}
@@ -451,11 +457,21 @@ export function GalleryPage() {
           aria-modal="true"
           aria-label="Church gallery photo viewer"
           onClick={() => setLightboxPhotoId(null)}
-          className="fixed inset-0 z-50 bg-[#10141D]/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null || visiblePhotos.length < 2) return;
+            const delta = e.changedTouches[0].clientX - touchStartX.current;
+            touchStartX.current = null;
+            if (Math.abs(delta) < 40) return;
+            const step = delta < 0 ? 1 : -1;
+            const next = (activeLightboxIndex + step + visiblePhotos.length) % visiblePhotos.length;
+            setLightboxPhotoId(visiblePhotos[next].id);
+          }}
+          className="fixed inset-0 z-[80] bg-[#10141D]/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#151A25] border border-[#252B3B] rounded-lg overflow-hidden max-w-5xl w-full shadow-2xl grid grid-cols-1 lg:grid-cols-12 max-h-[92vh]"
+            className="bg-[#151A25] border border-[#252B3B] rounded-lg overflow-hidden max-w-5xl w-full shadow-2xl grid grid-cols-1 lg:grid-cols-12 max-h-[92dvh] overflow-y-auto"
           >
             <div className="lg:col-span-8 bg-[#060B13] relative flex items-center justify-center min-h-[280px] sm:min-h-[420px]">
               <ResilientImage
@@ -479,7 +495,7 @@ export function GalleryPage() {
                       setLightboxPhotoId(visiblePhotos[prevIndex].id);
                     }}
                     aria-label="Previous photo"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 text-white hover:bg-black flex items-center justify-center border border-white/15"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/70 text-white hover:bg-black flex items-center justify-center border border-white/15"
                   >
                     <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -490,7 +506,7 @@ export function GalleryPage() {
                       setLightboxPhotoId(visiblePhotos[nextIndex].id);
                     }}
                     aria-label="Next photo"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 text-white hover:bg-black flex items-center justify-center border border-white/15"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/70 text-white hover:bg-black flex items-center justify-center border border-white/15"
                   >
                     <ChevronRight className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -508,7 +524,7 @@ export function GalleryPage() {
                     type="button"
                     onClick={() => setLightboxPhotoId(null)}
                     aria-label="Close photo viewer"
-                    className="w-8 h-8 rounded-md bg-white/10 hover:bg-white/20 flex items-center justify-center text-[#FAF7F0] shrink-0"
+                    className="w-11 h-11 rounded-md bg-white/10 hover:bg-white/20 flex items-center justify-center text-[#FAF7F0] shrink-0"
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
                   </button>

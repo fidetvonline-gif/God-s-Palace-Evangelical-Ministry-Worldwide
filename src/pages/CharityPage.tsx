@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, HeartHandshake, MessageCircle, Phone, X } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, HeartHandshake, MessageCircle, Phone, X } from 'lucide-react';
 import { churchConfig } from '@/src/data/churchConfig';
 import { PageHeader } from '../components/PageHeader';
 import { ResilientImage } from '../components/ResilientImage';
@@ -13,11 +13,29 @@ export function CharityPage() {
   const { charity } = churchConfig;
   const [lightbox, setLightbox] = useState<(typeof charity.photos)[number] | null>(null);
 
+  const touchStartX = useRef<number | null>(null);
+  const lightboxIndex = lightbox ? charity.photos.findIndex((photo) => photo.id === lightbox.id) : -1;
+  const stepLightbox = (step: number) => {
+    if (lightboxIndex < 0 || charity.photos.length < 2) return;
+    const next = (lightboxIndex + step + charity.photos.length) % charity.photos.length;
+    setLightbox(charity.photos[next]);
+  };
+
   useEffect(() => {
     if (!lightbox) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setLightbox(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lightbox]);
 
   return (
@@ -145,6 +163,13 @@ export function CharityPage() {
           aria-label={lightbox.title}
           className="fixed inset-0 z-[80] bg-black/85 flex items-center justify-center p-4 sm:p-8"
           onClick={() => setLightbox(null)}
+          onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null) return;
+            const delta = e.changedTouches[0].clientX - touchStartX.current;
+            touchStartX.current = null;
+            if (Math.abs(delta) >= 40) stepLightbox(delta < 0 ? 1 : -1);
+          }}
         >
           <figure className="max-w-4xl w-full" onClick={(e) => e.stopPropagation()}>
             <div className="relative">
@@ -159,10 +184,20 @@ export function CharityPage() {
                 type="button"
                 onClick={() => setLightbox(null)}
                 aria-label="Close enlarged photo"
-                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/95 text-[#10141D] flex items-center justify-center shadow hover:bg-white"
+                className="absolute top-3 right-3 w-11 h-11 rounded-full bg-white/95 text-[#10141D] flex items-center justify-center shadow hover:bg-white"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
+              {charity.photos.length > 1 && (
+                <>
+                  <button type="button" onClick={() => stepLightbox(-1)} aria-label="Previous photo" className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 text-[#10141D] flex items-center justify-center shadow hover:bg-white">
+                    <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                  </button>
+                  <button type="button" onClick={() => stepLightbox(1)} aria-label="Next photo" className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 text-[#10141D] flex items-center justify-center shadow hover:bg-white">
+                    <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                  </button>
+                </>
+              )}
             </div>
             <figcaption className="mt-4 text-center">
               <span className="font-serif text-xl font-semibold text-white">{lightbox.title}</span>

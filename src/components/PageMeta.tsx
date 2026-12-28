@@ -30,7 +30,7 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
   '/services': {
     title: `Weekly Services | ${SITE_NAME}`,
     description:
-      'Weekly service schedule at God\'s Palace Evangelical Ministry Worldwide, Ukana, Akwa Ibom: Sunday worship, Monday Upperroom Experience, Bible study, and prayer meetings.',
+      'Weekly service schedule at God\'s Palace Evangelical Ministry Worldwide, Ukana, Akwa Ibom: Amazing Grace Sunday Service, Monday Bible Study, Wednesday Upper Room Experience, Thursday Prophetic and Deliverance Service, and Saturday Counseling.',
   },
   '/ministries': {
     title: `Ministries & Departments | ${SITE_NAME}`,

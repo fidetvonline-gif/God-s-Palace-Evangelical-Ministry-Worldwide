@@ -370,7 +370,7 @@ export const churchConfig = {
       venue: 'Main Sanctuary · Ikot Anwa, Ukana',
       description:
         'Workers gather in prayer before Sunday School and the Amazing Grace Sunday Service.',
-      featuredOnHome: true,
+      featuredOnHome: false,
     },
     {
       id: 'sunday-school',
@@ -380,7 +380,7 @@ export const churchConfig = {
       venue: 'Main Sanctuary · Ikot Anwa, Ukana',
       description:
         'Sunday School teaching before the Amazing Grace Sunday Service.',
-      featuredOnHome: true,
+      featuredOnHome: false,
     },
     {
       id: 'amazing-grace-sunday-service',

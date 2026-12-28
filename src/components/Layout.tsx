@@ -58,7 +58,7 @@ const DROPDOWN_MENUS: Record<DropdownKey, { label: string; routes: string[]; ite
       {
         to: '/services',
         label: 'Weekly Service Schedule',
-        description: 'Sunday worship, Upperroom Experience, Bible study & deliverance',
+        description: 'Amazing Grace Sunday, Bible Study, Upper Room, Prophetic & Counseling',
       },
       {
         to: '/ministries',

@@ -67,12 +67,12 @@ export function PrayerPage() {
                 Corporate Prayer &amp; Intercession
               </p>
               <p className="font-serif text-2xl font-semibold text-[#171614]">
-                {churchConfig.services.find((s) => s.id === 'deliverance-prophetic')?.name ??
-                  'Deliverance and Prophetic Service'}
+                {churchConfig.services.find((s) => s.id === 'amazing-grace-prophetic-deliverance')?.name ??
+                  'Amazing Grace Prophetic and Deliverance Service'}
               </p>
               <p className="text-xs text-[#57534E] tabular-nums">
-                Mondays &middot; Upperroom Experience (5:00 PM &ndash; 6:30 PM) &bull; Saturdays
-                &middot; 6:00 AM
+                Wednesdays &middot; Upper Room Experience (5:00 PM &ndash; 6:30 PM) &bull; Thursdays
+                &middot; Amazing Grace Prophetic and Deliverance Service (4:00 PM &ndash; 6:00 PM)
               </p>
               <div className="space-y-1.5 text-xs sm:text-sm text-[#57534E] tabular-nums">
                 <p>

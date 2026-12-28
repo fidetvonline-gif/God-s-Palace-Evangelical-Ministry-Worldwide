@@ -105,19 +105,27 @@ export function ComingSoonPage() {
           {/* Weekly Sanctuary Rhythm Strip */}
           <section
             aria-label="Weekly worship schedule"
-            className="pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl"
+            className="pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 max-w-4xl"
           >
             <div>
               <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#DFC284]">
-                Sunday Delight
+                Sunday Amazing Grace
               </p>
               <p className="font-serif text-lg font-medium text-[#FAF7F0] mt-1 tabular-nums">
-                8:00 AM
+                7:00 AM &ndash; 11:30 AM
               </p>
             </div>
             <div>
               <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#DFC284]">
-                Mon Upperroom
+                Mon Bible Study
+              </p>
+              <p className="font-serif text-lg font-medium text-[#FAF7F0] mt-1 tabular-nums">
+                4:00 &ndash; 6:00 PM
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#DFC284]">
+                Wed Upper Room
               </p>
               <p className="font-serif text-lg font-medium text-[#FAF7F0] mt-1 tabular-nums">
                 5:00 &ndash; 6:30 PM
@@ -125,18 +133,18 @@ export function ComingSoonPage() {
             </div>
             <div>
               <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#DFC284]">
-                Thu Bible Study
+                Thu Prophetic
               </p>
               <p className="font-serif text-lg font-medium text-[#FAF7F0] mt-1 tabular-nums">
-                4:00 PM
+                4:00 &ndash; 6:00 PM
               </p>
             </div>
             <div>
               <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#DFC284]">
-                Sat Deliverance
+                Sat Counseling
               </p>
               <p className="font-serif text-lg font-medium text-[#FAF7F0] mt-1 tabular-nums">
-                6:00 AM
+                7:00 AM
               </p>
             </div>
           </section>

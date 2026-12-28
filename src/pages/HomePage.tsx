@@ -120,18 +120,26 @@ export function HomePage() {
 
         {/* Sleek Full-Width Weekly Service Schedule Strip */}
         <div className="bg-[#10141D] border-t border-white/10">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8 py-4 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 py-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
             <Link to="/services" className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
               <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#DFC284]">
-                Sunday Delight
+                Sunday Amazing Grace
               </p>
               <p className="font-serif text-base font-medium text-[#FAF7F0] group-hover:text-[#DFC284] transition-colors tabular-nums">
-                8:00 AM
+                7:00 AM &ndash; 11:30 AM
               </p>
             </Link>
             <Link to="/services" className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
               <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#DFC284]">
-                Mon Upperroom
+                Mon Bible Study
+              </p>
+              <p className="font-serif text-base font-medium text-[#FAF7F0] group-hover:text-[#DFC284] transition-colors tabular-nums">
+                4:00 &ndash; 6:00 PM
+              </p>
+            </Link>
+            <Link to="/services" className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
+              <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#DFC284]">
+                Wed Upper Room
               </p>
               <p className="font-serif text-base font-medium text-[#FAF7F0] group-hover:text-[#DFC284] transition-colors tabular-nums">
                 5:00 &ndash; 6:30 PM
@@ -139,18 +147,18 @@ export function HomePage() {
             </Link>
             <Link to="/services" className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
               <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#DFC284]">
-                Thu Bible Study
+                Thu Prophetic
               </p>
               <p className="font-serif text-base font-medium text-[#FAF7F0] group-hover:text-[#DFC284] transition-colors tabular-nums">
-                4:00 PM
+                4:00 &ndash; 6:00 PM
               </p>
             </Link>
             <Link to="/services" className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
               <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#DFC284]">
-                Sat Deliverance
+                Sat Counseling
               </p>
               <p className="font-serif text-base font-medium text-[#FAF7F0] group-hover:text-[#DFC284] transition-colors tabular-nums">
-                6:00 AM
+                7:00 AM
               </p>
             </Link>
           </div>

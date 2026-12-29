@@ -95,33 +95,29 @@ const DROPDOWN_MENUS: Record<DropdownKey, { label: string; routes: string[]; ite
   },
 };
 
-const MOBILE_NAV_GROUPS = [
+// Mobile menu mirrors the desktop menu exactly: same order, same labels.
+// Derived from DROPDOWN_MENUS so the two can never drift apart.
+// Desktop order: Home · Ministry ▾ · Worship ▾ · Gallery · Sermons · Give · Connect ▾ · Plan Your Visit
+const MOBILE_NAV_GROUPS: { heading: string; links: { to: string; label: string }[] }[] = [
   {
-    heading: 'Ministry',
+    heading: DROPDOWN_MENUS.ministry.label,
+    links: DROPDOWN_MENUS.ministry.items.map(({ to, label }) => ({ to, label })),
+  },
+  {
+    heading: DROPDOWN_MENUS.worship.label,
+    links: DROPDOWN_MENUS.worship.items.map(({ to, label }) => ({ to, label })),
+  },
+  {
+    heading: 'Gallery · Sermons · Give',
     links: [
-      { to: '/about', label: 'About Us & Beliefs' },
-      { to: '/leadership', label: 'Founder & Leadership' },
-      { to: '/about#international', label: 'Nigeria & Canada Offices' },
+      { to: '/gallery', label: 'Gallery' },
+      { to: '/videos', label: 'Sermons' },
+      { to: '/give', label: 'Give' },
     ],
   },
   {
-    heading: 'Worship & Word',
-    links: [
-      { to: '/services', label: 'Service Schedule' },
-      { to: '/ministries', label: 'Ministries & Departments' },
-      { to: '/gallery', label: 'Photo Gallery' },
-      { to: '/videos', label: 'Sermons & Videos' },
-    ],
-  },
-  {
-    heading: 'Stewardship & Connect',
-    links: [
-      { to: '/charity', label: 'Charity & Welfare Outreach' },
-      { to: '/give', label: 'Tithes & Offerings' },
-      { to: '/register', label: 'Member Registration' },
-      { to: '/prayer', label: 'Prayer Request' },
-      { to: '/contact', label: 'Contact & Directions' },
-    ],
+    heading: DROPDOWN_MENUS.connect.label,
+    links: DROPDOWN_MENUS.connect.items.map(({ to, label }) => ({ to, label })),
   },
 ];
 
@@ -546,6 +542,20 @@ export function Layout() {
               >
                 Message Official WhatsApp
               </a>
+              <div className="flex items-center justify-center gap-5 pt-1 text-sm font-medium text-[#162A4C]">
+                <span className="text-[#57534E]">Follow us:</span>
+                {churchConfig.contact.socials.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center min-h-[44px] underline decoration-[#8A6520]/50 underline-offset-4 hover:text-[#8A6520] transition-colors"
+                  >
+                    {social.label}
+                  </a>
+                ))}
+              </div>
             </div>
           </nav>
         )}
@@ -789,15 +799,21 @@ export function Layout() {
           className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#DED8CC] bg-[#FAF7F0]/97 backdrop-blur-md px-4 pt-2.5"
           style={{ paddingBottom: 'max(0.625rem, env(safe-area-inset-bottom))' }}
         >
-          <div className="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
-            <Link to="/visit" className="btn-sanctuary min-h-[48px] px-3 text-sm text-center">
+          <div className="grid grid-cols-3 gap-2.5 max-w-md mx-auto">
+            <Link to="/visit" className="btn-sanctuary min-h-[48px] px-2 text-sm text-center">
               Plan Your Visit
+            </Link>
+            <Link
+              to="/give"
+              className="inline-flex items-center justify-center min-h-[48px] px-2 text-sm font-medium text-[#162A4C] bg-white border border-[#8A6520] rounded-md hover:bg-[#F2EDE2] transition-colors"
+            >
+              Give
             </Link>
             <a
               href={whatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center min-h-[48px] px-3 text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors"
+              className="inline-flex items-center justify-center min-h-[48px] px-2 text-sm font-medium text-white bg-[#14532D] rounded-md hover:bg-[#0F3F22] transition-colors"
             >
               WhatsApp Us
             </a>

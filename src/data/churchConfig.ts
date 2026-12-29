@@ -133,10 +133,15 @@ export const churchConfig = {
     officeHours: 'Nigeria & Canada Offices · Call, Email, or WhatsApp',
     sundaySummary: 'Ikot Anwa, Nigeria · Georgetown, ON, Canada',
     facebookUrl: 'https://www.facebook.com/profile.php?id=100080364799775',
+    youtubeUrl: 'https://youtube.com/@gpemww',
     socials: [
       {
         label: 'Facebook',
         href: 'https://www.facebook.com/profile.php?id=100080364799775',
+      },
+      {
+        label: 'YouTube',
+        href: 'https://youtube.com/@gpemww',
       },
     ],
   },

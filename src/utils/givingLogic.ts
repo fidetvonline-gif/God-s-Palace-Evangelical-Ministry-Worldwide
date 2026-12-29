@@ -99,6 +99,7 @@ export interface SecondaryBankAccount extends BankAccountDetails {
 export interface GivingConfig {
   primaryAccount: BankAccountDetails;
   secondaryAccount?: SecondaryBankAccount;
+  accounts?: SecondaryBankAccount[];
   transferInstructions: string;
   isConfigured: boolean;
   updatedAt: string;
@@ -148,6 +149,14 @@ export const DEFAULT_CHURCH_BANK_ACCOUNT = {
   accountNumber: '1015633917',
 } as const;
 
+
+export const CHURCH_BANK_ACCOUNTS: SecondaryBankAccount[] = [
+  { label: 'For Offerings & Tithes', bankName: 'Zenith Bank', accountName: "God's Palace Evangelical Ministry Worldwide", accountNumber: '1015633917' },
+  { label: 'Free will donation / Welfare donations', bankName: 'Zenith Bank', accountName: "God's Palace Evangelical Ministry Worldwide", accountNumber: '1015810561' },
+  { label: 'Seed / Partnership account', bankName: 'Zenith Bank', accountName: "God's Palace Evangelical Ministry Worldwide", accountNumber: '2004934806' },
+  { label: 'Canada Church Account', bankName: 'TD Canada Trust', accountName: "God's Palace Evangelical Ministry Worldwide", accountNumber: '2369503590', routingOrSwift: 'TDOMCATTTOR' },
+];
+
 export function getDefaultGivingConfig(): GivingConfig {
   return {
     primaryAccount: {
@@ -156,8 +165,9 @@ export function getDefaultGivingConfig(): GivingConfig {
       accountNumber: DEFAULT_CHURCH_BANK_ACCOUNT.accountNumber,
       routingOrSwift: '',
     },
+    accounts: CHURCH_BANK_ACCOUNTS,
     transferInstructions:
-      'Make your transfer to Zenith Bank (1015633917), include your name and giving purpose in the transfer narration, and contact us on WhatsApp (08136958098) if you need quick confirmation.',
+      'Choose the account for your giving purpose above, include your name and giving purpose in the transfer narration, and contact us on WhatsApp (08136958098) if you need quick confirmation.',
     isConfigured: true,
     updatedAt: '2026-11-27T00:00:00.000Z',
     source: 'default',

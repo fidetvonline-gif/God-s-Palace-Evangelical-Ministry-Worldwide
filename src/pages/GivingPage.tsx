@@ -606,43 +606,20 @@ export function GivingPage() {
                       )}
                     </button>
 
-                    {config.secondaryAccount && (
-                      <div className="pt-4 border-t border-[#E2DACB] space-y-2.5">
-                        <p className="text-xs font-medium uppercase tracking-wider text-[#8A6520]">
-                          {config.secondaryAccount.label}
-                        </p>
+                    {(config.accounts?.slice(1) ?? (config.secondaryAccount ? [config.secondaryAccount] : [])).map((acc) => (
+                      <div key={acc.accountNumber} className="pt-4 border-t border-[#E2DACB] space-y-2.5">
+                        <p className="text-xs font-medium uppercase tracking-wider text-[#8A6520]">{acc.label}</p>
                         <div className="p-3.5 rounded-lg bg-[#FAF7F0] border border-[#E2DACB] flex items-center justify-between gap-3">
                           <div className="min-w-0">
-                            <p className="text-xs text-[#57534E]">
-                              {config.secondaryAccount.bankName} &middot;{' '}
-                              {config.secondaryAccount.accountName}
-                            </p>
-                            <p className="font-mono text-base font-semibold text-[#171614] tabular-nums mt-0.5">
-                              {config.secondaryAccount.accountNumber}
-                            </p>
+                            <p className="text-xs text-[#57534E]">{acc.bankName} &middot; {acc.accountName}{acc.routingOrSwift ? ` · SWIFT/BIC: ${acc.routingOrSwift}` : ''}</p>
+                            <p className="font-mono text-base font-semibold text-[#171614] tabular-nums mt-0.5">{acc.accountNumber}</p>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCopy('sec-num', config.secondaryAccount?.accountNumber || '')
-                            }
-                            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#162A4C] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#F2EDE2] whitespace-nowrap shrink-0"
-                          >
-                            {copiedKey === 'sec-num' ? (
-                              <>
-                                <Check className="w-3.5 h-3.5 text-[#14532D]" aria-hidden="true" />
-                                <span>Copied</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                                <span>Copy</span>
-                              </>
-                            )}
+                          <button type="button" onClick={() => handleCopy(`acc-${acc.accountNumber}`, acc.accountNumber)} className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#162A4C] bg-white border border-[#D6CFC3] rounded-lg hover:bg-[#F2EDE2] whitespace-nowrap shrink-0">
+                            {copiedKey === `acc-${acc.accountNumber}` ? 'Copied' : 'Copy'}
                           </button>
                         </div>
                       </div>
-                    )}
+                    ))}
 
                     <p className="text-xs text-[#57534E] leading-relaxed">
                       {config.transferInstructions}
